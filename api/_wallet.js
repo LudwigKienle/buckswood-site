@@ -1,0 +1,69 @@
+// Coins and paid episodes. Files starting with "_" are not routes.
+// Episodes 1–FREE_EPS of every series are free (with ads). Later episodes cost
+// EP_COINS coins once, or come with Premium. Keep these numbers in sync with
+// assets/catalog.js and the iOS app.
+//
+// The wallet lives in the Stripe customer's metadata, so there is no database:
+//   coins    balance
+//   u0…u9    unlocked episode ids, comma lists (Stripe allows 500 characters per value)
+//   cs       last credited Checkout Sessions, so a reload never credits a pack twice
+//
+// Paid episode files are NOT in this public repo. They live in Vercel Blob as
+// episodes/<episode-id>.mp4 (BLOB_READ_WRITE_TOKEN comes with the Blob store);
+// /api/play hands out the address only to viewers who may watch.
+import {stripe} from './_lib.js';
+
+export const FREE_EPS = 3;
+export const EP_COINS = 30;
+export const PACKS = {
+  c300: {coins: 300, cents: 299},
+  c550: {coins: 550, cents: 499},
+  c1200: {coins: 1200, cents: 999}
+};
+
+const EPISODE = /^[a-z0-9]+(?:-[a-z0-9]+)*-(\d+)$/;
+export function episodeNumber(id) {
+  const m = EPISODE.exec(id || '');
+  return m ? Number(m[1]) : 0;
+}
+export function isLocked(id) {
+  return episodeNumber(id) > FREE_EPS;
+}
+
+export async function readWallet(customer) {
+  const c = await stripe('GET', '/customers/' + customer);
+  const m = c.metadata || {};
+  const unlocked = [];
+  for (let i = 0; i < 10; i++) if (m['u' + i]) unlocked.push(...m['u' + i].split(','));
+  return {coins: parseInt(m.coins || '0', 10) || 0, unlocked, credited: m.cs ? m.cs.split(',') : []};
+}
+
+export async function writeWallet(customer, w) {
+  const chunks = [''];
+  for (const id of w.unlocked) {
+    const last = chunks.length - 1;
+    if (!chunks[last]) chunks[last] = id;
+    else if (chunks[last].length + 1 + id.length > 490) chunks.push(id);
+    else chunks[last] += ',' + id;
+  }
+  if (chunks.length > 10) throw new Error('Wallet is full');
+  const metadata = {coins: String(w.coins), cs: w.credited.slice(-6).join(',')};
+  for (let i = 0; i < 10; i++) metadata['u' + i] = chunks[i] || ''; // '' removes the key
+  await stripe('POST', '/customers/' + customer, {metadata});
+}
+
+export function publicWallet(w) {
+  return {coins: w.coins, unlocked: w.unlocked};
+}
+
+// Address of a paid episode in Vercel Blob, or null if it is not uploaded yet.
+export async function lockedUrl(id) {
+  const token = process.env.BLOB_READ_WRITE_TOKEN;
+  if (!token) return null;
+  const res = await fetch('https://blob.vercel-storage.com/?prefix=' + encodeURIComponent('episodes/' + id + '.mp4') + '&limit=1', {
+    headers: {Authorization: 'Bearer ' + token}
+  });
+  if (!res.ok) throw new Error('Blob list failed: ' + res.status);
+  const data = await res.json();
+  return data.blobs && data.blobs[0] ? data.blobs[0].url : null;
+}

@@ -2,8 +2,12 @@
 // home page and the player. Add a new episode here and both pages pick it up.
 // Files: media/episodes/<file>.mp4 (720x1280) and assets/microdramas/<poster>.jpg.
 // date = first release (YYYY-MM-DD). After editing, run `node scripts/build-seo.mjs`
-// to rebuild the series pages and sitemap.xml.
+// to rebuild the series pages, sitemap.xml and catalog.json (read by the iOS app).
+// Episodes after FREE_EPS are paid: their files go to Vercel Blob, not media/episodes
+// (see api/_wallet.js, which has the same two numbers).
 window.BW = (function(){
+  var FREE_EPS=3,EP_COINS=30;
+  var PACKS=[{id:'c300',coins:300,price:'$2.99'},{id:'c550',coins:550,price:'$4.99',extra:'+10%'},{id:'c1200',coins:1200,price:'$9.99',extra:'+20%'}];
   var series=[
     {id:'the-new-cleaner',title:'The New Cleaner',rank:1,
      tags:['Hidden identity','Revenge','Office'],
@@ -37,28 +41,29 @@ window.BW = (function(){
       {file:'written-off-1',date:'2026-11-14',poster:'written1',title:'They shredded his resume. He was the investor.',len:'1:37',isNew:true}]}
   ];
   var playlist=[];
-  series.forEach(function(s){s.eps.forEach(function(e,i){e.series=s;e.n=i+1;e.id=e.file;playlist.push(e)})});
+  series.forEach(function(s){s.eps.forEach(function(e,i){e.series=s;e.n=i+1;e.id=e.file;e.locked=e.n>FREE_EPS;playlist.push(e)})});
 
   // Per-viewer convenience only (watch progress).
   function read(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
   function write(k,v){try{v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
   write('bw-premium',null); // old preview flag, no longer used
 
-  // Premium comes from the server (/api/me checks the Stripe subscription).
-  var member={premium:false,checkout:false},pending=null;
+  // Premium and coins come from the server (/api/me checks Stripe).
+  var member={premium:false,checkout:false,coins:0,unlocked:[]},pending=null;
+  function setWallet(d){if(typeof d.coins==='number')member.coins=d.coins;if(d.unlocked)member.unlocked=d.unlocked}
   function membership(force){
     if(!pending||force){
       pending=fetch('/api/me',{credentials:'same-origin'})
         .then(function(r){return r.ok?r.json():{}})
         .catch(function(){return {}})
-        .then(function(d){member.premium=!!d.premium;member.checkout=!!d.checkout;return member});
+        .then(function(d){member.premium=!!d.premium;member.checkout=!!d.checkout;setWallet(d);return member});
     }
     return pending;
   }
-  function post(url,msg,label,btn){
+  function post(url,msg,label,btn,body){
     if(btn){btn.disabled=true;btn.dataset.label=btn.textContent;btn.textContent=label}
     if(msg)msg.textContent='';
-    return fetch(url,{method:'POST',credentials:'same-origin'})
+    return fetch(url,{method:'POST',credentials:'same-origin',headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined})
       .then(function(r){return r.json()})
       .then(function(d){if(d.url){location.href=d.url;return}throw new Error(d.error||'')})
       .catch(function(e){
@@ -77,6 +82,29 @@ window.BW = (function(){
     isPremium:function(){return member.premium},
     canBuy:function(){return member.checkout},
     checkout:function(btn,msg){return post('/api/checkout',msg,'Opening checkout…',btn)},
-    portal:function(msg){return post('/api/portal',msg,'',null)}
+    portal:function(msg){return post('/api/portal',msg,'',null)},
+    // ---- paid episodes ----
+    FREE_EPS:FREE_EPS,EP_COINS:EP_COINS,packs:PACKS,
+    coins:function(){return member.coins},
+    canWatch:function(e){return !e.locked||member.premium||member.unlocked.indexOf(e.id)>=0},
+    buyCoins:function(pack,back,btn,msg){return post('/api/coins',msg,'Opening checkout…',btn,{pack:pack,back:back})},
+    // Spend coins on an episode. Resolves with the server's answer ({ok} or {error,coins}).
+    unlock:function(e){
+      return fetch('/api/unlock',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({ep:e.id})})
+        .then(function(r){return r.json()}).catch(function(){return {error:'That did not work. Please try again in a moment.'}})
+        .then(function(d){setWallet(d);if(d.ok&&member.unlocked.indexOf(e.id)<0)member.unlocked.push(e.id);return d});
+    },
+    // Credit a coin pack after Stripe sends the viewer back with ?paid=cs_…
+    activate:function(id){
+      return fetch('/api/activate?session_id='+encodeURIComponent(id),{credentials:'same-origin'})
+        .then(function(r){return r.json()}).catch(function(){return {}})
+        .then(function(d){setWallet(d);return d});
+    },
+    // Where the video file is: static for free episodes, from /api/play for paid ones.
+    source:function(e){
+      if(!e.locked)return Promise.resolve('media/episodes/'+e.file+'.mp4');
+      return fetch('/api/play?ep='+encodeURIComponent(e.id),{credentials:'same-origin'})
+        .then(function(r){return r.json()}).then(function(d){if(d.url)return d.url;throw new Error(d.error||'')});
+    }
   };
 })();

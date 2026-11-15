@@ -1,6 +1,7 @@
 // Builds the indexable pages from assets/catalog.js:
 //   series/<id>.html  one static page per series (served as /series/<id>)
 //   sitemap.xml       every public page
+//   catalog.json      the catalog for the iOS app
 // Run after every catalog change:  node scripts/build-seo.mjs
 import fs from 'node:fs';
 import path from 'node:path';
@@ -187,4 +188,20 @@ fs.writeFileSync(path.join(root, 'sitemap.xml'),
 ${urls.map(u => `  <url><loc>${SITE}${u.loc}</loc>${u.lastmod ? `<lastmod>${u.lastmod}</lastmod>` : ''}<priority>${u.priority}</priority></url>`).join('\n')}
 </urlset>
 `);
-console.log(`wrote ${series.length} series pages and sitemap.xml (${urls.length} urls)`);
+// catalog.json: the same catalog for the iOS app. Paid episodes have no "video";
+// the app asks /api/play for them once they are unlocked.
+const {FREE_EPS, EP_COINS} = sandbox.window.BW;
+fs.writeFileSync(path.join(root, 'catalog.json'), JSON.stringify({
+  freeEpisodes: FREE_EPS, episodeCoins: EP_COINS, updated: latest,
+  series: series.map(s => ({
+    id: s.id, title: s.title, rank: s.rank, tags: s.tags, hook: s.hook, logline: s.log,
+    cover: `/assets/microdramas/${s.cover}.jpg`, loop: `/assets/microdramas/${s.loop}.mp4`,
+    episodes: s.eps.map(e => ({
+      id: e.id, n: e.n, title: e.title, length: e.len, date: e.date, isNew: Boolean(e.isNew),
+      poster: `/assets/microdramas/${e.poster}.jpg`,
+      ...(e.locked ? {locked: true} : {video: `/media/episodes/${e.file}.mp4`})
+    }))
+  }))
+}, null, 1) + '\n');
+
+console.log(`wrote ${series.length} series pages, sitemap.xml (${urls.length} urls) and catalog.json`);

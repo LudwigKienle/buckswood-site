@@ -6,6 +6,8 @@
 //   STRIPE_AUTOMATIC_TAX=1   optional, only once Stripe Tax is set up
 //   STRIPE_TOS_CONSENT=1     optional, required terms checkbox (needs terms URL in Stripe)
 //   RESEND_API_KEY      sends the cancellation confirmation (see _mail.js)
+//   BLOB_READ_WRITE_TOKEN  set by Vercel when the Blob store is connected (paid episodes, see _wallet.js)
+//   APP_PLAY_KEY        shared with the iOS app so it can stream episodes it sold through Apple
 import crypto from 'node:crypto';
 
 export const SITE = process.env.SITE_URL || 'https://www.buckswood.art';

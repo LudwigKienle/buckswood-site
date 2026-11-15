@@ -97,6 +97,26 @@ dialog .sub{text-align:center;color:var(--ash);margin:8px auto 22px;max-width:46
 .plan li{margin:4px 0}
 .x{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;border:0;background:var(--grain);font-size:20px;cursor:pointer}
 .demo{text-align:center;font-size:13px;color:var(--ash);margin:16px 0 0}
+
+/* paid episodes: lock screen on the stage, lock mark in the grid, coin sheet */
+.lock{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:24px 18px 28px;background:#000 center/cover no-repeat}
+.lock[hidden]{display:none}
+.lock::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.88) 60%)}
+.lock>*{position:relative}
+.lock h3{font-size:22px;font-weight:700;letter-spacing:-.025em}
+.lock p{margin:0;font-size:14.5px;color:var(--paper);opacity:.85}
+.lock .bal{font-size:13px;color:var(--ash)}
+.lock .btn{width:100%}
+.lock .msg{font-size:13px;color:var(--bucket);min-height:1em}
+.epgrid button .padlock{position:absolute;top:5px;right:5px;width:13px;height:13px;opacity:.7}
+.coin{display:inline-block;width:.9em;height:.9em;border-radius:50%;background:var(--bucket);vertical-align:-.08em;margin-right:5px}
+.packs{display:grid;gap:10px}
+.pack{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--grain);border-radius:14px;padding:14px 16px;background:var(--ink);font-size:16px;font-weight:600;cursor:pointer;color:var(--paper);width:100%;text-align:left}
+.pack:hover{border-color:var(--bucket)}
+.pack small{display:block;font-size:12.5px;font-weight:500;color:var(--ash);margin-top:2px}
+.pack .p{white-space:nowrap}
+.pack .extra{color:var(--bucket);font-size:12px;margin-left:6px}
+#coins{max-width:min(460px,94vw)}
 .demo a{color:var(--paper)}
 
 @media (max-width:1080px){
@@ -142,6 +162,15 @@ dialog .sub{text-align:center;color:var(--ash);margin:8px auto 22px;max-width:46
       <div id="ad"></div>
       <div class="adbar"><span><b class="badge">Ad</b>Your episode starts after this ad</span><button class="btn btn-sm" data-plans type="button">Go ad-free</button></div>
       <button class="cover" id="cover" type="button" aria-label="Play episode"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></button>
+      <div class="lock" id="lock" hidden>
+        <span class="label" id="l-ep"></span>
+        <h3>Keep watching</h3>
+        <p id="l-text"></p>
+        <span class="bal" id="l-bal"></span>
+        <button class="btn btn-spot" id="l-unlock" type="button"></button>
+        <button class="btn" data-plans type="button">Every episode with Premium</button>
+        <span class="msg" id="l-msg" role="status"></span>
+      </div>
       <div class="overlay"><h1 id="o-series"></h1><p id="o-title"></p><span class="eptag" id="o-ep"></span></div>
       <div class="next" id="upnext">
         <span class="label">Up next in <span id="count">5</span></span>
@@ -166,7 +195,7 @@ dialog .sub{text-align:center;color:var(--ash);margin:8px auto 22px;max-width:46
     <div class="tags" id="s-tags"></div>
     <div class="eps-head" id="episodes"><h3>Episodes</h3><span class="label" id="s-count"></span></div>
     <div class="epgrid" id="epgrid"></div>
-    <div class="upsell"><p><b>Watch without ads.</b> Premium removes every ad for €4.99 a month. Cancel any time.</p><button class="btn btn-spot btn-sm" data-plans type="button">See Premium</button></div>
+    <div class="upsell"><p><b>Watch everything without ads.</b> Premium unlocks every episode and removes every ad for €4.99 a month. Cancel any time.</p><button class="btn btn-spot btn-sm" data-plans type="button">See Premium</button></div>
     <div class="more"><h3>More series</h3><div class="rail" id="more"></div></div>
     <p class="legal-line"><a href="series/the-new-cleaner">The New Cleaner</a> · <a href="series/the-anniversary">The Anniversary</a> · <a href="series/the-worn-jacket">The Worn Jacket</a> · <a href="series/written-off">Written Off</a> · <a href="about">About</a> · <a href="/agb">AGB</a> · <a href="/widerruf">Widerruf</a> · <a href="/kuendigen">Verträge hier kündigen</a> · <a href="impressum">Impressum</a> · <a href="datenschutz">Datenschutz</a> · <button type="button" class="linkish" data-consent>Cookie settings</button></p>
   </div>
@@ -175,20 +204,28 @@ dialog .sub{text-align:center;color:var(--ash);margin:8px auto 22px;max-width:46
 <dialog id="plans" aria-label="Plans">
   <button class="x" aria-label="Close" type="button">×</button>
   <h2>Watch free, or watch without ads.</h2>
-  <p class="sub">Every episode is free with a short ad before it. Premium takes the ads away.</p>
+  <p class="sub">The first three episodes of every series are free with a short ad. Later episodes cost a few coins, or come with Premium.</p>
   <div class="tiers">
     <div class="plan">
       <span class="label">Free</span><h3>With ads</h3><span class="price">€0</span>
-      <ul><li>Every episode of every series</li><li>A short ad before each episode</li><li>Vote on what happens next</li></ul>
+      <ul><li>Episodes 1–3 of every series</li><li>A short ad before each episode</li><li>Later episodes: 30 coins each (about $0.30)</li></ul>
       <button class="btn" data-close type="button">Keep watching free</button>
     </div>
     <div class="plan premium">
       <span class="label" style="color:var(--bucket)">Premium</span><h3>No ads</h3><span class="price">€4.99 / month · cancel anytime</span>
-      <ul><li>No ads, ever</li><li>Every series, every new episode</li><li>Supports the next series</li></ul>
+      <ul><li>No ads, ever</li><li>Every episode unlocked, no coins needed</li><li>Supports the next series</li></ul>
       <a class="btn btn-spot" id="buy" href="/premium">Go Premium</a>
     </div>
   </div>
   <p class="demo" id="plan-msg" role="status">Payment through Stripe · <a href="/agb">Terms</a> · <a href="/widerruf">Withdrawal</a> · <a href="/kuendigen">Verträge hier kündigen</a></p>
+</dialog>
+
+<dialog id="coins" aria-label="Coins">
+  <button class="x" aria-label="Close" type="button">×</button>
+  <h2>Get coins</h2>
+  <p class="sub">One episode costs 30 coins. Coins never expire.</p>
+  <div class="packs" id="packs"></div>
+  <p class="demo" id="coins-msg" role="status">Payment through Stripe · <a href="/agb">Terms</a> · <a href="/widerruf">Withdrawal</a></p>
 </dialog>
 
 <script src="/assets/consent.js"></script>
@@ -211,10 +248,12 @@ dialog .sub{text-align:center;color:var(--ash);margin:8px auto 22px;max-width:46
   function renderTier(){
     var p=BW.isPremium();
     document.body.classList.toggle('is-premium',p);
-    var t=document.getElementById('tier');t.textContent=p?'Premium · no ads':'Free · with ads';t.classList.toggle('premium',p);
+    var t=document.getElementById('tier'),c=BW.coins();t.textContent=p?'Premium · no ads':(c?c+' coins':'Free · with ads');t.classList.toggle('premium',p);
     document.getElementById('go-premium').hidden=p;
     document.getElementById('act-premium').hidden=p;
     buy.textContent=BW.canBuy()?'Go Premium':'Premium opens soon';
+    renderLock();
+    if(PLAYLIST[cur])renderSide(PLAYLIST[cur]);
   }
   buy.addEventListener('click',function(e){
     if(BW.canBuy()){e.preventDefault();BW.checkout(buy,document.getElementById('plan-msg'))}
@@ -223,7 +262,8 @@ dialog .sub{text-align:center;color:var(--ash);margin:8px auto 22px;max-width:46
   // ---- elements ------------------------------------------------------------
   var stage=document.getElementById('stage'),video=document.getElementById('video'),adEl=document.getElementById('ad'),
       cover=document.getElementById('cover'),upnext=document.getElementById('upnext'),dlg=document.getElementById('plans');
-  var cur=0,started=false,played=0,countdown=null,shownSeries=null,fresh=true;
+  var lock=document.getElementById('lock'),coinsDlg=document.getElementById('coins');
+  var cur=0,started=false,played=0,countdown=null,shownSeries=null,fresh=true,srcFor=null;
 
   function load(i,autoplay){
     cur=Math.max(0,Math.min(PLAYLIST.length-1,i));
@@ -231,8 +271,11 @@ dialog .sub{text-align:center;color:var(--ash);margin:8px auto 22px;max-width:46
     clearCountdown();
     fresh=true;
     video.removeAttribute('controls');
-    video.src='media/episodes/'+e.file+'.mp4';
+    srcFor=null;
+    if(e.locked)video.removeAttribute('src');else{video.src='media/episodes/'+e.file+'.mp4';srcFor=e}
     video.poster='assets/microdramas/'+e.poster+'.jpg';
+    lock.style.backgroundImage='url(assets/microdramas/'+e.poster+'.jpg)';
+    renderLock();
     cover.style.backgroundImage='url(assets/microdramas/'+e.poster+'.jpg)';
     cover.hidden=!!autoplay;
     stage.classList.remove('playing');stage.classList.add('paused');
@@ -245,6 +288,59 @@ dialog .sub{text-align:center;color:var(--ash);margin:8px auto 22px;max-width:46
     history.replaceState(null,'','#'+e.id);
     if(autoplay)play();
   }
+
+  // ---- paid episodes ---------------------------------------------------------
+  // Free episodes play from media/episodes; paid ones ask /api/play once unlocked.
+  function setSource(e){
+    if(srcFor===e)return Promise.resolve();
+    return BW.source(e).then(function(url){if(PLAYLIST[cur]===e){video.src=url;srcFor=e}});
+  }
+  function renderLock(){
+    var e=PLAYLIST[cur];if(!e)return;
+    var open=BW.canWatch(e);
+    lock.hidden=open;
+    if(open)return;
+    cover.hidden=true;
+    var c=BW.coins(),enough=c>=BW.EP_COINS;
+    document.getElementById('l-ep').textContent=e.series.title+' · Episode '+e.n;
+    document.getElementById('l-text').textContent='Episodes 1–'+BW.FREE_EPS+' are free. Unlock this one for '+BW.EP_COINS+' coins and keep it for good.';
+    document.getElementById('l-bal').innerHTML='<span class="coin"></span>';
+    document.getElementById('l-bal').appendChild(document.createTextNode('Your balance: '+c+' coins'));
+    var b=document.getElementById('l-unlock');
+    b.disabled=false;
+    b.textContent=enough?'Unlock for '+BW.EP_COINS+' coins':'Get coins';
+    b.onclick=enough?function(){unlockNow(e)}:openCoins;
+  }
+  function unlockNow(e){
+    var b=document.getElementById('l-unlock'),m=document.getElementById('l-msg');
+    b.disabled=true;m.textContent='';
+    BW.unlock(e).then(function(d){
+      renderTier();
+      if(d.ok){toast('Episode unlocked');started=true;play()}
+      else{m.textContent=d.error||'';renderLock()}
+    });
+  }
+  function openCoins(){
+    if(!video.paused)video.pause();
+    var list=document.getElementById('packs');list.textContent='';
+    BW.packs.forEach(function(p){
+      var b=document.createElement('button');b.type='button';b.className='pack';
+      b.innerHTML='<span><span class="coin"></span><span class="n"></span><span class="extra"></span><small></small></span><span class="p"></span>';
+      b.querySelector('.n').textContent=p.coins+' coins';
+      b.querySelector('.extra').textContent=p.extra||'';
+      b.querySelector('small').textContent=Math.floor(p.coins/BW.EP_COINS)+' episodes';
+      b.querySelector('.p').textContent=p.price;
+      b.addEventListener('click',function(){
+        if(!BW.canBuy()){document.getElementById('coins-msg').textContent='Coins are not on sale yet.';return}
+        BW.buyCoins(p.id,PLAYLIST[cur].id,null,document.getElementById('coins-msg'));
+      });
+      list.appendChild(b);
+    });
+    coinsDlg.showModal();
+  }
+  coinsDlg.querySelector('.x').addEventListener('click',function(){coinsDlg.close()});
+  coinsDlg.addEventListener('click',function(e){if(e.target===coinsDlg)coinsDlg.close()});
+  function toast(msg){var t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);setTimeout(function(){t.remove()},2600)}
 
   function renderSide(e){
     var s=e.series,prog=BW.progress();
@@ -259,6 +355,7 @@ dialog .sub{text-align:center;color:var(--ash);margin:8px auto 22px;max-width:46
     s.eps.forEach(function(ep){
       var b=document.createElement('button');b.type='button';b.textContent=ep.n;b.setAttribute('aria-label','Episode '+ep.n+': '+ep.title);
       b.setAttribute('aria-current',ep===e);
+      if(!BW.canWatch(ep)){b.insertAdjacentHTML('beforeend','<svg class="padlock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>');b.setAttribute('aria-label','Episode '+ep.n+' (locked): '+ep.title)}
       var p=prog[ep.id];if(p&&p.d){var sn=document.createElement('span');sn.className='seen';var i=document.createElement('i');i.style.width=Math.min(100,Math.round(p.t/p.d*100))+'%';sn.appendChild(i);b.appendChild(sn)}
       b.addEventListener('click',function(){go(PLAYLIST.indexOf(ep))});
       grid.appendChild(b);
@@ -281,8 +378,14 @@ dialog .sub{text-align:center;color:var(--ash);margin:8px auto 22px;max-width:46
 
   function play(){
     cover.hidden=true;
-    // Wait for the membership check so Premium members never get an ad.
-    BW.membership().then(playNow);
+    // Wait for the membership check so Premium members never get an ad,
+    // and so a paid episode only plays once it is unlocked.
+    var e=PLAYLIST[cur];
+    BW.membership().then(function(){
+      if(PLAYLIST[cur]!==e)return;
+      if(!BW.canWatch(e)){renderLock();return}
+      setSource(e).then(playNow,function(err){toast(err.message||'This episode could not be loaded.');cover.hidden=false});
+    });
   }
   function playNow(){
     // Resuming an episode that already started never shows another ad.
@@ -395,7 +498,6 @@ dialog .sub{text-align:center;color:var(--ash);margin:8px auto 22px;max-width:46
   // share: copy this episode's link
   document.getElementById('share').addEventListener('click',function(){
     var url=location.href.split('#')[0]+'#'+PLAYLIST[cur].id;
-    function toast(msg){var t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);setTimeout(function(){t.remove()},2200)}
     try{navigator.clipboard.writeText(url).then(function(){toast('Link copied')},function(){toast(url)})}catch(e){toast(url)}
   });
 
@@ -409,7 +511,19 @@ dialog .sub{text-align:center;color:var(--ash);margin:8px auto 22px;max-width:46
   dlg.querySelector('.x').addEventListener('click',closePlans);
   dlg.querySelector('[data-close]').addEventListener('click',closePlans);
   dlg.addEventListener('click',function(e){if(e.target===dlg)closePlans()});
-  BW.membership().then(renderTier);
+  // Back from a coin purchase: credit the pack, then unlock the episode it was bought for.
+  var paid=new URLSearchParams(location.search).get('paid');
+  if(paid){
+    history.replaceState(null,'','/watch'+location.hash);
+    BW.activate(paid).then(function(d){
+      return BW.membership(true).then(function(){
+        renderTier();
+        if(d.added)toast(d.added+' coins added');
+        var e=PLAYLIST[cur];
+        if(d.added&&e&&!BW.canWatch(e)&&BW.coins()>=BW.EP_COINS)unlockNow(e);
+      });
+    });
+  }else BW.membership().then(renderTier);
   function fromHash(){var i=PLAYLIST.findIndex(function(e){return '#'+e.id===location.hash});return i}
   var start=fromHash();
   load(start<0?0:start,false);

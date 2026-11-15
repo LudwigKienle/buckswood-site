@@ -1,0 +1,131 @@
+{
+ "freeEpisodes": 3,
+ "episodeCoins": 30,
+ "updated": "2026-11-14",
+ "series": [
+  {
+   "id": "the-new-cleaner",
+   "title": "The New Cleaner",
+   "rank": 1,
+   "tags": [
+    "Hidden identity",
+    "Revenge",
+    "Office"
+   ],
+   "hook": "They mocked the cleaner. She owns the company.",
+   "logline": "On her first day, the new cleaner gets kicked, mocked and told she's \"done by lunch\" by people who have no idea she just bought the company.",
+   "cover": "/assets/microdramas/cleaner1.jpg",
+   "loop": "/assets/microdramas/loop-cleaner.mp4",
+   "episodes": [
+    {
+     "id": "the-new-cleaner-1",
+     "n": 1,
+     "title": "They humiliated the cleaner. She owns the company.",
+     "length": "2:04",
+     "date": "2026-11-10",
+     "isNew": false,
+     "poster": "/assets/microdramas/cleaner1.jpg",
+     "video": "/media/episodes/the-new-cleaner-1.mp4"
+    },
+    {
+     "id": "the-new-cleaner-2",
+     "n": 2,
+     "title": "She fired him with one sentence: \"You're done by lunch.\"",
+     "length": "1:17",
+     "date": "2026-11-11",
+     "isNew": false,
+     "poster": "/assets/microdramas/cleaner2.jpg",
+     "video": "/media/episodes/the-new-cleaner-2.mp4"
+    },
+    {
+     "id": "the-new-cleaner-3",
+     "n": 3,
+     "title": "He offered half what she paid. She said one word.",
+     "length": "1:15",
+     "date": "2026-11-12",
+     "isNew": false,
+     "poster": "/assets/microdramas/cleaner3.jpg",
+     "video": "/media/episodes/the-new-cleaner-3.mp4"
+    }
+   ]
+  },
+  {
+   "id": "the-anniversary",
+   "title": "The Anniversary",
+   "rank": 2,
+   "tags": [
+    "Betrayal",
+    "Divorce",
+    "Karma"
+   ],
+   "hook": "Divorce papers at dinner. Then his card got declined.",
+   "logline": "On their 15th anniversary he hands his wife divorce papers in front of the whole restaurant. He keeps the house and the accounts. Or so he thinks.",
+   "cover": "/assets/microdramas/anniv1.jpg",
+   "loop": "/assets/microdramas/loop-anniv.mp4",
+   "episodes": [
+    {
+     "id": "the-anniversary-1",
+     "n": 1,
+     "title": "Divorce papers at dinner. Then his card got declined.",
+     "length": "2:05",
+     "date": "2026-11-10",
+     "isNew": false,
+     "poster": "/assets/microdramas/anniv1.jpg",
+     "video": "/media/episodes/the-anniversary-1.mp4"
+    }
+   ]
+  },
+  {
+   "id": "the-worn-jacket",
+   "title": "The Worn Jacket",
+   "rank": 3,
+   "tags": [
+    "Hidden millionaire",
+    "Respect",
+    "Karma"
+   ],
+   "hook": "They mocked his old jacket. He owns the whole dealership.",
+   "logline": "A 71-year-old man in a worn work jacket walks into a luxury car dealership to buy his granddaughter a car. They show him the door. Then the regional director walks in.",
+   "cover": "/assets/microdramas/jacket1.jpg",
+   "loop": "/assets/microdramas/loop-jacket.mp4",
+   "episodes": [
+    {
+     "id": "the-worn-jacket-1",
+     "n": 1,
+     "title": "They mocked his old jacket. He owns the whole dealership.",
+     "length": "1:48",
+     "date": "2026-11-12",
+     "isNew": false,
+     "poster": "/assets/microdramas/jacket1.jpg",
+     "video": "/media/episodes/the-worn-jacket-1.mp4"
+    }
+   ]
+  },
+  {
+   "id": "written-off",
+   "title": "Written Off",
+   "rank": 4,
+   "tags": [
+    "Ageism",
+    "Hidden investor",
+    "Karma"
+   ],
+   "hook": "They shredded his resume. He was the investor.",
+   "logline": "A 67-year-old engineer applies for a job at a young tech startup. They ask if he knows what an app is and feed his resume into the shredder. Then the CEO walks in: \"Mr. Ambler! You're early.\"",
+   "cover": "/assets/microdramas/written1.jpg",
+   "loop": "/assets/microdramas/loop-written.mp4",
+   "episodes": [
+    {
+     "id": "written-off-1",
+     "n": 1,
+     "title": "They shredded his resume. He was the investor.",
+     "length": "1:37",
+     "date": "2026-11-14",
+     "isNew": true,
+     "poster": "/assets/microdramas/written1.jpg",
+     "video": "/media/episodes/written-off-1.mp4"
+    }
+   ]
+  }
+ ]
+}
