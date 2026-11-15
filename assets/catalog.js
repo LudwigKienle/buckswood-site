@@ -13,7 +13,7 @@ window.BW = (function(){
      eps:[
       {file:'the-new-cleaner-1',date:'2026-11-10',poster:'cleaner1',title:'They humiliated the cleaner. She owns the company.',len:'2:04'},
       {file:'the-new-cleaner-2',date:'2026-11-11',poster:'cleaner2',title:'She fired him with one sentence: "You\'re done by lunch."',len:'1:17'},
-      {file:'the-new-cleaner-3',date:'2026-11-12',poster:'cleaner3',title:'He offered half what she paid. She said one word.',len:'1:15',isNew:true}]},
+      {file:'the-new-cleaner-3',date:'2026-11-12',poster:'cleaner3',title:'He offered half what she paid. She said one word.',len:'1:15'}]},
     {id:'the-anniversary',title:'The Anniversary',rank:2,
      tags:['Betrayal','Divorce','Karma'],
      hook:'Divorce papers at dinner. Then his card got declined.',
@@ -27,7 +27,14 @@ window.BW = (function(){
      log:'A 71-year-old man in a worn work jacket walks into a luxury car dealership to buy his granddaughter a car. They show him the door. Then the regional director walks in.',
      loop:'loop-jacket',cover:'jacket1',
      eps:[
-      {file:'the-worn-jacket-1',date:'2026-11-12',poster:'jacket1',title:'They mocked his old jacket. He owns the whole dealership.',len:'1:48',isNew:true}]}
+      {file:'the-worn-jacket-1',date:'2026-11-12',poster:'jacket1',title:'They mocked his old jacket. He owns the whole dealership.',len:'1:48'}]},
+    {id:'written-off',title:'Written Off',rank:4,
+     tags:['Ageism','Hidden investor','Karma'],
+     hook:'They shredded his resume. He was the investor.',
+     log:'A 67-year-old engineer applies for a job at a young tech startup. They ask if he knows what an app is and feed his resume into the shredder. Then the CEO walks in: "Mr. Ambler! You\'re early."',
+     loop:'loop-written',cover:'written1',
+     eps:[
+      {file:'written-off-1',date:'2026-11-14',poster:'written1',title:'They shredded his resume. He was the investor.',len:'1:37',isNew:true}]}
   ];
   var playlist=[];
   series.forEach(function(s){s.eps.forEach(function(e,i){e.series=s;e.n=i+1;e.id=e.file;playlist.push(e)})});
