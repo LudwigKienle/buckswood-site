@@ -38,7 +38,14 @@ window.BW = (function(){
      log:'A 67-year-old engineer applies for a job at a young tech startup. They ask if he knows what an app is and feed his resume into the shredder. Then the CEO walks in: "Mr. Ambler! You\'re early."',
      loop:'loop-written',cover:'written1',
      eps:[
-      {file:'written-off-1',date:'2026-11-14',poster:'written1',title:'They shredded his resume. He was the investor.',len:'1:37',isNew:true}]}
+      {file:'written-off-1',date:'2026-11-14',poster:'written1',title:'They shredded his resume. He was the investor.',len:'1:37'}]},
+    {id:'sisters-at-the-stove',title:'Sisters at the Stove',rank:5,
+     tags:['Family secrets','Sisters','Inheritance'],
+     hook:'She stayed 12 years. Her sister got famous on her soup.',
+     log:'The night of their mother\'s funeral, a famous TV chef comes home to South Philly to sell the family restaurant. Her older sister never left the kitchen. Then she hands her a spoon of soup: "That\'s my handwriting. I was sixteen."',
+     loop:'loop-sisters',cover:'sisters1',
+     eps:[
+      {file:'sisters-at-the-stove-1',date:'2026-11-16',poster:'sisters1',title:'She stayed 12 years. Her sister got famous on her soup.',len:'1:53',isNew:true}]}
   ];
   var playlist=[];
   series.forEach(function(s){s.eps.forEach(function(e,i){e.series=s;e.n=i+1;e.id=e.file;e.locked=e.n>FREE_EPS;playlist.push(e)})});
