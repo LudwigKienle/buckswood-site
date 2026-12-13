@@ -2,8 +2,9 @@
 // POST /api/login {email} – emails a link to the address Stripe has for the customer.
 //   Always answers the same way, so nobody can test which addresses are customers.
 // GET  /api/login?t=… – opens the link: sets the Premium cookie and goes to /premium.
-import {configured, stripe, json, fail, SITE, signLink, verifyLink, sessionCookie, activeSubscription, isCompEmail} from './_lib.js';
-import {mailConfigured, sendMail, escapeHtml} from './_mail.js';
+import {configured, stripe, json, fail, SITE, verifyLink, sessionCookie, activeSubscription, isCompEmail} from './_lib.js';
+import {mailConfigured} from './_mail.js';
+import {sendLoginLink} from './_signin.js';
 
 const LINK_MINUTES = 30;
 const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/;
@@ -28,14 +29,7 @@ export async function POST(request) {
   try {
     const c = await findCustomer(email);
     if (!c) return done;
-    const token = signLink({c: c.id, exp: Date.now() + LINK_MINUTES * 60000});
-    const url = SITE + '/api/login?t=' + encodeURIComponent(token);
-    await sendMail({
-      to: c.email || email,
-      subject: 'Your Buckswood sign-in link',
-      text: `Open this link to use your Buckswood membership in this browser:\n\n${url}\n\nThe link works for ${LINK_MINUTES} minutes. If you did not ask for it, you can ignore this email.`,
-      html: `<p>Open this link to use your Buckswood membership in this browser:</p><p><a href="${escapeHtml(url)}">Sign in to Buckswood</a></p><p>The link works for ${LINK_MINUTES} minutes. If you did not ask for it, you can ignore this email.</p>`
-    });
+    await sendLoginLink({customer: c.id, email: c.email || email, minutes: LINK_MINUTES});
     return done;
   } catch (err) {
     return fail(err);

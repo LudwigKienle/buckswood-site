@@ -108,6 +108,10 @@ dialog .sub{text-align:center;color:var(--ash);margin:8px auto 22px;max-width:46
 .lock .bal{font-size:13px;color:var(--ash)}
 .lock .btn{width:100%}
 .lock .msg{font-size:13px;color:var(--bucket);min-height:1em}
+.lock .signin{font-size:14px;color:var(--paper);text-align:center;text-decoration:none;padding:6px 0}
+.lock .signin b{text-decoration:underline}
+.signin-note{text-align:center;font-size:14px;color:var(--paper);margin:14px 0 0}
+.signin-note a{color:var(--paper);font-weight:700}
 .epgrid button .padlock{position:absolute;top:5px;right:5px;width:13px;height:13px;opacity:.7}
 .coin{display:inline-block;width:.9em;height:.9em;border-radius:50%;background:var(--bucket);vertical-align:-.08em;margin-right:5px}
 .packs{display:grid;gap:10px}
@@ -170,6 +174,7 @@ dialog .sub{text-align:center;color:var(--ash);margin:8px auto 22px;max-width:46
         <button class="btn btn-spot" id="l-unlock" type="button"></button>
         <button class="btn" data-plans type="button">Every episode with Premium</button>
         <span class="msg" id="l-msg" role="status"></span>
+        <a class="signin" href="/premium#login">Already Premium on another device? <b>Sign in</b></a>
       </div>
       <div class="overlay"><h1 id="o-series"></h1><p id="o-title"></p><span class="eptag" id="o-ep"></span></div>
       <div class="next" id="upnext">
@@ -217,6 +222,7 @@ dialog .sub{text-align:center;color:var(--ash);margin:8px auto 22px;max-width:46
       <a class="btn btn-spot" id="buy" href="/premium">Go Premium</a>
     </div>
   </div>
+  <p class="signin-note">Already Premium on another device? <a href="/premium#login">Sign in with your email</a></p>
   <p class="demo" id="plan-msg" role="status">Payment through Stripe · <a href="/agb">Terms</a> · <a href="/widerruf">Withdrawal</a> · <a href="/kuendigen">Verträge hier kündigen</a></p>
 </dialog>
 
@@ -225,6 +231,7 @@ dialog .sub{text-align:center;color:var(--ash);margin:8px auto 22px;max-width:46
   <h2>Get coins</h2>
   <p class="sub">One episode costs 30 coins. Coins never expire.</p>
   <div class="packs" id="packs"></div>
+  <p class="signin-note">Already Premium? Every episode is included, no coins needed. <a href="/premium#login">Sign in with your email</a></p>
   <p class="demo" id="coins-msg" role="status">Payment through Stripe · <a href="/agb">Terms</a> · <a href="/widerruf">Withdrawal</a></p>
 </dialog>
 
@@ -518,6 +525,7 @@ dialog .sub{text-align:center;color:var(--ash);margin:8px auto 22px;max-width:46
     BW.activate(paid).then(function(d){
       return BW.membership(true).then(function(){
         renderTier();
+        if(d.premiumElsewhere){var t='Your email already has Premium. Open the sign-in link we just emailed you on this device.';toast(t);renderLock();document.getElementById('l-msg').textContent=t;return}
         if(d.added)toast(d.added+' coins added');
         var e=PLAYLIST[cur];
         if(d.added&&e&&!BW.canWatch(e)&&BW.coins()>=BW.EP_COINS)unlockNow(e);
