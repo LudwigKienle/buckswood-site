@@ -45,8 +45,55 @@ window.BW = (function(){
      log:'The night of their mother\'s funeral, a famous TV chef comes home to South Philly to sell the family restaurant. Her older sister never left the kitchen. Then she hands her a spoon of soup: "That\'s my handwriting. I was sixteen."',
      loop:'loop-sisters',cover:'sisters1',
      eps:[
-      {file:'sisters-at-the-stove-1',date:'2026-11-16',poster:'sisters1',title:'She stayed 12 years. Her sister got famous on her soup.',len:'1:53',isNew:true}]}
+      {file:'sisters-at-the-stove-1',date:'2026-11-16',poster:'sisters1',title:'She stayed 12 years. Her sister got famous on her soup.',len:'1:53'}]},
+    {id:'the-emergency-date',title:'The Emergency Date',rank:6,
+     tags:['Hidden billionaire','Romance','Betrayal'],
+     hook:'She took the homeless man home. He owns the company.',
+     log:'The day Grace expects a proposal, she finds out her boyfriend has been cheating on her with her sister for years. Her only ally is the bearded stranger security just threw out of the bank. She brings him to the company ball as her emergency date. Nobody knows he owns the company.',
+     loop:'https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/aa9e4952-fa85-49ae-b1f4-cc6c7c2bcec7.mp4',loopImg:'https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/fd407b06-404f-4380-ab22-58dc13ce546b.jpg',cover:'https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/d62348de-9102-4312-802e-18eaada6c739.jpg',
+     eps:[
+      {file:'the-emergency-date-1',date:'2026-12-12',poster:'https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/d62348de-9102-4312-802e-18eaada6c739.jpg',src:'https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/2962ef63-0d09-4051-90fa-36d31ff90453.mp4',title:'She thought he\'d propose today. He brought her sister.',len:'2:02'},
+      {file:'the-emergency-date-2',date:'2026-12-12',poster:'https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/b726dff5-1347-40b6-b07e-dd8f61d2c537.jpg',src:'https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/b213b204-015b-4cbe-a1cc-c8c8fcc711ab.mp4',title:'She took the homeless man home. After a shave, she couldn\'t look away.',len:'2:04'},
+      {file:'the-emergency-date-3',date:'2026-12-13',poster:'https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/65cfefa6-c743-4105-93cb-be19b7782be1.jpg',src:'https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/35d0b005-34ff-4832-837e-54448865ad04.mp4',title:'He handed her the mic to humiliate her. She exposed him instead.',len:'2:05'},
+      {file:'the-emergency-date-4',date:'2026-12-13',poster:'https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/1d47c491-c9eb-4d8f-8dda-d73a17a83ac0.jpg',title:'Her mother called him a beggar. "If he goes, I go."',len:'2:05'},
+      {file:'the-emergency-date-5',date:'2026-12-13',poster:'https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/7a25c012-7c8a-43f1-b6a1-143b43ac38da.jpg',title:'They laughed at her "homeless" date. Then he took the stage.',len:'1:52'},
+      {file:'the-emergency-date-6',date:'2026-12-13',poster:'https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/745f98d0-8f3c-4621-a6b8-f1b544f11bbf.jpg',title:'She paid back the billionaire. In coins.',len:'1:54',isNew:true}]},
+    {id:'the-homecoming',title:'The Homecoming',rank:7,
+     tags:['Hidden billionaire','Soldier','Betrayal'],
+     hook:'He came home to propose. She was already wearing another man\'s ring.',
+     log:'After four years overseas, Staff Sergeant Cole Harlan lands with a ring in his pocket. At the airport his girlfriend already wears someone else\'s, from the rich new boyfriend her mother picked. "Bye, loser." What none of them know: everything the new boyfriend shows off belongs to Cole\'s company.',
+     loop:'https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/55e0e079-d1eb-4061-95c5-82b8670a27a9.mp4',loopImg:'https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/4e086288-107d-4e37-a981-78f08b1e95db.jpg',cover:'https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/acde1875-31af-451e-9075-e129ff966935.jpg',
+     eps:[
+      {file:'the-homecoming-1',date:'2026-12-13',poster:'https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/acde1875-31af-451e-9075-e129ff966935.jpg',src:'https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/54868024-86b9-447d-9778-b31ee192d8cc.mp4',title:'He came home to propose. She was already wearing another man\'s ring.',len:'2:04',isNew:true}]},
+    {id:'the-wedding-bill',title:'The Wedding Bill',rank:8,
+     tags:['Family','Wedding','Karma'],
+     hook:'She seated the groom\'s mother by the kitchen. Then the bill came.',
+     log:'At her son\'s wedding, Rosa, a widowed seamstress, is seated by the kitchen door and mocked for her homemade dress. Then the bride\'s father, who promised "tonight is on me", learns that every card has been declined.',
+     loop:'https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/d13514a3-0783-4beb-910f-9c42d691f1c4.mp4',loopImg:'https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/ff37ae0d-8f29-4277-a9b4-2f85e2a2b857.jpg',cover:'https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/5f650bde-1ac6-4a98-bb99-45698fd6aaae.jpg',
+     eps:[
+      {file:'the-wedding-bill-1',date:'2026-12-04',poster:'https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/5f650bde-1ac6-4a98-bb99-45698fd6aaae.jpg',src:'https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/c7aa4748-b95e-434b-8114-3c107f7d775d.mp4',title:'She seated the groom\'s mother by the kitchen. Then the bill came.',len:'1:53'}]},
+    {id:'the-night-nurse',title:'The Night Nurse',rank:9,
+     tags:['Hidden identity','Hospital','Karma'],
+     hook:'She slapped the night nurse. Then her son needed surgery.',
+     log:'Late at night in the ER, a rich wife demands to be treated before a feverish child and slaps the woman in plain scrubs who says no. Minutes later her own son is rushed in. "Page the chief of trauma!"',
+     loop:'https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/8d889788-b55c-46b4-b8b5-f5ca42b5e39f.mp4',loopImg:'https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/0e188230-7ced-47e2-9b93-3705b086f1ae.jpg',cover:'https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/fcf039ec-4598-4828-993e-c62bed289371.jpg',
+     eps:[
+      {file:'the-night-nurse-1',date:'2026-11-30',poster:'https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/fcf039ec-4598-4828-993e-c62bed289371.jpg',src:'https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/88eabec9-6189-4839-9337-47873197e2e8.mp4',title:'She slapped the night nurse. Then her son needed surgery.',len:'1:38'}]},
+    {id:'the-reunion',title:'The Reunion',rank:10,
+     tags:['Hidden identity','Revenge','Reunion'],
+     hook:'She spilled wine on her at the reunion. Then the guest of honor was announced.',
+     log:'Ten years after school, Nora walks into the class reunion and the old queen bee pours red wine over her dress at the door. All night everyone fawns over the wrong woman, believing she is the donor who rebuilt the school.',
+     loop:'https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/651fbc78-155d-44c5-8620-4417df969bf7.mp4',loopImg:'https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/321d8e2b-4bfd-4245-bd17-81b35328dadc.jpg',cover:'https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/5f307745-25a7-4de1-9202-5c5798bdd0e8.jpg',
+     eps:[
+      {file:'the-reunion-1',date:'2026-11-30',poster:'https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/5f307745-25a7-4de1-9202-5c5798bdd0e8.jpg',src:'https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/be6c1cff-3bac-4ca5-a0ac-35f41893c7ca.mp4',title:'She spilled wine on her at the reunion. Then the guest of honor was announced.',len:'1:21'}]}
   ];
+  // Asset names are files in assets/microdramas/ (without extension), or full https URLs
+  // (newer episodes are served from the Higgsfield CDN). loopImg goes with a URL loop.
+  function isUrl(n){return /^https?:\/\//.test(n||'')}
+  function img(n){return isUrl(n)?n:'assets/microdramas/'+n+'.jpg'}
+  function loopVid(s){return isUrl(s.loop)?s.loop:'assets/microdramas/'+s.loop+'.mp4'}
+  function loopImg(s){return s.loopImg||img(s.loop)}
+  function freeSrc(e){return e.src||'media/episodes/'+e.file+'.mp4'}
   var playlist=[];
   series.forEach(function(s){s.eps.forEach(function(e,i){e.series=s;e.n=i+1;e.id=e.file;e.locked=e.n>FREE_EPS;playlist.push(e)})});
 
@@ -80,7 +127,7 @@ window.BW = (function(){
   }
 
   return {
-    series:series,playlist:playlist,
+    series:series,playlist:playlist,img:img,loopVid:loopVid,loopImg:loopImg,freeSrc:freeSrc,
     tags:series.reduce(function(a,s){s.tags.forEach(function(t){if(a.indexOf(t)<0)a.push(t)});return a},[]),
     find:function(id){return playlist.filter(function(e){return e.id===id})[0]},
     progress:function(){return read('bw-progress')||{}},
@@ -109,7 +156,7 @@ window.BW = (function(){
     },
     // Where the video file is: static for free episodes, from /api/play for paid ones.
     source:function(e){
-      if(!e.locked)return Promise.resolve('media/episodes/'+e.file+'.mp4');
+      if(!e.locked)return Promise.resolve(freeSrc(e));
       return fetch('/api/play?ep='+encodeURIComponent(e.id),{credentials:'same-origin'})
         .then(function(r){return r.json()}).then(function(d){if(d.url)return d.url;throw new Error(d.error||'')});
     }

@@ -21,7 +21,7 @@ Local preview: any static server that maps `/watch` to `watch.html` (e.g. `npx s
 
 ## Microdramas
 
-- Episodes: `media/episodes/` (720p MP4). To add one: encode it to 720×1280 H.264 with faststart, add a poster still to `assets/microdramas/`, add an entry in `assets/catalog.js`.
+- Episodes: `media/episodes/` (720p MP4). Newer episodes are hosted on the Higgsfield CDN instead: in `assets/catalog.js` an episode can have `src` (full video URL), and `poster`, `cover`, `loop` (+ `loopImg`) can be full https URLs instead of file names in `assets/microdramas/`. Paid episodes hosted that way go into the Vercel env var `PAID_EPISODE_URLS` (JSON `{"<episode-id>":"https://…"}`), which `/api/play` checks before Vercel Blob. To add one: encode it to 720×1280 H.264 with faststart, add a poster still to `assets/microdramas/`, add an entry in `assets/catalog.js`.
 - Free viewers get a pre-roll ad through the Google IMA SDK; Premium viewers get none. Settings sit at the top of the script in `watch.html`:
   - `AD_TAG`: currently Google's public **sample** tag. Replace it with the VAST tag of your own Google Ad Manager ad unit before launch.
   - `STRIPE_LINK`: Stripe Payment Link for Premium. Empty = "Notify me" mail link.
