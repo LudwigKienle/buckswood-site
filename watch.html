@@ -272,11 +272,11 @@ dialog .sub{text-align:center;color:var(--ash);margin:8px auto 22px;max-width:46
     fresh=true;
     video.removeAttribute('controls');
     srcFor=null;
-    if(e.locked)video.removeAttribute('src');else{video.src='media/episodes/'+e.file+'.mp4';srcFor=e}
-    video.poster='assets/microdramas/'+e.poster+'.jpg';
-    lock.style.backgroundImage='url(assets/microdramas/'+e.poster+'.jpg)';
+    if(e.locked)video.removeAttribute('src');else{video.src=BW.freeSrc(e);srcFor=e}
+    video.poster=BW.img(e.poster);
+    lock.style.backgroundImage='url('+BW.img(e.poster)+')';
     renderLock();
-    cover.style.backgroundImage='url(assets/microdramas/'+e.poster+'.jpg)';
+    cover.style.backgroundImage='url('+BW.img(e.poster)+')';
     cover.hidden=!!autoplay;
     stage.classList.remove('playing');stage.classList.add('paused');
     document.getElementById('o-series').textContent=s.title;
@@ -367,7 +367,7 @@ dialog .sub{text-align:center;color:var(--ash);margin:8px auto 22px;max-width:46
       BW.series.filter(function(o){return o!==s}).forEach(function(o){
         var a=document.createElement('a');a.className='card reveal';a.href='#'+o.eps[0].id;
         a.innerHTML='<div class="frame"><img class="still" alt="" loading="lazy"><div class="cap"><b></b><small></small></div></div>';
-        a.querySelector('img').src='assets/microdramas/'+o.cover+'.jpg';
+        a.querySelector('img').src=BW.img(o.cover);
         a.querySelector('b').textContent=o.title;a.querySelector('small').textContent=o.eps.length+(o.eps.length>1?' episodes':' episode');
         a.addEventListener('click',function(ev){ev.preventDefault();go(PLAYLIST.indexOf(o.eps[0]))});
         more.appendChild(a);

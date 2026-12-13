@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="/assets/consent.css">
 <link rel="stylesheet" href="assets/platform.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.buckswood.art/#org","name":"Buckswood Studios","url":"https://www.buckswood.art/","logo":"https://www.buckswood.art/assets/mark.png","email":"luikienle@gmail.com","founder":{"@type":"Person","name":"Ludwig Maximillian Kienle"},"sameAs":["https://www.youtube.com/@Buckswood-Studios"]},{"@type":"WebSite","name":"Buckswood Studios","url":"https://www.buckswood.art/","publisher":{"@id":"https://www.buckswood.art/#org"},"inLanguage":"en"},{"@type":"ItemList","name":"Series","itemListElement":[{"@type":"ListItem","position":1,"url":"https://www.buckswood.art/series/the-new-cleaner"},{"@type":"ListItem","position":2,"url":"https://www.buckswood.art/series/the-anniversary"},{"@type":"ListItem","position":3,"url":"https://www.buckswood.art/series/the-worn-jacket"},{"@type":"ListItem","position":4,"url":"https://www.buckswood.art/series/written-off"},{"@type":"ListItem","position":5,"url":"https://www.buckswood.art/series/sisters-at-the-stove"}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.buckswood.art/#org","name":"Buckswood Studios","url":"https://www.buckswood.art/","logo":"https://www.buckswood.art/assets/mark.png","email":"luikienle@gmail.com","founder":{"@type":"Person","name":"Ludwig Maximillian Kienle"},"sameAs":["https://www.youtube.com/@Buckswood-Studios","https://www.instagram.com/buckswoodstudios/"]},{"@type":"WebSite","name":"Buckswood Studios","url":"https://www.buckswood.art/","publisher":{"@id":"https://www.buckswood.art/#org"},"inLanguage":"en"},{"@type":"ItemList","name":"Series","itemListElement":[{"@type":"ListItem","position":1,"url":"https://www.buckswood.art/series/the-new-cleaner"},{"@type":"ListItem","position":2,"url":"https://www.buckswood.art/series/the-anniversary"},{"@type":"ListItem","position":3,"url":"https://www.buckswood.art/series/the-worn-jacket"},{"@type":"ListItem","position":4,"url":"https://www.buckswood.art/series/written-off"},{"@type":"ListItem","position":5,"url":"https://www.buckswood.art/series/sisters-at-the-stove"},{"@type":"ListItem","position":6,"url":"https://www.buckswood.art/series/the-emergency-date"},{"@type":"ListItem","position":7,"url":"https://www.buckswood.art/series/the-homecoming"},{"@type":"ListItem","position":8,"url":"https://www.buckswood.art/series/the-wedding-bill"},{"@type":"ListItem","position":9,"url":"https://www.buckswood.art/series/the-night-nurse"},{"@type":"ListItem","position":10,"url":"https://www.buckswood.art/series/the-reunion"}]}]}
 </script>
 <style>
 /* featured banner */
@@ -190,6 +190,7 @@
     <nav aria-label="Footer">
       <a href="about">About &amp; partners</a>
       <a href="https://www.youtube.com/@Buckswood-Studios">YouTube</a>
+      <a href="https://www.instagram.com/buckswoodstudios/">Instagram</a>
       <a href="editor">AI Video Production Editor</a>
       <a href="/agb">AGB</a>
       <a href="/widerruf">Widerruf</a>
@@ -206,7 +207,7 @@
 <script>
 (function(){
   var BW=window.BW,S=BW.series;
-  function img(src,alt){var i=document.createElement('img');i.src='assets/microdramas/'+src+'.jpg';i.alt=alt||'';i.loading='lazy';i.className='still';return i}
+  function img(src,alt){var i=document.createElement('img');i.src=BW.img(src);i.alt=alt||'';i.loading='lazy';i.className='still';return i}
   function card(href,poster,title,sub,badges){
     var a=document.createElement('a');a.className='card reveal';a.href=href;
     var f=document.createElement('div');f.className='frame';f.appendChild(img(poster,''));
@@ -242,7 +243,7 @@
   });
   function show(i){
     cur=i;var s=S[i],last=latest(s);
-    document.getElementById('f-backdrop').style.backgroundImage='url(assets/microdramas/'+s.cover+'.jpg)';
+    document.getElementById('f-backdrop').style.backgroundImage='url('+BW.img(s.cover)+')';
     document.getElementById('f-title').textContent=s.title;
     document.getElementById('f-hook').textContent=s.hook;
     document.getElementById('f-log').textContent=s.log;
@@ -252,7 +253,7 @@
     s.tags.forEach(function(t){var c=document.createElement('span');c.className='chip';c.textContent=t;tags.appendChild(c)});
     document.getElementById('f-play').href='watch#'+s.eps[0].id;
     var l=document.getElementById('f-latest');l.href='series/'+s.id;l.textContent='All episodes';
-    video.poster='assets/microdramas/'+s.loop+'.jpg';video.src='assets/microdramas/'+s.loop+'.mp4';
+    video.poster=BW.loopImg(s);video.src=BW.loopVid(s);
     if(!calm)video.play().catch(function(){});
     picker.querySelectorAll('button').forEach(function(b,j){b.setAttribute('aria-current',j===i);b.querySelector('img').classList.toggle('lit',j===i)});
   }

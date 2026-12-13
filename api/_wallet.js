@@ -56,8 +56,15 @@ export function publicWallet(w) {
   return {coins: w.coins, unlocked: w.unlocked};
 }
 
-// Address of a paid episode in Vercel Blob, or null if it is not uploaded yet.
+// Address of a paid episode, or null if it is not online yet. First the
+// PAID_EPISODE_URLS environment variable (JSON {"<episode-id>": "https://…"},
+// for files hosted elsewhere, e.g. the Higgsfield CDN), then Vercel Blob.
+function paidMap() {
+  try { return JSON.parse(process.env.PAID_EPISODE_URLS || '{}'); } catch { return {}; }
+}
 export async function lockedUrl(id) {
+  const mapped = paidMap()[id];
+  if (typeof mapped === 'string' && /^https:\/\//.test(mapped)) return mapped;
   const token = process.env.BLOB_READ_WRITE_TOKEN;
   if (!token) return null;
   const res = await fetch('https://blob.vercel-storage.com/?prefix=' + encodeURIComponent('episodes/' + id + '.mp4') + '&limit=1', {

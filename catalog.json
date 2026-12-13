@@ -1,7 +1,7 @@
 {
  "freeEpisodes": 3,
  "episodeCoins": 30,
- "updated": "2026-11-16",
+ "updated": "2026-12-13",
  "series": [
   {
    "id": "the-new-cleaner",
@@ -147,9 +147,189 @@
      "title": "She stayed 12 years. Her sister got famous on her soup.",
      "length": "1:53",
      "date": "2026-11-16",
-     "isNew": true,
+     "isNew": false,
      "poster": "/assets/microdramas/sisters1.jpg",
      "video": "/media/episodes/sisters-at-the-stove-1.mp4"
+    }
+   ]
+  },
+  {
+   "id": "the-emergency-date",
+   "title": "The Emergency Date",
+   "rank": 6,
+   "tags": [
+    "Hidden billionaire",
+    "Romance",
+    "Betrayal"
+   ],
+   "hook": "She took the homeless man home. He owns the company.",
+   "logline": "The day Grace expects a proposal, she finds out her boyfriend has been cheating on her with her sister for years. Her only ally is the bearded stranger security just threw out of the bank. She brings him to the company ball as her emergency date. Nobody knows he owns the company.",
+   "cover": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/d62348de-9102-4312-802e-18eaada6c739.jpg",
+   "loop": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/aa9e4952-fa85-49ae-b1f4-cc6c7c2bcec7.mp4",
+   "episodes": [
+    {
+     "id": "the-emergency-date-1",
+     "n": 1,
+     "title": "She thought he'd propose today. He brought her sister.",
+     "length": "2:02",
+     "date": "2026-12-12",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/d62348de-9102-4312-802e-18eaada6c739.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/2962ef63-0d09-4051-90fa-36d31ff90453.mp4"
+    },
+    {
+     "id": "the-emergency-date-2",
+     "n": 2,
+     "title": "She took the homeless man home. After a shave, she couldn't look away.",
+     "length": "2:04",
+     "date": "2026-12-12",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/b726dff5-1347-40b6-b07e-dd8f61d2c537.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/b213b204-015b-4cbe-a1cc-c8c8fcc711ab.mp4"
+    },
+    {
+     "id": "the-emergency-date-3",
+     "n": 3,
+     "title": "He handed her the mic to humiliate her. She exposed him instead.",
+     "length": "2:05",
+     "date": "2026-12-13",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/65cfefa6-c743-4105-93cb-be19b7782be1.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/35d0b005-34ff-4832-837e-54448865ad04.mp4"
+    },
+    {
+     "id": "the-emergency-date-4",
+     "n": 4,
+     "title": "Her mother called him a beggar. \"If he goes, I go.\"",
+     "length": "2:05",
+     "date": "2026-12-13",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/1d47c491-c9eb-4d8f-8dda-d73a17a83ac0.jpg",
+     "locked": true
+    },
+    {
+     "id": "the-emergency-date-5",
+     "n": 5,
+     "title": "They laughed at her \"homeless\" date. Then he took the stage.",
+     "length": "1:52",
+     "date": "2026-12-13",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/7a25c012-7c8a-43f1-b6a1-143b43ac38da.jpg",
+     "locked": true
+    },
+    {
+     "id": "the-emergency-date-6",
+     "n": 6,
+     "title": "She paid back the billionaire. In coins.",
+     "length": "1:54",
+     "date": "2026-12-13",
+     "isNew": true,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/745f98d0-8f3c-4621-a6b8-f1b544f11bbf.jpg",
+     "locked": true
+    }
+   ]
+  },
+  {
+   "id": "the-homecoming",
+   "title": "The Homecoming",
+   "rank": 7,
+   "tags": [
+    "Hidden billionaire",
+    "Soldier",
+    "Betrayal"
+   ],
+   "hook": "He came home to propose. She was already wearing another man's ring.",
+   "logline": "After four years overseas, Staff Sergeant Cole Harlan lands with a ring in his pocket. At the airport his girlfriend already wears someone else's, from the rich new boyfriend her mother picked. \"Bye, loser.\" What none of them know: everything the new boyfriend shows off belongs to Cole's company.",
+   "cover": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/acde1875-31af-451e-9075-e129ff966935.jpg",
+   "loop": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/55e0e079-d1eb-4061-95c5-82b8670a27a9.mp4",
+   "episodes": [
+    {
+     "id": "the-homecoming-1",
+     "n": 1,
+     "title": "He came home to propose. She was already wearing another man's ring.",
+     "length": "2:04",
+     "date": "2026-12-13",
+     "isNew": true,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/acde1875-31af-451e-9075-e129ff966935.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/54868024-86b9-447d-9778-b31ee192d8cc.mp4"
+    }
+   ]
+  },
+  {
+   "id": "the-wedding-bill",
+   "title": "The Wedding Bill",
+   "rank": 8,
+   "tags": [
+    "Family",
+    "Wedding",
+    "Karma"
+   ],
+   "hook": "She seated the groom's mother by the kitchen. Then the bill came.",
+   "logline": "At her son's wedding, Rosa, a widowed seamstress, is seated by the kitchen door and mocked for her homemade dress. Then the bride's father, who promised \"tonight is on me\", learns that every card has been declined.",
+   "cover": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/5f650bde-1ac6-4a98-bb99-45698fd6aaae.jpg",
+   "loop": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/d13514a3-0783-4beb-910f-9c42d691f1c4.mp4",
+   "episodes": [
+    {
+     "id": "the-wedding-bill-1",
+     "n": 1,
+     "title": "She seated the groom's mother by the kitchen. Then the bill came.",
+     "length": "1:53",
+     "date": "2026-12-04",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/5f650bde-1ac6-4a98-bb99-45698fd6aaae.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/c7aa4748-b95e-434b-8114-3c107f7d775d.mp4"
+    }
+   ]
+  },
+  {
+   "id": "the-night-nurse",
+   "title": "The Night Nurse",
+   "rank": 9,
+   "tags": [
+    "Hidden identity",
+    "Hospital",
+    "Karma"
+   ],
+   "hook": "She slapped the night nurse. Then her son needed surgery.",
+   "logline": "Late at night in the ER, a rich wife demands to be treated before a feverish child and slaps the woman in plain scrubs who says no. Minutes later her own son is rushed in. \"Page the chief of trauma!\"",
+   "cover": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/fcf039ec-4598-4828-993e-c62bed289371.jpg",
+   "loop": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/8d889788-b55c-46b4-b8b5-f5ca42b5e39f.mp4",
+   "episodes": [
+    {
+     "id": "the-night-nurse-1",
+     "n": 1,
+     "title": "She slapped the night nurse. Then her son needed surgery.",
+     "length": "1:38",
+     "date": "2026-11-30",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/fcf039ec-4598-4828-993e-c62bed289371.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/88eabec9-6189-4839-9337-47873197e2e8.mp4"
+    }
+   ]
+  },
+  {
+   "id": "the-reunion",
+   "title": "The Reunion",
+   "rank": 10,
+   "tags": [
+    "Hidden identity",
+    "Revenge",
+    "Reunion"
+   ],
+   "hook": "She spilled wine on her at the reunion. Then the guest of honor was announced.",
+   "logline": "Ten years after school, Nora walks into the class reunion and the old queen bee pours red wine over her dress at the door. All night everyone fawns over the wrong woman, believing she is the donor who rebuilt the school.",
+   "cover": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/5f307745-25a7-4de1-9202-5c5798bdd0e8.jpg",
+   "loop": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/651fbc78-155d-44c5-8620-4417df969bf7.mp4",
+   "episodes": [
+    {
+     "id": "the-reunion-1",
+     "n": 1,
+     "title": "She spilled wine on her at the reunion. Then the guest of honor was announced.",
+     "length": "1:21",
+     "date": "2026-11-30",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/5f307745-25a7-4de1-9202-5c5798bdd0e8.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/be6c1cff-3bac-4ca5-a0ac-35f41893c7ca.mp4"
     }
    ]
   }

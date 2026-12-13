@@ -17,6 +17,9 @@ const {series} = sandbox.window.BW;
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const iso = len => { const [m, s] = len.split(':').map(Number); return `PT${m}M${s}S`; };
+const BWX = sandbox.window.BW;
+const rel = u => /^https?:/.test(u) ? u : '/' + u;
+const abs = u => /^https?:/.test(u) ? u : SITE + '/' + u;
 const plural = n => n + (n === 1 ? ' episode' : ' episodes');
 
 function page(s) {
@@ -28,19 +31,19 @@ function page(s) {
     '@graph': [
       {
         '@type': 'TVSeries', '@id': url, name: s.title, url, description: s.log,
-        image: `${SITE}/assets/microdramas/${s.cover}.jpg`, genre: s.tags, inLanguage: 'en',
+        image: `${abs(BWX.img(s.cover))}`, genre: s.tags, inLanguage: 'en',
         numberOfEpisodes: s.eps.length, startDate: first.date,
         productionCompany: {'@type': 'Organization', name: 'Buckswood Studios', url: SITE + '/'},
         trailer: {
           '@type': 'VideoObject', name: `${s.title} – Trailer`, description: s.hook,
-          thumbnailUrl: [`${SITE}/assets/microdramas/${s.loop}.jpg`],
+          thumbnailUrl: [`${abs(BWX.loopImg(s))}`],
           uploadDate: first.date, duration: 'PT6S',
-          contentUrl: `${SITE}/assets/microdramas/${s.loop}.mp4`
+          contentUrl: `${abs(BWX.loopVid(s))}`
         },
         episode: s.eps.map(e => ({
           '@type': 'TVEpisode', episodeNumber: e.n, name: e.title,
           url: `${SITE}/watch#${e.id}`, datePublished: e.date, timeRequired: iso(e.len),
-          image: `${SITE}/assets/microdramas/${e.poster}.jpg`
+          image: `${abs(BWX.img(e.poster))}`
         }))
       },
       {
@@ -67,7 +70,7 @@ function page(s) {
 <meta property="og:url" content="${url}">
 <meta property="og:title" content="${esc(s.title)} – Buckswood Studios">
 <meta property="og:description" content="${esc(s.hook)}">
-<meta property="og:image" content="${SITE}/assets/microdramas/${s.cover}.jpg">
+<meta property="og:image" content="${abs(BWX.img(s.cover))}">
 <meta property="og:image:width" content="540">
 <meta property="og:image:height" content="960">
 <meta name="twitter:card" content="summary_large_image">
@@ -128,20 +131,20 @@ function page(s) {
         <a class="btn" href="/#plans">Watch without ads</a>
       </div>
     </div>
-    <div class="trailer"><video src="/assets/microdramas/${s.loop}.mp4" poster="/assets/microdramas/${s.loop}.jpg" muted loop playsinline autoplay preload="metadata" aria-label="${esc(s.title)} trailer"></video></div>
+    <div class="trailer"><video src="${rel(BWX.loopVid(s))}" poster="${rel(BWX.loopImg(s))}" muted loop playsinline autoplay preload="metadata" aria-label="${esc(s.title)} trailer"></video></div>
   </section>
 
   <section class="row" aria-labelledby="eps">
     <div class="row-head"><h2 id="eps">Episodes</h2><span class="label">${plural(s.eps.length)} · a new episode every day</span></div>
     <ol class="eplist">
-${s.eps.map(e => `      <li><a href="/watch#${e.id}"><span class="th"><img src="/assets/microdramas/${e.poster}.jpg" alt="${esc(s.title)}, episode ${e.n}" loading="lazy" width="540" height="960"></span><span><small>Episode ${e.n} · <time datetime="${e.date}">${new Date(e.date + 'T12:00:00Z').toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'})}</time></small><b>${esc(e.title)}</b></span><span class="len">${e.len}</span></a></li>`).join('\n')}
+${s.eps.map(e => `      <li><a href="/watch#${e.id}"><span class="th"><img src="${rel(BWX.img(e.poster))}" alt="${esc(s.title)}, episode ${e.n}" loading="lazy" width="540" height="960"></span><span><small>Episode ${e.n} · <time datetime="${e.date}">${new Date(e.date + 'T12:00:00Z').toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'})}</time></small><b>${esc(e.title)}</b></span><span class="len">${e.len}</span></a></li>`).join('\n')}
     </ol>
   </section>
 
   <section class="row" aria-labelledby="more">
     <div class="row-head"><h2 id="more">More series</h2></div>
     <div class="others">
-${others.map(o => `      <a class="card reveal" href="/series/${o.id}"><div class="frame"><img class="still" src="/assets/microdramas/${o.cover}.jpg" alt="${esc(o.title)}" loading="lazy" width="540" height="960"><div class="cap"><b>${esc(o.title)}</b><small>${plural(o.eps.length)}</small></div></div></a>`).join('\n')}
+${others.map(o => `      <a class="card reveal" href="/series/${o.id}"><div class="frame"><img class="still" src="${rel(BWX.img(o.cover))}" alt="${esc(o.title)}" loading="lazy" width="540" height="960"><div class="cap"><b>${esc(o.title)}</b><small>${plural(o.eps.length)}</small></div></div></a>`).join('\n')}
     </div>
   </section>
 </main>
@@ -155,6 +158,7 @@ ${others.map(o => `      <a class="card reveal" href="/series/${o.id}"><div clas
     <nav aria-label="Footer">
       <a href="/about">About &amp; partners</a>
       <a href="https://www.youtube.com/@Buckswood-Studios">YouTube</a>
+      <a href="https://www.instagram.com/buckswoodstudios/">Instagram</a>
       <a href="/agb">AGB</a>
       <a href="/widerruf">Widerruf</a>
       <a href="/kuendigen">Verträge hier kündigen</a>
@@ -195,11 +199,11 @@ fs.writeFileSync(path.join(root, 'catalog.json'), JSON.stringify({
   freeEpisodes: FREE_EPS, episodeCoins: EP_COINS, updated: latest,
   series: series.map(s => ({
     id: s.id, title: s.title, rank: s.rank, tags: s.tags, hook: s.hook, logline: s.log,
-    cover: `/assets/microdramas/${s.cover}.jpg`, loop: `/assets/microdramas/${s.loop}.mp4`,
+    cover: `${rel(BWX.img(s.cover))}`, loop: `${rel(BWX.loopVid(s))}`,
     episodes: s.eps.map(e => ({
       id: e.id, n: e.n, title: e.title, length: e.len, date: e.date, isNew: Boolean(e.isNew),
-      poster: `/assets/microdramas/${e.poster}.jpg`,
-      ...(e.locked ? {locked: true} : {video: `/media/episodes/${e.file}.mp4`})
+      poster: `${rel(BWX.img(e.poster))}`,
+      ...(e.locked ? {locked: true} : {video: rel(BWX.freeSrc(e))})
     }))
   }))
 }, null, 1) + '\n');
