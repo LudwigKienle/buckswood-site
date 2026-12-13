@@ -135,6 +135,7 @@
       .catch(function(){lm.textContent='Could not send the link. Please try again.'})
       .then(function(){lb.disabled=false});
   });
+  if(location.hash==='#login'){var le=document.getElementById('login-email');document.getElementById('login').scrollIntoView({block:'center'});setTimeout(function(){le.focus()},300)}
   var params=new URLSearchParams(location.search),sid=params.get('session_id'),login=params.get('login');
   if(login){
     history.replaceState(null,'','/premium');
@@ -142,7 +143,7 @@
       if(s.premium)member();
       else{show('','Signed in','Your coins are available in this browser. This email has no active Premium subscription.');buy.onclick=function(){BW.checkout(buy,msg)}}
     });
-    else{show('','Link expired','Sign-in links work for 30 minutes. Request a new one below.');buy.onclick=function(){BW.checkout(buy,msg)}}
+    else{show('','Link expired','This sign-in link has expired. Request a new one below.');buy.onclick=function(){BW.checkout(buy,msg)}}
   }else if(sid){
     show('','Activating Premium…','This takes a second.');
     fetch('/api/activate?session_id='+encodeURIComponent(sid),{credentials:'same-origin'}).then(function(r){return r.json()}).then(function(d){
