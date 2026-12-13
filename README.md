@@ -35,3 +35,11 @@ Local preview: any static server that maps `/watch` to `watch.html` (e.g. `npx s
 3. Inventory → Ad units → new unit "buckswood-preroll", type video. Copy its VAST tag into `AD_TAG` in `watch.html`.
 4. `ads.txt` and the `google-adsense-account` meta tag are in place for publisher pub-2272299323344536 (AdSense, 2026-11-12).
 5. Privacy & messaging → create a European regulations (GDPR) message. Google's certified consent message then replaces `assets/consent.js`; keep the rule that the IMA SDK loads only after consent.
+
+## Premium on another device
+
+`/premium` has an "Already Premium?" form. `POST /api/login` looks up the Stripe
+customer by email and sends a sign-in link through Resend (needs `RESEND_API_KEY`
+and a verified sending domain). The link (`GET /api/login?t=…`) is valid for 30
+minutes and sets the `bw_premium` cookie; `/api/me` then checks the subscription
+with Stripe. The answer never says whether an address is a customer.

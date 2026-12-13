@@ -63,6 +63,20 @@ function verify(token) {
   try { return JSON.parse(Buffer.from(body, 'base64url').toString()); } catch { return null; }
 }
 
+// Sign-in links by email: a separate key, so a link token can never pass as a cookie.
+function linkKey() { return process.env.SESSION_SECRET + ':login-link'; }
+export function signLink(data) {
+  const body = Buffer.from(JSON.stringify(data)).toString('base64url');
+  return body + '.' + crypto.createHmac('sha256', linkKey()).update(body).digest('base64url');
+}
+export function verifyLink(token) {
+  const [body, mac] = (token || '').split('.');
+  if (!body || !mac) return null;
+  const expected = crypto.createHmac('sha256', linkKey()).update(body).digest('base64url');
+  if (mac.length !== expected.length || !crypto.timingSafeEqual(Buffer.from(mac), Buffer.from(expected))) return null;
+  try { return JSON.parse(Buffer.from(body, 'base64url').toString()); } catch { return null; }
+}
+
 export function readSession(request) {
   const m = (request.headers.get('cookie') || '').match(/(?:^|;\s*)bw_premium=([^;]+)/);
   return m ? verify(decodeURIComponent(m[1])) : null;
