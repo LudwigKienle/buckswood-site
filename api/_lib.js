@@ -9,6 +9,7 @@
 //   BLOB_READ_WRITE_TOKEN  set by Vercel when the Blob store is connected (paid episodes, see _wallet.js)
 //   APP_PLAY_KEY        shared with the iOS app so it can stream episodes it sold through Apple
 import crypto from 'node:crypto';
+import {OWNER} from './_mail.js';
 
 export const SITE = process.env.SITE_URL || 'https://www.buckswood.art';
 const COOKIE = 'bw_premium';
@@ -44,9 +45,18 @@ export async function stripe(method, path, params) {
   return data;
 }
 
+// Premium without paying, for testing: the owner plus PREMIUM_EMAILS (comma list).
+export function isCompEmail(email) {
+  const list = [OWNER, ...(process.env.PREMIUM_EMAILS || '').split(',')].map(e => e.trim().toLowerCase()).filter(Boolean);
+  return Boolean(email) && list.includes(String(email).trim().toLowerCase());
+}
+
 export async function activeSubscription(customer) {
   const list = await stripe('GET', '/subscriptions', {customer, status: 'all', limit: 10});
-  return list.data.find(s => ['active', 'trialing', 'past_due'].includes(s.status)) || null;
+  const sub = list.data.find(s => ['active', 'trialing', 'past_due'].includes(s.status));
+  if (sub) return sub;
+  const c = await stripe('GET', '/customers/' + customer);
+  return isCompEmail(c.email) ? {status: 'active', comp: true} : null;
 }
 
 // Signed cookie: base64url(JSON).hmac — holds the Stripe customer and the last check.

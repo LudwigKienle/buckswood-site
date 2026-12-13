@@ -2,7 +2,7 @@
 // POST /api/login {email} – emails a link to the address Stripe has for the customer.
 //   Always answers the same way, so nobody can test which addresses are customers.
 // GET  /api/login?t=… – opens the link: sets the Premium cookie and goes to /premium.
-import {configured, stripe, json, fail, SITE, signLink, verifyLink, sessionCookie, activeSubscription} from './_lib.js';
+import {configured, stripe, json, fail, SITE, signLink, verifyLink, sessionCookie, activeSubscription, isCompEmail} from './_lib.js';
 import {mailConfigured, sendMail, escapeHtml} from './_mail.js';
 
 const LINK_MINUTES = 30;
@@ -11,7 +11,10 @@ const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/;
 // Best customer for an address: one with an active subscription, else the newest one.
 async function findCustomer(email) {
   const list = await stripe('GET', '/customers', {email, limit: 10});
-  if (!list.data.length) return null;
+  if (!list.data.length) {
+    // Test access: give a listed address a customer so it has a coin wallet too.
+    return isCompEmail(email) ? stripe('POST', '/customers', {email, description: 'Premium test access'}) : null;
+  }
   for (const c of list.data) if (await activeSubscription(c.id)) return c;
   return list.data[0];
 }
