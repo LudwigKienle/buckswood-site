@@ -289,8 +289,18 @@
      "title": "She knelt and begged him to propose. He closed the ring box.",
      "length": "2:05",
      "date": "2026-12-13",
-     "isNew": true,
+     "isNew": false,
      "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/e91cb3ca-1fcd-4012-9add-e37b190c418e.jpg",
+     "locked": true
+    },
+    {
+     "id": "the-homecoming-6",
+     "n": 6,
+     "title": "She showed up in white and cried. \"Bye, Ashley.\" (Finale)",
+     "length": "2:05",
+     "date": "2026-12-13",
+     "isNew": true,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/90976c8a-a53f-418a-962a-2b408e47c693.jpg",
      "locked": true
     }
    ]
