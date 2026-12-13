@@ -19,10 +19,11 @@ const RECHECK_MS = 6 * 3600 * 1000; // ask Stripe again after six hours
 // Live "Buckswood Premium" €4.99/month price on the buckswood.art Stripe account.
 // Price IDs are not secret. A live key cannot use the test price, so pick by key mode.
 const LIVE_PRICE = 'price_1UmDzqKnCkQOoj6cFobB8aWe';
+export function stripeMode() {
+  return /^(sk|rk)_live_/.test(process.env.STRIPE_SECRET_KEY || '') ? 'live' : 'test';
+}
 export function priceId() {
-  const live = (process.env.STRIPE_SECRET_KEY || '').startsWith('sk_live_') ||
-    (process.env.STRIPE_SECRET_KEY || '').startsWith('rk_live_');
-  return live ? (process.env.STRIPE_LIVE_PRICE_ID || LIVE_PRICE) : process.env.STRIPE_PRICE_ID;
+  return stripeMode() === 'live' ? (process.env.STRIPE_LIVE_PRICE_ID || LIVE_PRICE) : process.env.STRIPE_PRICE_ID;
 }
 
 export function configured() {
@@ -97,12 +98,19 @@ export function verifyLink(token) {
   try { return JSON.parse(Buffer.from(body, 'base64url').toString()); } catch { return null; }
 }
 
+// A cookie names a Stripe customer of one mode (test or live). Customers do not exist
+// across modes, so a cookie from the other mode (or from before modes were recorded,
+// which were all test) is ignored.
+export function hasSessionCookie(request) {
+  return /(?:^|;\s*)bw_premium=/.test(request.headers.get('cookie') || '');
+}
 export function readSession(request) {
   const m = (request.headers.get('cookie') || '').match(/(?:^|;\s*)bw_premium=([^;]+)/);
-  return m ? verify(decodeURIComponent(m[1])) : null;
+  const s = m ? verify(decodeURIComponent(m[1])) : null;
+  return s && (s.m || 'test') === stripeMode() ? s : null;
 }
 export function sessionCookie(data) {
-  return `${COOKIE}=${sign(data)}; Path=/; Max-Age=${400 * 86400}; HttpOnly; Secure; SameSite=Lax`;
+  return `${COOKIE}=${sign({...data, m: stripeMode()})}; Path=/; Max-Age=${400 * 86400}; HttpOnly; Secure; SameSite=Lax`;
 }
 export function clearedCookie() {
   return `${COOKIE}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax`;

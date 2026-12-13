@@ -1,6 +1,6 @@
 // GET /api/me – is this browser a Premium member, and what is in its coin wallet?
 // Re-checks the subscription with Stripe every few hours.
-import {configured, readSession, needsRecheck, activeSubscription, sessionCookie, clearedCookie, json} from './_lib.js';
+import {configured, readSession, hasSessionCookie, needsRecheck, activeSubscription, sessionCookie, clearedCookie, json} from './_lib.js';
 import {readWallet, publicWallet} from './_wallet.js';
 
 async function wallet(customer) {
@@ -10,7 +10,11 @@ async function wallet(customer) {
 export async function GET(request) {
   if (!configured()) return json({premium: false, checkout: false});
   const session = readSession(request);
-  if (!session) return json({premium: false, checkout: true, coins: 0, unlocked: []});
+  if (!session) {
+    // Drop a stale cookie (for example one from Stripe test mode) so the browser starts fresh.
+    const headers = hasSessionCookie(request) ? {'Set-Cookie': clearedCookie()} : {};
+    return json({premium: false, checkout: true, coins: 0, unlocked: []}, 200, headers);
+  }
   const w = await wallet(session.c);
   if (!needsRecheck(session)) return json({premium: session.ok, checkout: true, member: true, ...w});
   try {
