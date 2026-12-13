@@ -59,8 +59,21 @@ export function publicWallet(w) {
 // Address of a paid episode, or null if it is not online yet. First the
 // PAID_EPISODE_URLS environment variable (JSON {"<episode-id>": "https://…"},
 // for files hosted elsewhere, e.g. the Higgsfield CDN), then Vercel Blob.
+// Further variables named PAID_EPISODE_URLS_<anything> (same JSON format) are
+// merged in name order, so new episodes can be added as a NEW variable without
+// editing the existing one. A broken variable is skipped, not fatal.
 function paidMap() {
-  try { return JSON.parse(process.env.PAID_EPISODE_URLS || '{}'); } catch { return {}; }
+  const names = Object.keys(process.env)
+    .filter(n => n === 'PAID_EPISODE_URLS' || n.startsWith('PAID_EPISODE_URLS_'))
+    .sort();
+  const map = {};
+  for (const n of names) {
+    try {
+      const v = JSON.parse(process.env[n] || '{}');
+      if (v && typeof v === 'object' && !Array.isArray(v)) Object.assign(map, v);
+    } catch { /* skip malformed variable */ }
+  }
+  return map;
 }
 export async function lockedUrl(id) {
   const mapped = paidMap()[id];
