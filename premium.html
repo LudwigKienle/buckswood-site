@@ -42,6 +42,11 @@
 .msg{margin-top:14px;color:var(--bucket);min-height:1.4em}
 .small{font-size:14px;color:var(--ash);margin-top:28px;max-width:56ch}
 .small a{color:var(--paper)}
+.login{margin-top:28px;max-width:56ch}
+.login h2{font-size:18px;font-weight:700;letter-spacing:-.015em;margin:0 0 6px}
+.login p{margin:0 0 12px;color:var(--ash);font-size:14.5px}
+.login form{display:flex;flex-wrap:wrap;gap:10px}
+.login input{flex:1 1 220px;min-width:0;padding:12px 14px;border-radius:12px;border:1px solid var(--grain);background:var(--film);color:var(--paper);font:inherit}
 .small button{background:none;border:0;padding:0;color:var(--paper);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font:inherit}
 
 </style>
@@ -80,7 +85,14 @@
     </div>
     <p class="msg" id="msg" role="status"></p>
 
-    <p class="small">Payment runs through Stripe. Premium is linked to the browser you pay in. To use it on another device, write to <a href="mailto:luikienle@gmail.com">luikienle@gmail.com</a> with the email you paid with and we move it for you.
+    <section class="login" id="login" aria-labelledby="login-h">
+      <h2 id="login-h">Already Premium?</h2>
+      <p>Enter the email you paid with. We send you a link that turns on Premium and your coins in this browser.</p>
+      <form id="login-form"><input type="email" id="login-email" name="email" autocomplete="email" placeholder="you@example.com" required aria-label="Email"><button class="btn" type="submit" id="login-btn">Send sign-in link</button></form>
+      <p class="msg" id="login-msg" role="status"></p>
+    </section>
+
+    <p class="small">Payment runs through Stripe. Premium is linked to the browser you pay in; on another device, sign in with the link above. Trouble? Write to <a href="mailto:luikienle@gmail.com">luikienle@gmail.com</a>.
     By subscribing you accept the <a href="/agb">terms</a> and the <a href="/widerruf">withdrawal policy</a>. To cancel without signing in: <a href="/kuendigen">Verträge hier kündigen</a>.</p>
     <p class="small" id="signout" hidden><button type="button" id="signout-btn">Remove Premium from this browser</button></p>
   </section>
@@ -113,9 +125,25 @@
     show('ok','You are Premium','Every episode plays without ads in this browser.');
     buy.textContent='Manage subscription';buy.onclick=function(){BW.portal(msg)};
     document.getElementById('signout').hidden=false;
+    document.getElementById('login').hidden=true;
   }
-  var params=new URLSearchParams(location.search),sid=params.get('session_id');
-  if(sid){
+  var lf=document.getElementById('login-form'),lm=document.getElementById('login-msg'),lb=document.getElementById('login-btn');
+  lf.addEventListener('submit',function(e){
+    e.preventDefault();lb.disabled=true;lm.textContent='Sending…';
+    fetch('/api/login',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:document.getElementById('login-email').value})})
+      .then(function(r){return r.json()}).then(function(d){lm.textContent=d.message||d.error||'Please try again.'})
+      .catch(function(){lm.textContent='Could not send the link. Please try again.'})
+      .then(function(){lb.disabled=false});
+  });
+  var params=new URLSearchParams(location.search),sid=params.get('session_id'),login=params.get('login');
+  if(login){
+    history.replaceState(null,'','/premium');
+    if(login==='ok')BW.membership(true).then(function(s){
+      if(s.premium)member();
+      else{show('','Signed in','Your coins are available in this browser. This email has no active Premium subscription.');buy.onclick=function(){BW.checkout(buy,msg)}}
+    });
+    else{show('','Link expired','Sign-in links work for 30 minutes. Request a new one below.');buy.onclick=function(){BW.checkout(buy,msg)}}
+  }else if(sid){
     show('','Activating Premium…','This takes a second.');
     fetch('/api/activate?session_id='+encodeURIComponent(sid),{credentials:'same-origin'}).then(function(r){return r.json()}).then(function(d){
       history.replaceState(null,'','/premium');
