@@ -43,3 +43,7 @@ customer by email and sends a sign-in link through Resend (needs `RESEND_API_KEY
 and a verified sending domain). The link (`GET /api/login?t=…`) is valid for 30
 minutes and sets the `bw_premium` cookie; `/api/me` then checks the subscription
 with Stripe. The answer never says whether an address is a customer.
+
+Test access: the owner address (`OWNER` in `api/_mail.js`) and any address in env
+`PREMIUM_EMAILS` (comma list) count as Premium without a subscription. Sign in with
+the email link on `/premium`.
