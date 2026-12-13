@@ -1,7 +1,8 @@
 // Shared helpers for the Premium functions. Files starting with "_" are not routes.
 // Environment (Vercel → Project → Settings → Environment Variables):
 //   STRIPE_SECRET_KEY   sk_test_… while testing, sk_live_… for real payments
-//   STRIPE_PRICE_ID     price_… of the "Buckswood Premium" monthly price
+//   STRIPE_PRICE_ID     price_… of the "Buckswood Premium" monthly price (test mode)
+//   STRIPE_LIVE_PRICE_ID optional; with an sk_live_ key the live price below is used by default
 //   SESSION_SECRET      long random string that signs the Premium cookie
 //   STRIPE_AUTOMATIC_TAX=1   optional, only once Stripe Tax is set up
 //   STRIPE_TOS_CONSENT=1     optional, required terms checkbox (needs terms URL in Stripe)
@@ -15,8 +16,17 @@ export const SITE = process.env.SITE_URL || 'https://www.buckswood.art';
 const COOKIE = 'bw_premium';
 const RECHECK_MS = 6 * 3600 * 1000; // ask Stripe again after six hours
 
+// Live "Buckswood Premium" €4.99/month price on the buckswood.art Stripe account.
+// Price IDs are not secret. A live key cannot use the test price, so pick by key mode.
+const LIVE_PRICE = 'price_1UmDzqKnCkQOoj6cFobB8aWe';
+export function priceId() {
+  const live = (process.env.STRIPE_SECRET_KEY || '').startsWith('sk_live_') ||
+    (process.env.STRIPE_SECRET_KEY || '').startsWith('rk_live_');
+  return live ? (process.env.STRIPE_LIVE_PRICE_ID || LIVE_PRICE) : process.env.STRIPE_PRICE_ID;
+}
+
 export function configured() {
-  return Boolean(process.env.STRIPE_SECRET_KEY && process.env.STRIPE_PRICE_ID && process.env.SESSION_SECRET);
+  return Boolean(process.env.STRIPE_SECRET_KEY && priceId() && process.env.SESSION_SECRET);
 }
 
 // Stripe expects form encoding with bracketed keys: line_items[0][price]=…
