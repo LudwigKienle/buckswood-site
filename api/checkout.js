@@ -1,5 +1,5 @@
 // POST /api/checkout – starts a Stripe Checkout for the monthly Premium subscription.
-import {configured, stripe, json, fail, SITE} from './_lib.js';
+import {configured, priceId, stripe, json, fail, SITE} from './_lib.js';
 
 const CONSENT = 'I agree to the [terms](https://www.buckswood.art/agb) and want Premium to start right away. I know that this ends my [right of withdrawal](https://www.buckswood.art/widerruf).';
 
@@ -8,7 +8,7 @@ export async function POST() {
   try {
     const session = await stripe('POST', '/checkout/sessions', {
       mode: 'subscription',
-      line_items: [{price: process.env.STRIPE_PRICE_ID, quantity: 1}],
+      line_items: [{price: priceId(), quantity: 1}],
       success_url: SITE + '/premium?session_id={CHECKOUT_SESSION_ID}',
       cancel_url: SITE + '/#plans',
       allow_promotion_codes: true,
