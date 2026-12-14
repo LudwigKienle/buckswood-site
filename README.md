@@ -27,7 +27,7 @@ Local preview: any static server that maps `/watch` to `watch.html` (e.g. `npx s
   - `STRIPE_LINK`: Stripe Payment Link for Premium. Empty = "Notify me" mail link.
   - `AD_EVERY`: one ad before every Nth episode.
 - Premium is a **prototype**: the flag lives in the viewer's browser (`localStorage`), and the dialog has a "Preview" switch. Before charging money, Premium has to come from a server (login + Stripe webhook).
-- Consent: `assets/consent.js` + `consent.css` show a banner on every platform page; the IMA SDK loads only after "Accept all". Footer link "Cookie settings" reopens it.
+- Consent: Google's certified EU consent message (AdSense → Privacy & messaging, published for buckswood.art) shows with the AdSense script (`assets/adsense.js`, viewers without Premium only). `assets/consent.js` only wires the footer link "Cookie settings" to reopen Google's message.
 
 ### Connecting Google Ad Manager
 1. Create an AdSense account (adsense.google.com) for www.buckswood.art and wait for approval.
