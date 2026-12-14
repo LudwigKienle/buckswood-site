@@ -9,6 +9,8 @@
 //   RESEND_API_KEY      sends the cancellation confirmation (see _mail.js)
 //   BLOB_READ_WRITE_TOKEN  set by Vercel when the Blob store is connected (paid episodes, see _wallet.js)
 //   APP_PLAY_KEY        shared with the iOS app so it can stream episodes it sold through Apple
+// The phone apps (app/) send the same signed session as a header instead of a cookie:
+//   Authorization: Bearer <token>   (token from POST /api/app-login)
 import crypto from 'node:crypto';
 import {OWNER} from './_mail.js';
 
@@ -106,8 +108,19 @@ export function hasSessionCookie(request) {
 }
 export function readSession(request) {
   const m = (request.headers.get('cookie') || '').match(/(?:^|;\s*)bw_premium=([^;]+)/);
-  const s = m ? verify(decodeURIComponent(m[1])) : null;
+  const s = m ? verify(decodeURIComponent(m[1])) : bearerSession(request);
   return s && (s.m || 'test') === stripeMode() ? s : null;
+}
+// The apps keep the session themselves and send it as a bearer token.
+export function fromBearer(request) {
+  return /^Bearer\s+\S/.test(request.headers.get('authorization') || '');
+}
+function bearerSession(request) {
+  const m = (request.headers.get('authorization') || '').match(/^Bearer\s+(\S+)$/);
+  return m ? verify(m[1]) : null;
+}
+export function sessionToken(data) {
+  return sign({...data, m: stripeMode()});
 }
 export function sessionCookie(data) {
   return `${COOKIE}=${sign({...data, m: stripeMode()})}; Path=/; Max-Age=${400 * 86400}; HttpOnly; Secure; SameSite=Lax`;

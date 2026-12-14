@@ -1,0 +1,29 @@
+{
+  "name": "buckswood-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Buckswood Studios: the iOS and Android app (Capacitor). See README.md.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "sync": "node scripts/build.mjs && cap sync",
+    "icons": "capacitor-assets generate --iconBackgroundColor '#EDEAE4' --iconBackgroundColorDark '#EDEAE4' --splashBackgroundColor '#0C0C0D' --splashBackgroundColorDark '#0C0C0D'",
+    "ios": "node scripts/build.mjs && cap sync ios && cap open ios",
+    "android": "node scripts/build.mjs && cap sync android && cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/app": "^9.0.0",
+    "@capacitor/browser": "^9.0.0",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/ios": "^9.2.0",
+    "@capacitor/preferences": "^9.0.0",
+    "@capacitor/share": "^9.0.0",
+    "@capacitor/splash-screen": "^9.0.0",
+    "@capacitor/status-bar": "^9.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.2.0"
+  }
+}
