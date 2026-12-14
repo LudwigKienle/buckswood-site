@@ -1,4 +1,4 @@
-// Google AdSense (Auto ads) for viewers without Premium.
+// Google AdSense (Auto ads + fixed banners) for viewers without Premium.
 // Loads Google's ad script only when:
 //  - the viewer is not Premium (/api/me; the bw_premium cookie is HttpOnly, so we ask the server),
 //  - the page opted in with <script src="/assets/adsense.js" defer></script>.
@@ -19,6 +19,21 @@ window.BWAds=(function(){
     s.async=true;s.crossOrigin='anonymous';
     s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+CLIENT;
     document.head.appendChild(s);
+    fillSlots();
   });
+  // Fixed banners: <div class="ad-slot" data-ad-slot="…"></div> stays empty (and hidden by
+  // CSS) for Premium; for everyone else it gets a responsive AdSense display unit.
+  function fillSlots(){
+    var slots=document.querySelectorAll('.ad-slot[data-ad-slot]');
+    for(var i=0;i<slots.length;i++){
+      var d=slots[i];if(d.firstChild)continue;
+      var ins=document.createElement('ins');
+      ins.className='adsbygoogle';ins.style.display='block';
+      ins.setAttribute('data-ad-client',CLIENT);ins.setAttribute('data-ad-slot',d.getAttribute('data-ad-slot'));
+      ins.setAttribute('data-ad-format','auto');ins.setAttribute('data-full-width-responsive','true');
+      d.appendChild(ins);d.classList.add('on');
+      try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}
+    }
+  }
   return {active:function(){return active}};
 })();
