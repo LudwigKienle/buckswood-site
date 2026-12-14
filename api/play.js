@@ -19,7 +19,7 @@ export async function GET(request) {
     let allowed = fromApp(request);
     if (!allowed) {
       const session = readSession(request);
-      if (session) allowed = session.ok || (await readWallet(session.c)).unlocked.includes(ep);
+      if (session) allowed = session.ok || (Boolean(session.c) && (await readWallet(session.c)).unlocked.includes(ep));
     }
     if (!allowed) return json({error: 'This episode is locked.', locked: true}, 402);
     const url = await lockedUrl(ep);

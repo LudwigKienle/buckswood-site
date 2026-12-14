@@ -10,6 +10,7 @@ export async function POST(request) {
   const session = readSession(request);
   if (!session) return json({error: 'Not enough coins.', coins: 0, unlocked: [], need: EP_COINS}, 402);
   if (session.ok) return json({ok: true, premium: true});
+  if (!session.c) return json({error: 'Not enough coins.', coins: 0, unlocked: [], need: EP_COINS}, 402);
   try {
     const w = await readWallet(session.c);
     if (w.unlocked.includes(ep)) return json({ok: true, ...publicWallet(w)});
