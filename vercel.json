@@ -3,13 +3,6 @@
   "framework": null,
   "buildCommand": "",
   "installCommand": "",
-  "outputDirectory": ".",
-  "cleanUrls": true,
-  "redirects": [
-    {
-      "source": "/microdramas",
-      "destination": "/",
-      "permanent": false
-    }
-  ]
+  "outputDirectory": "app/www",
+  "cleanUrls": true
 }
