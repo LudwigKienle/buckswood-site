@@ -1,49 +1,35 @@
-// Consent for ads. Nothing from Google's ad servers loads until the viewer has
-// chosen "Accept all". The choice is kept in this browser (localStorage) and can be
-// changed any time from a link with the data-consent attribute ("Cookie settings").
-// Once Google Ad Manager is set up, Google's own certified consent message
-// (Privacy & messaging) should replace this banner; see README.
+// Consent for ads is handled by Google's certified consent message (AdSense →
+// Privacy & messaging → European regulations, published for buckswood.art). It
+// appears in the EEA, the UK and Switzerland as soon as Google's ad script loads
+// (assets/adsense.js, only for viewers without Premium) and passes the choice to
+// AdSense and the IMA SDK through the IAB TCF consent string. Without consent,
+// Google serves no personalised ads.
+// "Cookie settings" links (data-consent) reopen Google's message so the viewer can
+// change or withdraw consent. On pages that do not load ads (legal pages, Premium)
+// the link goes to the home page, which loads the ad script and opens the message.
 window.BWConsent = (function(){
-  var KEY='bw-consent',listeners=[],el=null;
-  function read(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
-  var current=read();
-
-  function save(ads){
-    current={ads:!!ads,date:new Date().toISOString().slice(0,10)};
-    try{localStorage.setItem(KEY,JSON.stringify(current))}catch(e){}
-    hide();
-    listeners.forEach(function(f){f(current)});
-  }
-  function build(){
-    el=document.createElement('section');
-    el.className='consent';
-    el.setAttribute('role','dialog');
-    el.setAttribute('aria-labelledby','consent-title');
-    el.innerHTML='<h2 id="consent-title">Cookies and ads</h2>'+
-      '<p>Free episodes are paid for by a short ad. With your consent, Google loads these ads and may use cookies to measure and personalise them. '+
-      'Without consent you can still watch every episode, just without ads. You can change your choice any time under “Cookie settings”. '+
-      '<a href="/datenschutz">Privacy policy</a></p>'+
-      '<div class="consent-acts"><button type="button" data-choice="0">Only necessary</button>'+
-      '<button type="button" data-choice="1">Accept all</button></div>';
-    el.addEventListener('click',function(e){
-      var b=e.target.closest('[data-choice]');if(b)save(b.getAttribute('data-choice')==='1');
+  window.googlefc = window.googlefc || {};
+  googlefc.callbackQueue = googlefc.callbackQueue || [];
+  function showGoogle(){
+    googlefc.callbackQueue.push(function(){
+      try{googlefc.showRevocationMessage()}catch(e){}
     });
-    document.body.appendChild(el);
   }
-  function show(){if(!el)build();el.hidden=false}
-  function hide(){if(el)el.hidden=true}
-
+  function open(){
+    if(window.BWAds&&BWAds.active())showGoogle();
+    else location.href='/#cookie-settings';
+  }
   function init(){
     document.querySelectorAll('[data-consent]').forEach(function(a){
-      a.addEventListener('click',function(e){e.preventDefault();show()});
+      a.addEventListener('click',function(e){e.preventDefault();open()});
     });
-    if(!current)show();
+    if(location.hash==='#cookie-settings')showGoogle();
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
-
   return {
-    ads:function(){return current?current.ads:null},  // true, false or null (not decided yet)
-    open:show,
-    on:function(f){listeners.push(f)}
+    // Google's consent message decides; ad requests carry the viewer's choice.
+    ads:function(){return true},
+    open:open,
+    on:function(){}
   };
 })();
