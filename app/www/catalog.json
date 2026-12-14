@@ -1,0 +1,539 @@
+{
+ "freeEpisodes": 3,
+ "episodeCoins": 30,
+ "updated": "2026-12-14",
+ "series": [
+  {
+   "id": "the-new-cleaner",
+   "title": "The New Cleaner",
+   "rank": 1,
+   "tags": [
+    "Hidden identity",
+    "Revenge",
+    "Office"
+   ],
+   "hook": "They mocked the cleaner. She owns the company.",
+   "logline": "On her first day, the new cleaner gets kicked, mocked and told she's \"done by lunch\" by people who have no idea she just bought the company.",
+   "cover": "/assets/microdramas/cleaner1.jpg",
+   "loop": "/assets/microdramas/loop-cleaner.mp4",
+   "episodes": [
+    {
+     "id": "the-new-cleaner-1",
+     "n": 1,
+     "title": "They humiliated the cleaner. She owns the company.",
+     "length": "2:04",
+     "date": "2026-11-10",
+     "isNew": false,
+     "poster": "/assets/microdramas/cleaner1.jpg",
+     "video": "/media/episodes/the-new-cleaner-1.mp4"
+    },
+    {
+     "id": "the-new-cleaner-2",
+     "n": 2,
+     "title": "She fired him with one sentence: \"You're done by lunch.\"",
+     "length": "1:17",
+     "date": "2026-11-11",
+     "isNew": false,
+     "poster": "/assets/microdramas/cleaner2.jpg",
+     "video": "/media/episodes/the-new-cleaner-2.mp4"
+    },
+    {
+     "id": "the-new-cleaner-3",
+     "n": 3,
+     "title": "He offered half what she paid. She said one word.",
+     "length": "1:15",
+     "date": "2026-11-12",
+     "isNew": false,
+     "poster": "/assets/microdramas/cleaner3.jpg",
+     "video": "/media/episodes/the-new-cleaner-3.mp4"
+    }
+   ]
+  },
+  {
+   "id": "the-anniversary",
+   "title": "The Anniversary",
+   "rank": 2,
+   "tags": [
+    "Betrayal",
+    "Divorce",
+    "Karma"
+   ],
+   "hook": "Divorce papers at dinner. Then his card got declined.",
+   "logline": "On their 15th anniversary he hands his wife divorce papers in front of the whole restaurant. He keeps the house and the accounts. Or so he thinks.",
+   "cover": "/assets/microdramas/anniv1.jpg",
+   "loop": "/assets/microdramas/loop-anniv.mp4",
+   "episodes": [
+    {
+     "id": "the-anniversary-1",
+     "n": 1,
+     "title": "Divorce papers at dinner. Then his card got declined.",
+     "length": "2:05",
+     "date": "2026-11-10",
+     "isNew": false,
+     "poster": "/assets/microdramas/anniv1.jpg",
+     "video": "/media/episodes/the-anniversary-1.mp4"
+    }
+   ]
+  },
+  {
+   "id": "the-worn-jacket",
+   "title": "The Worn Jacket",
+   "rank": 3,
+   "tags": [
+    "Hidden millionaire",
+    "Respect",
+    "Karma"
+   ],
+   "hook": "They mocked his old jacket. He owns the whole dealership.",
+   "logline": "A 71-year-old man in a worn work jacket walks into a luxury car dealership to buy his granddaughter a car. They show him the door. Then the regional director walks in.",
+   "cover": "/assets/microdramas/jacket1.jpg",
+   "loop": "/assets/microdramas/loop-jacket.mp4",
+   "episodes": [
+    {
+     "id": "the-worn-jacket-1",
+     "n": 1,
+     "title": "They mocked his old jacket. He owns the whole dealership.",
+     "length": "1:48",
+     "date": "2026-11-12",
+     "isNew": false,
+     "poster": "/assets/microdramas/jacket1.jpg",
+     "video": "/media/episodes/the-worn-jacket-1.mp4"
+    }
+   ]
+  },
+  {
+   "id": "written-off",
+   "title": "Written Off",
+   "rank": 4,
+   "tags": [
+    "Ageism",
+    "Hidden investor",
+    "Karma"
+   ],
+   "hook": "They shredded his resume. He was the investor.",
+   "logline": "A 67-year-old engineer applies for a job at a young tech startup. They ask if he knows what an app is and feed his resume into the shredder. Then the CEO walks in: \"Mr. Ambler! You're early.\"",
+   "cover": "/assets/microdramas/written1.jpg",
+   "loop": "/assets/microdramas/loop-written.mp4",
+   "episodes": [
+    {
+     "id": "written-off-1",
+     "n": 1,
+     "title": "They shredded his resume. He was the investor.",
+     "length": "1:37",
+     "date": "2026-11-14",
+     "isNew": false,
+     "poster": "/assets/microdramas/written1.jpg",
+     "video": "/media/episodes/written-off-1.mp4"
+    }
+   ]
+  },
+  {
+   "id": "sisters-at-the-stove",
+   "title": "Sisters at the Stove",
+   "rank": 5,
+   "tags": [
+    "Family secrets",
+    "Sisters",
+    "Inheritance"
+   ],
+   "hook": "She stayed 12 years. Her sister got famous on her soup.",
+   "logline": "The night of their mother's funeral, a famous TV chef comes home to South Philly to sell the family restaurant. Her older sister never left the kitchen. Then she hands her a spoon of soup: \"That's my handwriting. I was sixteen.\"",
+   "cover": "/assets/microdramas/sisters1.jpg",
+   "loop": "/assets/microdramas/loop-sisters.mp4",
+   "episodes": [
+    {
+     "id": "sisters-at-the-stove-1",
+     "n": 1,
+     "title": "She stayed 12 years. Her sister got famous on her soup.",
+     "length": "1:53",
+     "date": "2026-11-16",
+     "isNew": false,
+     "poster": "/assets/microdramas/sisters1.jpg",
+     "video": "/media/episodes/sisters-at-the-stove-1.mp4"
+    }
+   ]
+  },
+  {
+   "id": "the-emergency-date",
+   "title": "The Emergency Date",
+   "rank": 6,
+   "tags": [
+    "Hidden billionaire",
+    "Romance",
+    "Betrayal"
+   ],
+   "hook": "She took the homeless man home. He owns the company.",
+   "logline": "The day Grace expects a proposal, she finds out her boyfriend has been cheating on her with her sister for years. Her only ally is the bearded stranger security just threw out of the bank. She brings him to the company ball as her emergency date. Nobody knows he owns the company.",
+   "cover": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/d62348de-9102-4312-802e-18eaada6c739.jpg",
+   "loop": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/aa9e4952-fa85-49ae-b1f4-cc6c7c2bcec7.mp4",
+   "episodes": [
+    {
+     "id": "the-emergency-date-1",
+     "n": 1,
+     "title": "She thought he'd propose today. He brought her sister.",
+     "length": "2:02",
+     "date": "2026-12-12",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/d62348de-9102-4312-802e-18eaada6c739.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/2962ef63-0d09-4051-90fa-36d31ff90453.mp4"
+    },
+    {
+     "id": "the-emergency-date-2",
+     "n": 2,
+     "title": "She took the homeless man home. After a shave, she couldn't look away.",
+     "length": "2:04",
+     "date": "2026-12-12",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/b726dff5-1347-40b6-b07e-dd8f61d2c537.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/b213b204-015b-4cbe-a1cc-c8c8fcc711ab.mp4"
+    },
+    {
+     "id": "the-emergency-date-3",
+     "n": 3,
+     "title": "He handed her the mic to humiliate her. She exposed him instead.",
+     "length": "2:05",
+     "date": "2026-12-13",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/65cfefa6-c743-4105-93cb-be19b7782be1.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/35d0b005-34ff-4832-837e-54448865ad04.mp4"
+    },
+    {
+     "id": "the-emergency-date-4",
+     "n": 4,
+     "title": "Her mother called him a beggar. \"If he goes, I go.\"",
+     "length": "2:05",
+     "date": "2026-12-13",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/1d47c491-c9eb-4d8f-8dda-d73a17a83ac0.jpg",
+     "locked": true
+    },
+    {
+     "id": "the-emergency-date-5",
+     "n": 5,
+     "title": "They laughed at her \"homeless\" date. Then he took the stage.",
+     "length": "1:52",
+     "date": "2026-12-13",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/7a25c012-7c8a-43f1-b6a1-143b43ac38da.jpg",
+     "locked": true
+    },
+    {
+     "id": "the-emergency-date-6",
+     "n": 6,
+     "title": "She paid back the billionaire. In coins.",
+     "length": "1:54",
+     "date": "2026-12-13",
+     "isNew": true,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/745f98d0-8f3c-4621-a6b8-f1b544f11bbf.jpg",
+     "locked": true
+    }
+   ]
+  },
+  {
+   "id": "the-homecoming",
+   "title": "The Homecoming",
+   "rank": 7,
+   "tags": [
+    "Hidden billionaire",
+    "Soldier",
+    "Betrayal"
+   ],
+   "hook": "He came home to propose. She was already wearing another man's ring.",
+   "logline": "After four years overseas, Staff Sergeant Cole Harlan lands with a ring in his pocket. At the airport his girlfriend already wears someone else's, from the rich new boyfriend her mother picked. \"Bye, loser.\" What none of them know: everything the new boyfriend shows off belongs to Cole's company.",
+   "cover": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/acde1875-31af-451e-9075-e129ff966935.jpg",
+   "loop": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/55e0e079-d1eb-4061-95c5-82b8670a27a9.mp4",
+   "episodes": [
+    {
+     "id": "the-homecoming-1",
+     "n": 1,
+     "title": "He came home to propose. She was already wearing another man's ring.",
+     "length": "2:04",
+     "date": "2026-12-13",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/acde1875-31af-451e-9075-e129ff966935.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/54868024-86b9-447d-9778-b31ee192d8cc.mp4"
+    },
+    {
+     "id": "the-homecoming-2",
+     "n": 2,
+     "title": "She served him leftovers. He owns her boyfriend's company.",
+     "length": "2:03",
+     "date": "2026-12-13",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/6c8ea937-c3ea-4c04-90d1-1b3dfc654a59.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/f5ad996e-d19b-467f-a7ba-2ac22d9c3dd6.mp4"
+    },
+    {
+     "id": "the-homecoming-3",
+     "n": 3,
+     "title": "He fired a veteran two years before his pension. The new guy owns the company.",
+     "length": "2:04",
+     "date": "2026-12-13",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/22f614db-153b-4674-ac0a-fa13b70999b5.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/1325e5cd-3c06-4203-85c5-70dae9e01f46.mp4"
+    },
+    {
+     "id": "the-homecoming-4",
+     "n": 4,
+     "title": "They made him serve at her engagement party. Then the CEO saluted the waiter.",
+     "length": "2:07",
+     "date": "2026-12-13",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/d65b1e13-76d5-4324-837a-fb0e9aa9d956.jpg",
+     "locked": true
+    },
+    {
+     "id": "the-homecoming-5",
+     "n": 5,
+     "title": "She knelt and begged him to propose. He closed the ring box.",
+     "length": "2:05",
+     "date": "2026-12-13",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/e91cb3ca-1fcd-4012-9add-e37b190c418e.jpg",
+     "locked": true
+    },
+    {
+     "id": "the-homecoming-6",
+     "n": 6,
+     "title": "She showed up in white and cried. \"Bye, Ashley.\" (Finale)",
+     "length": "2:05",
+     "date": "2026-12-13",
+     "isNew": true,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/90976c8a-a53f-418a-962a-2b408e47c693.jpg",
+     "locked": true
+    }
+   ]
+  },
+  {
+   "id": "the-name-tag",
+   "title": "The Name Tag",
+   "rank": 8,
+   "tags": [
+    "Undercover boss",
+    "Workplace",
+    "Karma"
+   ],
+   "hook": "He tore off the new guy's name tag and wrote JOSÉ. The new guy owns the company.",
+   "logline": "On his first day in the warehouse of Calloway Market Store 114, manager Rick Dolan rips the name tag off the new stock worker and scrawls \"JOSÉ\" on a fresh one: \"Easier to remember.\" What Rick doesn't know: the new guy is Mateo Reyes, CEO and majority owner of all 1,900 stores, working undercover because of an anonymous letter. The only one who helps him is Abby, the night-shift cashier. What Mateo doesn't know: Abby wrote the letter.",
+   "cover": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/f2184f96-133c-4f47-8089-a1c9687f3e68.jpg",
+   "loop": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/e853533f-176a-43b0-a12e-82255b11dc53.mp4",
+   "episodes": [
+    {
+     "id": "the-name-tag-1",
+     "n": 1,
+     "title": "He tore off my name tag and wrote JOSÉ. He didn't know I own the store.",
+     "length": "1:36",
+     "date": "2026-12-14",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/f2184f96-133c-4f47-8089-a1c9687f3e68.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/b1d8c70f-fc5b-453e-a43a-e54fec5595be.mp4"
+    },
+    {
+     "id": "the-name-tag-2",
+     "n": 2,
+     "title": "The cashier who helped me wrote a letter to the CEO. To me.",
+     "length": "2:00",
+     "date": "2026-12-14",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/96977f69-cfc6-4e28-9c53-7d8042141a05.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/4f19fcd3-3b90-4c1e-a964-379225581724.mp4"
+    },
+    {
+     "id": "the-name-tag-3",
+     "n": 3,
+     "title": "They fired us both. The CEO visits at nine.",
+     "length": "2:00",
+     "date": "2026-12-14",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/95782ffe-c951-4f03-8bc4-0f7ecca79dc8.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/c288fbe5-f8ef-4cb9-aaaa-cf0abc9a6cc3.mp4"
+    },
+    {
+     "id": "the-name-tag-4",
+     "n": 4,
+     "title": "Fourteen complaints. All buried by the boss's brother-in-law.",
+     "length": "1:56",
+     "date": "2026-12-14",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/e907484d-1c9f-4a7f-bc3f-dfbedd270fea.jpg",
+     "locked": true
+    },
+    {
+     "id": "the-name-tag-5",
+     "n": 5,
+     "title": "\"Please welcome... Mateo Reyes.\" The man with the JOSÉ tag stood up.",
+     "length": "2:00",
+     "date": "2026-12-14",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/99780730-f568-4fb1-9755-116aacbc4951.jpg",
+     "locked": true
+    },
+    {
+     "id": "the-name-tag-6",
+     "n": 6,
+     "title": "Everyone got their real name back. (Finale)",
+     "length": "2:00",
+     "date": "2026-12-14",
+     "isNew": true,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/4613faad-519e-4f38-8485-d3d69527d4e4.jpg",
+     "locked": true
+    }
+   ]
+  },
+  {
+   "id": "the-red-dress",
+   "title": "The Red Dress",
+   "rank": 9,
+   "tags": [
+    "Mafia",
+    "Revenge",
+    "Secret identity"
+   ],
+   "hook": "She crashed her ex's wedding in red. In her family, that means war.",
+   "logline": "Six months after Sofia caught her fiancé Dante kissing his secretary, she walks into his wedding in a blood-red dress and throws a glass of water in his face. What she doesn't know: Dante runs a crime family and broke her heart to save her life. What he doesn't know: Sofia is the runaway heiress of the rival family, and she just declared war.",
+   "cover": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/9e80df74-1129-4555-a4be-c9ade61fbd1b.jpg",
+   "loop": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/8dbd3d26-10e2-4222-bfcb-c570d8516498.mp4",
+   "episodes": [
+    {
+     "id": "the-red-dress-1",
+     "n": 1,
+     "title": "She crashed her ex's wedding. In red.",
+     "length": "2:04",
+     "date": "2026-12-14",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/9e80df74-1129-4555-a4be-c9ade61fbd1b.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/435b9e2c-0504-49bd-b282-5ad06278c82f.mp4"
+    },
+    {
+     "id": "the-red-dress-2",
+     "n": 2,
+     "title": "She thought he cheated. He was saving her life.",
+     "length": "2:05",
+     "date": "2026-12-14",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/af9dad97-b8df-4105-b48d-e52d8765234d.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/324960ce-2ca6-4323-be01-9daa3adae692.mp4"
+    },
+    {
+     "id": "the-red-dress-3",
+     "n": 3,
+     "title": "Her ex thought she was a florist. She's a mafia heiress.",
+     "length": "2:05",
+     "date": "2026-12-14",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/cc23564e-f41f-4ca5-958e-7c1566b646cc.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/0a493aae-2baa-4429-896c-f7d5f3e704e3.mp4"
+    },
+    {
+     "id": "the-red-dress-4",
+     "n": 4,
+     "title": "She came to kill him. Someone came to kill them both.",
+     "length": "2:05",
+     "date": "2026-12-14",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/a61d0aaf-7b49-4286-9926-c33c81f1aea3.jpg",
+     "locked": true
+    },
+    {
+     "id": "the-red-dress-5",
+     "n": 5,
+     "title": "She caught the bodyguard bride. Then she faked her own death.",
+     "length": "2:05",
+     "date": "2026-12-14",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/c63cb5c6-ef76-4ce9-8036-65dd15fa6084.jpg",
+     "locked": true
+    },
+    {
+     "id": "the-red-dress-6",
+     "n": 6,
+     "title": "The traitor crowned himself. Then every gun turned on him. (Finale)",
+     "length": "2:05",
+     "date": "2026-12-14",
+     "isNew": true,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/0847c54e-d8e6-4fc0-84d7-2d64652610d0.jpg",
+     "locked": true
+    }
+   ]
+  },
+  {
+   "id": "the-wedding-bill",
+   "title": "The Wedding Bill",
+   "rank": 10,
+   "tags": [
+    "Family",
+    "Wedding",
+    "Karma"
+   ],
+   "hook": "She seated the groom's mother by the kitchen. Then the bill came.",
+   "logline": "At her son's wedding, Rosa, a widowed seamstress, is seated by the kitchen door and mocked for her homemade dress. Then the bride's father, who promised \"tonight is on me\", learns that every card has been declined.",
+   "cover": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/5f650bde-1ac6-4a98-bb99-45698fd6aaae.jpg",
+   "loop": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/d13514a3-0783-4beb-910f-9c42d691f1c4.mp4",
+   "episodes": [
+    {
+     "id": "the-wedding-bill-1",
+     "n": 1,
+     "title": "She seated the groom's mother by the kitchen. Then the bill came.",
+     "length": "1:53",
+     "date": "2026-12-04",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/5f650bde-1ac6-4a98-bb99-45698fd6aaae.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/c7aa4748-b95e-434b-8114-3c107f7d775d.mp4"
+    }
+   ]
+  },
+  {
+   "id": "the-night-nurse",
+   "title": "The Night Nurse",
+   "rank": 11,
+   "tags": [
+    "Hidden identity",
+    "Hospital",
+    "Karma"
+   ],
+   "hook": "She slapped the night nurse. Then her son needed surgery.",
+   "logline": "Late at night in the ER, a rich wife demands to be treated before a feverish child and slaps the woman in plain scrubs who says no. Minutes later her own son is rushed in. \"Page the chief of trauma!\"",
+   "cover": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/fcf039ec-4598-4828-993e-c62bed289371.jpg",
+   "loop": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/8d889788-b55c-46b4-b8b5-f5ca42b5e39f.mp4",
+   "episodes": [
+    {
+     "id": "the-night-nurse-1",
+     "n": 1,
+     "title": "She slapped the night nurse. Then her son needed surgery.",
+     "length": "1:38",
+     "date": "2026-11-30",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/fcf039ec-4598-4828-993e-c62bed289371.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/88eabec9-6189-4839-9337-47873197e2e8.mp4"
+    }
+   ]
+  },
+  {
+   "id": "the-reunion",
+   "title": "The Reunion",
+   "rank": 12,
+   "tags": [
+    "Hidden identity",
+    "Revenge",
+    "Reunion"
+   ],
+   "hook": "She spilled wine on her at the reunion. Then the guest of honor was announced.",
+   "logline": "Ten years after school, Nora walks into the class reunion and the old queen bee pours red wine over her dress at the door. All night everyone fawns over the wrong woman, believing she is the donor who rebuilt the school.",
+   "cover": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/5f307745-25a7-4de1-9202-5c5798bdd0e8.jpg",
+   "loop": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/651fbc78-155d-44c5-8620-4417df969bf7.mp4",
+   "episodes": [
+    {
+     "id": "the-reunion-1",
+     "n": 1,
+     "title": "She spilled wine on her at the reunion. Then the guest of honor was announced.",
+     "length": "1:21",
+     "date": "2026-11-30",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/5f307745-25a7-4de1-9202-5c5798bdd0e8.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/be6c1cff-3bac-4ca5-a0ac-35f41893c7ca.mp4"
+    }
+   ]
+  }
+ ]
+}

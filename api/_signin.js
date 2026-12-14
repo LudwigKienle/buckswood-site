@@ -23,6 +23,16 @@ export function sendLoginLink({customer, email, minutes = 30}) {
   });
 }
 
+// Code for the phone apps (/api/app-login): typed into the app, so no link.
+export function sendLoginCode({email, code, minutes = 15}) {
+  return sendMail({
+    to: email,
+    subject: `Your Buckswood code: ${code}`,
+    text: `Your code for the Buckswood app:\n\n${code}\n\nType it into the app. It works for ${duration(minutes)}. If you did not ask for it, you can ignore this email.`,
+    html: `<p>Your code for the Buckswood app:</p><p style="font-size:28px;font-weight:700;letter-spacing:.2em;font-family:Menlo,monospace">${escapeHtml(code)}</p><p>Type it into the app. It works for ${duration(minutes)}. If you did not ask for it, you can ignore this email.</p>`
+  });
+}
+
 // Sent once after a new Premium subscription: how to use Premium on a phone, tablet or TV.
 export const WELCOME_DAYS = 7;
 export function sendWelcome({customer, email}) {
