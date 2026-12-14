@@ -31,7 +31,7 @@ const genreFor = (s, tag) => genresOf(s).find(g => g.match.test(tag));
 const FOOTER = `<footer class="site">
   <div class="shell">
     <div>
-      <a class="brand" href="/"><img src="/assets/mark.png" alt=""><span>BUCKSWOOD</span></a>
+      <a class="brand" href="/"><img src="/assets/mark.png" alt="" width="301" height="520"><span>BUCKSWOOD</span></a>
       <p>Original microdramas made with AI by Buckswood Studios. All characters and stories are fictional.</p>
     </div>
     <nav aria-label="Genres">
@@ -53,7 +53,7 @@ ${GENRES.map(g => `      <a href="/genre/${g.slug}">${esc(g.name.replace(/ & Und
 
 const header = (cta, current) => `<header class="top">
   <div class="shell">
-    <a class="brand" href="/"><img src="/assets/mark.png" alt="Buckswood Studios"><span>BUCKSWOOD</span></a>
+    <a class="brand" href="/"><img src="/assets/mark.png" alt="Buckswood Studios" width="301" height="520"><span>BUCKSWOOD</span></a>
     <nav class="tabs" aria-label="Main">
       <a href="/">Home</a>
       <a href="/#all"${current === 'series' ? ' aria-current="page"' : ''}>Series</a>

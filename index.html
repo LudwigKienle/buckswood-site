@@ -41,7 +41,12 @@
 .feature .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .feature .screen{position:relative;width:clamp(200px,22vw,300px);aspect-ratio:9/16;max-width:100%;border-radius:8px;overflow:hidden;background:#000;box-shadow:0 40px 90px -30px #000}
 .feature .screen video,.feature .screen img{width:100%;height:100%;object-fit:cover}
-.picker{display:flex;gap:18px;margin-top:36px}
+.picker{display:flex;gap:18px;margin-top:36px;min-height:112px}
+/* the hero text rotates between series: reserve room so the page below doesn't jump */
+.feature .ftitle{min-height:2em}
+.feature .hook{min-height:calc(1.15em*3)}
+.feature .log{line-height:1.5;min-height:calc(1.5em*4);display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.feature .tags{min-height:30px}
 .picker button{display:grid;justify-items:center;gap:7px;padding:0;border:0;background:none;cursor:pointer;font-size:12px;color:var(--ash);width:72px}
 .picker .ring{width:64px;height:64px;border-radius:50%;padding:3px;border:2px solid var(--grain);transition:border-color .2s}
 .picker .ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 25%}
@@ -100,7 +105,7 @@
 
 <header class="top">
   <div class="shell">
-    <a class="brand" href="/"><img src="assets/mark.png" alt=""><span>BUCKSWOOD</span></a>
+    <a class="brand" href="/"><img src="assets/mark.png" alt="" width="301" height="520"><span>BUCKSWOOD</span></a>
     <nav class="tabs" aria-label="Main">
       <a href="/" aria-current="page">Home</a>
       <a href="#all">Series</a>
@@ -211,7 +216,7 @@
 <footer class="site">
   <div class="shell">
     <div>
-      <a class="brand" href="/"><img src="assets/mark.png" alt=""><span>BUCKSWOOD</span></a>
+      <a class="brand" href="/"><img src="assets/mark.png" alt="" width="301" height="520"><span>BUCKSWOOD</span></a>
       <p>Original microdramas made with AI by Buckswood Studios. All characters and stories are fictional.</p>
     </div>
     <nav aria-label="Series">
