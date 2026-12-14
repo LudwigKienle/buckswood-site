@@ -169,6 +169,7 @@ ${others.map(o => `      <a class="card reveal" href="/series/${o.id}"><div clas
   </div>
 </footer>
 <script src="/assets/consent.js"></script>
+<script src="/assets/adsense.js" defer></script>
 <script>if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('video').forEach(function(v){v.removeAttribute('autoplay');v.pause()})</script>
 </body>
 </html>

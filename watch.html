@@ -237,13 +237,15 @@ dialog .sub{text-align:center;color:var(--ash);margin:8px auto 22px;max-width:46
 
 <script src="/assets/consent.js"></script>
 <script src="assets/catalog.js"></script>
+<script src="/assets/adsense.js" defer></script>
 <script>
 (function(){
   // ---- configuration -------------------------------------------------------
-  // VAST ad tag. This is Google's public IMA sample tag (a skippable pre-roll):
-  // developers.google.com/interactive-media-ads/docs/sdks/html5/client-side/tags
-  // Replace it with the tag from your own Google Ad Manager ad unit before launch.
-  var AD_TAG='https://pubads.g.doubleclick.net/gampad/ads?iu=/21775744923/external/single_preroll_skippable&sz=640x480&ciu_szs=300x250%2C728x90&gdfp_req=1&output=vast&unviewed_position_start=1&env=vp&correlator=';
+  // VAST ad tag for the pre-roll. Empty = no video ads at all.
+  // Paste the tag of your own Google Ad Manager / AdSense-for-video ad unit here
+  // (it must end with "correlator="). Until then free viewers see no pre-roll.
+  // (Google's public IMA sample tag was used for testing and is switched off.)
+  var AD_TAG='';
   // One pre-roll before every Nth episode for free viewers.
   var AD_EVERY=1;
 
@@ -400,7 +402,7 @@ dialog .sub{text-align:center;color:var(--ash);margin:8px auto 22px;max-width:46
     fresh=false;
     // Ads load only after the viewer accepted them in the consent banner.
     var consent=window.BWConsent&&BWConsent.ads()===true;
-    var needsAd=consent&&!BW.isPremium()&&(played%AD_EVERY===0);
+    var needsAd=!!AD_TAG&&consent&&!BW.isPremium()&&(played%AD_EVERY===0);
     played++;
     if(needsAd)playAd(startContent);else startContent();
   }
