@@ -22,6 +22,9 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.buckswood.art/#org","name":"Buckswood Studios","url":"https://www.buckswood.art/","logo":"https://www.buckswood.art/assets/mark.png","email":"luikienle@gmail.com","founder":{"@type":"Person","name":"Ludwig Maximillian Kienle"},"sameAs":["https://www.youtube.com/@Buckswood-Studios","https://www.instagram.com/buckswoodstudios/"]},{"@type":"WebSite","name":"Buckswood Studios","url":"https://www.buckswood.art/","publisher":{"@id":"https://www.buckswood.art/#org"},"inLanguage":"en"},{"@type":"ItemList","name":"Series","itemListElement":[{"@type":"ListItem","position":1,"url":"https://www.buckswood.art/series/the-new-cleaner"},{"@type":"ListItem","position":2,"url":"https://www.buckswood.art/series/the-anniversary"},{"@type":"ListItem","position":3,"url":"https://www.buckswood.art/series/the-worn-jacket"},{"@type":"ListItem","position":4,"url":"https://www.buckswood.art/series/written-off"},{"@type":"ListItem","position":5,"url":"https://www.buckswood.art/series/sisters-at-the-stove"},{"@type":"ListItem","position":6,"url":"https://www.buckswood.art/series/the-emergency-date"},{"@type":"ListItem","position":7,"url":"https://www.buckswood.art/series/the-homecoming"},{"@type":"ListItem","position":8,"url":"https://www.buckswood.art/series/the-wedding-bill"},{"@type":"ListItem","position":9,"url":"https://www.buckswood.art/series/the-night-nurse"},{"@type":"ListItem","position":10,"url":"https://www.buckswood.art/series/the-reunion"}]}]}
 </script>
+<!-- seo:itemlist -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Buckswood short drama series","itemListElement":[{"@type":"ListItem","position":1,"url":"https://www.buckswood.art/series/the-new-cleaner","name":"The New Cleaner"},{"@type":"ListItem","position":2,"url":"https://www.buckswood.art/series/the-anniversary","name":"The Anniversary"},{"@type":"ListItem","position":3,"url":"https://www.buckswood.art/series/the-worn-jacket","name":"The Worn Jacket"},{"@type":"ListItem","position":4,"url":"https://www.buckswood.art/series/written-off","name":"Written Off"},{"@type":"ListItem","position":5,"url":"https://www.buckswood.art/series/sisters-at-the-stove","name":"Sisters at the Stove"},{"@type":"ListItem","position":6,"url":"https://www.buckswood.art/series/the-emergency-date","name":"The Emergency Date"},{"@type":"ListItem","position":7,"url":"https://www.buckswood.art/series/the-homecoming","name":"The Homecoming"},{"@type":"ListItem","position":8,"url":"https://www.buckswood.art/series/the-name-tag","name":"The Name Tag"},{"@type":"ListItem","position":9,"url":"https://www.buckswood.art/series/the-red-dress","name":"The Red Dress"},{"@type":"ListItem","position":10,"url":"https://www.buckswood.art/series/the-wedding-bill","name":"The Wedding Bill"},{"@type":"ListItem","position":11,"url":"https://www.buckswood.art/series/the-night-nurse","name":"The Night Nurse"},{"@type":"ListItem","position":12,"url":"https://www.buckswood.art/series/the-reunion","name":"The Reunion"}]}</script>
+<!-- /seo:itemlist -->
 <style>
 /* featured banner */
 .feature{position:relative;overflow:hidden;border-bottom:1px solid var(--grain)}
@@ -30,7 +33,8 @@
 .feature .shell{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,5vw,72px);align-items:center;padding-block:clamp(36px,6vw,72px)}
 .feature .copy{min-width:0;max-width:640px}
 .feature .meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
-.feature h1{font-weight:700;font-size:clamp(48px,7.6vw,96px);line-height:1;letter-spacing:-.035em;margin:16px 0 14px}
+.feature .kicker{margin:0 0 14px;font-size:12px}
+.feature .ftitle{font-weight:700;font-size:clamp(48px,7.6vw,96px);line-height:1;letter-spacing:-.035em;margin:16px 0 14px}
 .feature .hook{font-family:var(--display);font-size:clamp(21px,2.2vw,28px);font-weight:600;letter-spacing:-.02em;line-height:1.15;margin:0;max-width:24ch}
 .feature .log{color:var(--ash);margin:12px 0 0;max-width:56ch}
 .feature .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
@@ -55,6 +59,10 @@
 .filters{display:flex;flex-wrap:wrap;gap:8px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px 14px}
 .grid .card .under{margin-top:8px;font-size:13px;color:var(--ash)}
+
+.about-sd p{max-width:70ch;color:var(--ash);margin:0 0 18px}
+.about-sd .genres{display:flex;flex-wrap:wrap;gap:8px}
+.about-sd a.chip{text-decoration:none}.about-sd a.chip:hover{color:var(--paper);border-color:var(--ash)}
 
 /* plans */
 .plans{margin-top:72px;border-top:1px solid var(--grain);border-bottom:1px solid var(--grain);background:var(--film)}
@@ -110,8 +118,9 @@
   <div class="backdrop" id="f-backdrop"></div>
   <div class="shell">
     <div class="copy">
+      <h1 class="label kicker">Short drama series · watch free online</h1>
       <div class="meta"><span class="badge" id="f-badge">New episode</span><span class="label" id="f-label"></span></div>
-      <h1 id="f-title">The New Cleaner</h1>
+      <p class="ftitle" id="f-title">The New Cleaner</p>
       <p class="hook" id="f-hook">They mocked the cleaner. She owns the company.</p>
       <p class="log" id="f-log">On her first day, the new cleaner gets kicked, mocked and told she's "done by lunch" by people who have no idea she just bought the company.</p>
       <div class="tags" id="f-tags"></div>
@@ -143,7 +152,32 @@
 
   <section class="row" id="all">
     <div class="row-head"><h2>All series</h2><div class="filters" id="filters"></div></div>
-    <div class="grid" id="grid"></div>
+    <div class="grid" id="grid"><!-- seo:grid -->
+      <a class="card reveal" href="/series/the-new-cleaner"><div class="frame"><img class="still" src="/assets/microdramas/cleaner1.jpg" alt="The New Cleaner" loading="lazy" width="540" height="960"><div class="cap"><b>The New Cleaner</b><small>Hidden identity · Revenge · Office</small></div></div></a>
+      <a class="card reveal" href="/series/the-anniversary"><div class="frame"><img class="still" src="/assets/microdramas/anniv1.jpg" alt="The Anniversary" loading="lazy" width="540" height="960"><div class="cap"><b>The Anniversary</b><small>Betrayal · Divorce · Karma</small></div></div></a>
+      <a class="card reveal" href="/series/the-worn-jacket"><div class="frame"><img class="still" src="/assets/microdramas/jacket1.jpg" alt="The Worn Jacket" loading="lazy" width="540" height="960"><div class="cap"><b>The Worn Jacket</b><small>Hidden millionaire · Respect · Karma</small></div></div></a>
+      <a class="card reveal" href="/series/written-off"><div class="frame"><img class="still" src="/assets/microdramas/written1.jpg" alt="Written Off" loading="lazy" width="540" height="960"><div class="cap"><b>Written Off</b><small>Ageism · Hidden investor · Karma</small></div></div></a>
+      <a class="card reveal" href="/series/sisters-at-the-stove"><div class="frame"><img class="still" src="/assets/microdramas/sisters1.jpg" alt="Sisters at the Stove" loading="lazy" width="540" height="960"><div class="cap"><b>Sisters at the Stove</b><small>Family secrets · Sisters · Inheritance</small></div></div></a>
+      <a class="card reveal" href="/series/the-emergency-date"><div class="frame"><img class="still" src="https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/d62348de-9102-4312-802e-18eaada6c739.jpg" alt="The Emergency Date" loading="lazy" width="540" height="960"><div class="cap"><b>The Emergency Date</b><small>Hidden billionaire · Romance · Betrayal</small></div></div></a>
+      <a class="card reveal" href="/series/the-homecoming"><div class="frame"><img class="still" src="https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/acde1875-31af-451e-9075-e129ff966935.jpg" alt="The Homecoming" loading="lazy" width="540" height="960"><div class="cap"><b>The Homecoming</b><small>Hidden billionaire · Soldier · Betrayal</small></div></div></a>
+      <a class="card reveal" href="/series/the-name-tag"><div class="frame"><img class="still" src="https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/f2184f96-133c-4f47-8089-a1c9687f3e68.jpg" alt="The Name Tag" loading="lazy" width="540" height="960"><div class="cap"><b>The Name Tag</b><small>Undercover boss · Workplace · Karma</small></div></div></a>
+      <a class="card reveal" href="/series/the-red-dress"><div class="frame"><img class="still" src="https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/9e80df74-1129-4555-a4be-c9ade61fbd1b.jpg" alt="The Red Dress" loading="lazy" width="540" height="960"><div class="cap"><b>The Red Dress</b><small>Mafia · Revenge · Secret identity</small></div></div></a>
+      <a class="card reveal" href="/series/the-wedding-bill"><div class="frame"><img class="still" src="https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/5f650bde-1ac6-4a98-bb99-45698fd6aaae.jpg" alt="The Wedding Bill" loading="lazy" width="540" height="960"><div class="cap"><b>The Wedding Bill</b><small>Family · Wedding · Karma</small></div></div></a>
+      <a class="card reveal" href="/series/the-night-nurse"><div class="frame"><img class="still" src="https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/fcf039ec-4598-4828-993e-c62bed289371.jpg" alt="The Night Nurse" loading="lazy" width="540" height="960"><div class="cap"><b>The Night Nurse</b><small>Hidden identity · Hospital · Karma</small></div></div></a>
+      <a class="card reveal" href="/series/the-reunion"><div class="frame"><img class="still" src="https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/5f307745-25a7-4de1-9202-5c5798bdd0e8.jpg" alt="The Reunion" loading="lazy" width="540" height="960"><div class="cap"><b>The Reunion</b><small>Hidden identity · Revenge · Reunion</small></div></div></a>
+<!-- /seo:grid --></div>
+  </section>
+
+  <section class="row about-sd" aria-labelledby="what">
+    <div class="row-head"><h2 id="what">Short dramas, two minutes at a time</h2></div>
+    <p>Buckswood Studios makes original short drama series, also called microdramas or vertical dramas: complete stories told in episodes of one to three minutes, made for your phone. Hidden billionaires, undercover bosses, betrayal, revenge and second chances, with a new episode almost every day. The first three episodes of every series are free to watch online, right here in your browser.</p>
+    <div class="genres"><!-- seo:genres -->
+        <a class="chip" href="/genre/billionaire-drama">Billionaire Dramas</a>
+        <a class="chip" href="/genre/revenge-drama">Revenge Dramas</a>
+        <a class="chip" href="/genre/hidden-identity-drama">Hidden Identity &amp; Undercover Boss Dramas</a>
+        <a class="chip" href="/genre/romance-drama">Romance Dramas</a>
+        <a class="chip" href="/genre/family-drama">Family Dramas</a>
+<!-- /seo:genres --></div>
   </section>
 </main>
 
@@ -181,11 +215,20 @@
       <p>Original microdramas made with AI by Buckswood Studios. All characters and stories are fictional.</p>
     </div>
     <nav aria-label="Series">
-      <a href="series/the-new-cleaner">The New Cleaner</a>
-      <a href="series/the-anniversary">The Anniversary</a>
-      <a href="series/the-worn-jacket">The Worn Jacket</a>
-      <a href="series/written-off">Written Off</a>
-      <a href="series/sisters-at-the-stove">Sisters at the Stove</a>
+<!-- seo:footer-series -->
+      <a href="/series/the-new-cleaner">The New Cleaner</a>
+      <a href="/series/the-anniversary">The Anniversary</a>
+      <a href="/series/the-worn-jacket">The Worn Jacket</a>
+      <a href="/series/written-off">Written Off</a>
+      <a href="/series/sisters-at-the-stove">Sisters at the Stove</a>
+      <a href="/series/the-emergency-date">The Emergency Date</a>
+      <a href="/series/the-homecoming">The Homecoming</a>
+      <a href="/series/the-name-tag">The Name Tag</a>
+      <a href="/series/the-red-dress">The Red Dress</a>
+      <a href="/series/the-wedding-bill">The Wedding Bill</a>
+      <a href="/series/the-night-nurse">The Night Nurse</a>
+      <a href="/series/the-reunion">The Reunion</a>
+<!-- /seo:footer-series -->
     </nav>
     <nav aria-label="Footer">
       <a href="about">About &amp; partners</a>

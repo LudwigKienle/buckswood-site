@@ -43,6 +43,9 @@
 .eplist small{color:var(--ash);font-size:13.5px}
 .eplist .len{font-size:14px;color:var(--ash);font-variant-numeric:tabular-nums;padding-right:6px}
 .others{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;max-width:520px}
+.faq{max-width:760px;margin:0}.faq dt{font-weight:600;letter-spacing:-.01em;margin-top:18px}.faq dd{margin:6px 0 0;color:var(--ash)}
+.row-head .label a{color:inherit}
+a.chip{text-decoration:none}a.chip:hover{color:var(--paper);border-color:var(--ash)}
 @media (max-width:760px){.hero{grid-template-columns:1fr}.trailer{width:100%;max-width:340px}}
 </style>
 </head>
@@ -68,7 +71,7 @@
       <h1>The Name Tag</h1>
       <p class="hook">He tore off the new guy's name tag and wrote JOSÉ. The new guy owns the company.</p>
       <p class="log">On his first day in the warehouse of Calloway Market Store 114, manager Rick Dolan rips the name tag off the new stock worker and scrawls &quot;JOSÉ&quot; on a fresh one: &quot;Easier to remember.&quot; What Rick doesn't know: the new guy is Mateo Reyes, CEO and majority owner of all 1,900 stores, working undercover because of an anonymous letter. The only one who helps him is Abby, the night-shift cashier. What Mateo doesn't know: Abby wrote the letter.</p>
-      <div class="tags"><span class="chip">Undercover boss</span><span class="chip">Workplace</span><span class="chip">Karma</span></div>
+      <div class="tags"><a class="chip" href="/genre/billionaire-drama">Undercover boss</a><span class="chip">Workplace</span><a class="chip" href="/genre/revenge-drama">Karma</a></div>
       <div class="acts">
         <a class="btn btn-spot" href="/watch#the-name-tag-1"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Play episode 1</a>
         <a class="btn" href="/#plans">Watch without ads</a>
@@ -89,8 +92,18 @@
     </ol>
   </section>
 
+  <section class="row" aria-labelledby="faq">
+    <div class="row-head"><h2 id="faq">Questions</h2></div>
+    <dl class="faq">
+      <dt>What is The Name Tag about?</dt><dd>On his first day in the warehouse of Calloway Market Store 114, manager Rick Dolan rips the name tag off the new stock worker and scrawls &quot;JOSÉ&quot; on a fresh one: &quot;Easier to remember.&quot; What Rick doesn't know: the new guy is Mateo Reyes, CEO and majority owner of all 1,900 stores, working undercover because of an anonymous letter. The only one who helps him is Abby, the night-shift cashier. What Mateo doesn't know: Abby wrote the letter.</dd>
+      <dt>How many episodes does The Name Tag have?</dt><dd>The Name Tag has 6 episodes so far, about 12 minutes in total. Each episode is a couple of minutes long.</dd>
+      <dt>Is The Name Tag free to watch?</dt><dd>Episodes 1 to 3 are free to watch online with a short ad. Episodes 4 to 6 cost 30 coins each, or you can watch every episode without ads with Buckswood Premium.</dd>
+      <dt>Where can I watch The Name Tag?</dt><dd>Right here on buckswood.art, in your browser on any phone or computer. No app or sign-up needed for the free episodes.</dd>
+    </dl>
+  </section>
+
   <section class="row" aria-labelledby="more">
-    <div class="row-head"><h2 id="more">More series</h2></div>
+    <div class="row-head"><h2 id="more">More series</h2><span class="label">Browse <a href="/genre/billionaire-drama">billionaire dramas</a> · <a href="/genre/revenge-drama">revenge dramas</a> · <a href="/genre/hidden-identity-drama">hidden identity dramas</a></span></div>
     <div class="others">
       <a class="card reveal" href="/series/the-new-cleaner"><div class="frame"><img class="still" src="/assets/microdramas/cleaner1.jpg" alt="The New Cleaner" loading="lazy" width="540" height="960"><div class="cap"><b>The New Cleaner</b><small>3 episodes</small></div></div></a>
       <a class="card reveal" href="/series/the-anniversary"><div class="frame"><img class="still" src="/assets/microdramas/anniv1.jpg" alt="The Anniversary" loading="lazy" width="540" height="960"><div class="cap"><b>The Anniversary</b><small>1 episode</small></div></div></a>
@@ -113,6 +126,13 @@
       <a class="brand" href="/"><img src="/assets/mark.png" alt=""><span>BUCKSWOOD</span></a>
       <p>Original microdramas made with AI by Buckswood Studios. All characters and stories are fictional.</p>
     </div>
+    <nav aria-label="Genres">
+      <a href="/genre/billionaire-drama">Billionaire Dramas</a>
+      <a href="/genre/revenge-drama">Revenge Dramas</a>
+      <a href="/genre/hidden-identity-drama">Hidden Identity Dramas</a>
+      <a href="/genre/romance-drama">Romance Dramas</a>
+      <a href="/genre/family-drama">Family Dramas</a>
+    </nav>
     <nav aria-label="Footer">
       <a href="/about">About &amp; partners</a>
       <a href="https://www.youtube.com/@Buckswood-Studios">YouTube</a>

@@ -43,6 +43,9 @@
 .eplist small{color:var(--ash);font-size:13.5px}
 .eplist .len{font-size:14px;color:var(--ash);font-variant-numeric:tabular-nums;padding-right:6px}
 .others{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;max-width:520px}
+.faq{max-width:760px;margin:0}.faq dt{font-weight:600;letter-spacing:-.01em;margin-top:18px}.faq dd{margin:6px 0 0;color:var(--ash)}
+.row-head .label a{color:inherit}
+a.chip{text-decoration:none}a.chip:hover{color:var(--paper);border-color:var(--ash)}
 @media (max-width:760px){.hero{grid-template-columns:1fr}.trailer{width:100%;max-width:340px}}
 </style>
 </head>
@@ -68,7 +71,7 @@
       <h1>Sisters at the Stove</h1>
       <p class="hook">She stayed 12 years. Her sister got famous on her soup.</p>
       <p class="log">The night of their mother's funeral, a famous TV chef comes home to South Philly to sell the family restaurant. Her older sister never left the kitchen. Then she hands her a spoon of soup: &quot;That's my handwriting. I was sixteen.&quot;</p>
-      <div class="tags"><span class="chip">Family secrets</span><span class="chip">Sisters</span><span class="chip">Inheritance</span></div>
+      <div class="tags"><a class="chip" href="/genre/family-drama">Family secrets</a><a class="chip" href="/genre/family-drama">Sisters</a><a class="chip" href="/genre/family-drama">Inheritance</a></div>
       <div class="acts">
         <a class="btn btn-spot" href="/watch#sisters-at-the-stove-1"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Play episode 1</a>
         <a class="btn" href="/#plans">Watch without ads</a>
@@ -84,8 +87,18 @@
     </ol>
   </section>
 
+  <section class="row" aria-labelledby="faq">
+    <div class="row-head"><h2 id="faq">Questions</h2></div>
+    <dl class="faq">
+      <dt>What is Sisters at the Stove about?</dt><dd>The night of their mother's funeral, a famous TV chef comes home to South Philly to sell the family restaurant. Her older sister never left the kitchen. Then she hands her a spoon of soup: &quot;That's my handwriting. I was sixteen.&quot;</dd>
+      <dt>How many episodes does Sisters at the Stove have?</dt><dd>Sisters at the Stove has 1 episode so far. Each episode is a couple of minutes long.</dd>
+      <dt>Is Sisters at the Stove free to watch?</dt><dd>Yes, every episode of Sisters at the Stove is free to watch online with a short ad.</dd>
+      <dt>Where can I watch Sisters at the Stove?</dt><dd>Right here on buckswood.art, in your browser on any phone or computer. No app or sign-up needed for the free episodes.</dd>
+    </dl>
+  </section>
+
   <section class="row" aria-labelledby="more">
-    <div class="row-head"><h2 id="more">More series</h2></div>
+    <div class="row-head"><h2 id="more">More series</h2><span class="label">Browse <a href="/genre/family-drama">family dramas</a></span></div>
     <div class="others">
       <a class="card reveal" href="/series/the-new-cleaner"><div class="frame"><img class="still" src="/assets/microdramas/cleaner1.jpg" alt="The New Cleaner" loading="lazy" width="540" height="960"><div class="cap"><b>The New Cleaner</b><small>3 episodes</small></div></div></a>
       <a class="card reveal" href="/series/the-anniversary"><div class="frame"><img class="still" src="/assets/microdramas/anniv1.jpg" alt="The Anniversary" loading="lazy" width="540" height="960"><div class="cap"><b>The Anniversary</b><small>1 episode</small></div></div></a>
@@ -108,6 +121,13 @@
       <a class="brand" href="/"><img src="/assets/mark.png" alt=""><span>BUCKSWOOD</span></a>
       <p>Original microdramas made with AI by Buckswood Studios. All characters and stories are fictional.</p>
     </div>
+    <nav aria-label="Genres">
+      <a href="/genre/billionaire-drama">Billionaire Dramas</a>
+      <a href="/genre/revenge-drama">Revenge Dramas</a>
+      <a href="/genre/hidden-identity-drama">Hidden Identity Dramas</a>
+      <a href="/genre/romance-drama">Romance Dramas</a>
+      <a href="/genre/family-drama">Family Dramas</a>
+    </nav>
     <nav aria-label="Footer">
       <a href="/about">About &amp; partners</a>
       <a href="https://www.youtube.com/@Buckswood-Studios">YouTube</a>
