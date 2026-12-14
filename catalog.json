@@ -1,7 +1,7 @@
 {
  "freeEpisodes": 3,
  "episodeCoins": 30,
- "updated": "2026-12-13",
+ "updated": "2026-12-14",
  "series": [
   {
    "id": "the-new-cleaner",
@@ -306,9 +306,85 @@
    ]
   },
   {
+   "id": "the-red-dress",
+   "title": "The Red Dress",
+   "rank": 8,
+   "tags": [
+    "Mafia",
+    "Revenge",
+    "Secret identity"
+   ],
+   "hook": "She crashed her ex's wedding in red. In her family, that means war.",
+   "logline": "Six months after Sofia caught her fiancé Dante kissing his secretary, she walks into his wedding in a blood-red dress and throws a glass of water in his face. What she doesn't know: Dante runs a crime family and broke her heart to save her life. What he doesn't know: Sofia is the runaway heiress of the rival family, and she just declared war.",
+   "cover": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/9e80df74-1129-4555-a4be-c9ade61fbd1b.jpg",
+   "loop": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/8dbd3d26-10e2-4222-bfcb-c570d8516498.mp4",
+   "episodes": [
+    {
+     "id": "the-red-dress-1",
+     "n": 1,
+     "title": "She crashed her ex's wedding. In red.",
+     "length": "2:04",
+     "date": "2026-12-14",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/9e80df74-1129-4555-a4be-c9ade61fbd1b.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/435b9e2c-0504-49bd-b282-5ad06278c82f.mp4"
+    },
+    {
+     "id": "the-red-dress-2",
+     "n": 2,
+     "title": "She thought he cheated. He was saving her life.",
+     "length": "2:05",
+     "date": "2026-12-14",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/af9dad97-b8df-4105-b48d-e52d8765234d.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/324960ce-2ca6-4323-be01-9daa3adae692.mp4"
+    },
+    {
+     "id": "the-red-dress-3",
+     "n": 3,
+     "title": "Her ex thought she was a florist. She's a mafia heiress.",
+     "length": "2:05",
+     "date": "2026-12-14",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/cc23564e-f41f-4ca5-958e-7c1566b646cc.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/0a493aae-2baa-4429-896c-f7d5f3e704e3.mp4"
+    },
+    {
+     "id": "the-red-dress-4",
+     "n": 4,
+     "title": "She came to kill him. Someone came to kill them both.",
+     "length": "2:05",
+     "date": "2026-12-14",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/a61d0aaf-7b49-4286-9926-c33c81f1aea3.jpg",
+     "locked": true
+    },
+    {
+     "id": "the-red-dress-5",
+     "n": 5,
+     "title": "She caught the bodyguard bride. Then she faked her own death.",
+     "length": "2:05",
+     "date": "2026-12-14",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/c63cb5c6-ef76-4ce9-8036-65dd15fa6084.jpg",
+     "locked": true
+    },
+    {
+     "id": "the-red-dress-6",
+     "n": 6,
+     "title": "The traitor crowned himself. Then every gun turned on him. (Finale)",
+     "length": "2:05",
+     "date": "2026-12-14",
+     "isNew": true,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/0847c54e-d8e6-4fc0-84d7-2d64652610d0.jpg",
+     "locked": true
+    }
+   ]
+  },
+  {
    "id": "the-wedding-bill",
    "title": "The Wedding Bill",
-   "rank": 8,
+   "rank": 9,
    "tags": [
     "Family",
     "Wedding",
@@ -334,7 +410,7 @@
   {
    "id": "the-night-nurse",
    "title": "The Night Nurse",
-   "rank": 9,
+   "rank": 10,
    "tags": [
     "Hidden identity",
     "Hospital",
@@ -360,7 +436,7 @@
   {
    "id": "the-reunion",
    "title": "The Reunion",
-   "rank": 10,
+   "rank": 11,
    "tags": [
     "Hidden identity",
     "Revenge",
