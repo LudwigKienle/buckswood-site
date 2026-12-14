@@ -39,7 +39,7 @@ export const GENRES = [
   {
     slug: 'hidden-identity-drama',
     name: 'Hidden Identity & Undercover Boss Dramas',
-    title: 'Hidden Identity & Undercover Boss Short Dramas – Watch Free',
+    title: 'Undercover Boss & Hidden Identity Short Dramas',
     description: 'Watch hidden identity short dramas free: undercover bosses, secret heirs and disguised owners who reveal who they really are. Two-minute episodes.',
     match: /hidden|secret identity|undercover/i,
     intro: [
