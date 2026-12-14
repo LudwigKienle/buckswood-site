@@ -15,6 +15,7 @@ export async function GET(request) {
     const headers = hasSessionCookie(request) ? {'Set-Cookie': clearedCookie()} : {};
     return json({premium: false, checkout: true, coins: 0, unlocked: []}, 200, headers);
   }
+  if (session.ax !== undefined) return json({premium: session.ok, checkout: true, member: true, apple: true, coins: 0, unlocked: []});
   const w = await wallet(session.c);
   if (!needsRecheck(session)) return json({premium: session.ok, checkout: true, member: true, ...w});
   try {

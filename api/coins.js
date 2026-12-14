@@ -27,7 +27,7 @@ export async function POST(request) {
         }
       }],
       // Coins belong to the Stripe customer in this browser's cookie, or to a new one.
-      ...(session ? {customer: session.c} : {customer_creation: 'always'}),
+      ...(session && session.c ? {customer: session.c} : {customer_creation: 'always'}),
       metadata: {coins: pack.coins},
       success_url: SITE + '/watch?paid={CHECKOUT_SESSION_ID}#' + back,
       cancel_url: SITE + '/watch#' + back,

@@ -50,11 +50,21 @@ release; changes to the catalog or the API do not.
 
 `RESEND_API_KEY` and `SESSION_SECRET` are already set for the website.
 
-## Store rules (why there is no buy button)
+## Store rules and in-app purchase
 
-Apple (guideline 3.1.1) and Google Play require their own in-app purchase for digital
-content bought inside an app. This first version is a **reader app** (Apple 3.1.3(a)
-covers video; Google calls it a consumption-only app): people can watch the free
-episodes and use a membership they already have, but the app does not sell anything and
-does not tell people where to buy. Selling Premium in the app later means adding in-app
-purchase (e.g. RevenueCat) and letting `/api/play` accept those entitlements.
+Apple (guideline 3.1.1) requires its own in-app purchase for digital content sold in an
+app. So on **iOS** Premium is sold only through Apple:
+
+- Product `art.buckswood.premium.monthly` (auto-renewable subscription, group
+  "Buckswood Premium"), created in App Store Connect.
+- The app buys it with StoreKit 2 (`@capgo/native-purchases`) and sends the signed
+  transaction (JWS) to `POST /api/apple`. The server checks the certificate chain up to
+  Apple Root CA - G3, the signature, bundle ID, product, expiry and revocation, and returns
+  a session token that `/api/play` accepts until the subscription ends. No Apple key or
+  extra service is needed. The app re-sends the newest transaction on every start.
+- The offer shows price, length, auto-renewal, Terms of Use (Apple's standard EULA),
+  Privacy Policy and "Restore purchases"; "Manage subscription" opens Apple's page.
+- Members from buckswood.art can still sign in (multiplatform service, 3.1.3(b)).
+
+**Android** has no Google Play Billing yet, so it sells nothing and shows no prices
+(members sign in). Coins are web-only.

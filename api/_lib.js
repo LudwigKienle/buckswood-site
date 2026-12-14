@@ -109,6 +109,12 @@ export function hasSessionCookie(request) {
 export function readSession(request) {
   const m = (request.headers.get('cookie') || '').match(/(?:^|;\s*)bw_premium=([^;]+)/);
   const s = m ? verify(decodeURIComponent(m[1])) : bearerSession(request);
+  if (s && s.ax !== undefined) {
+    // Bought through Apple in the iOS app: valid until the subscription ends (one day of
+    // grace, because the app refreshes the token with Apple's latest transaction on start).
+    s.ok = Boolean(s.ok) && Date.now() < s.ax + 86400000;
+    return s;
+  }
   return s && (s.m || 'test') === stripeMode() ? s : null;
 }
 // The apps keep the session themselves and send it as a bearer token.

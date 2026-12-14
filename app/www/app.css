@@ -126,3 +126,9 @@ h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.025em;line-height:1.1}
 .err{color:#ff8a7a;font-size:14px;min-height:20px}
 #toast{position:fixed;left:50%;bottom:calc(var(--bottom) + 30px);transform:translate(-50%,20px);z-index:99;padding:10px 16px;border-radius:999px;background:var(--paper);color:var(--ink);font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.2s}
 #toast.on{opacity:1;transform:translate(-50%,0)}
+.offer{margin:6px 0 4px}
+.offer .btn+.btn{margin-top:10px}
+.legal{color:var(--ash);font-size:11.5px;line-height:1.45;margin:10px 0 0;text-align:left}
+.legal a{color:var(--paper);text-decoration:underline}
+.lockpanel .legal{text-align:center}
+.offer [data-act=restore]{margin-top:12px}
