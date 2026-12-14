@@ -121,6 +121,11 @@ dialog .sub{text-align:center;color:var(--ash);margin:8px auto 22px;max-width:46
 .pack small{display:block;font-size:12.5px;font-weight:500;color:var(--ash);margin-top:2px}
 .pack .p{white-space:nowrap}
 .pack .extra{color:var(--bucket);font-size:12px;margin-left:6px}
+.pack{position:relative}
+.pack.best{border-color:var(--bucket)}
+.pack .tag{position:absolute;top:-9px;right:14px;background:var(--bucket);color:var(--ink);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px}
+.pack.prem{background:transparent;border-style:dashed}
+.pack.prem small{color:var(--paper)}
 #coins{max-width:min(460px,94vw)}
 .demo a{color:var(--paper)}
 
@@ -342,12 +347,18 @@ dialog .sub{text-align:center;color:var(--ash);margin:8px auto 22px;max-width:46
       b.querySelector('.extra').textContent=p.extra||'';
       b.querySelector('small').textContent=Math.floor(p.coins/BW.EP_COINS)+' episodes';
       b.querySelector('.p').textContent=p.price;
+      if(p.best){b.classList.add('best');b.insertAdjacentHTML('beforeend','<span class="tag">Best value</span>')}
       b.addEventListener('click',function(){
         if(!BW.canBuy()){document.getElementById('coins-msg').textContent='Coins are not on sale yet.';return}
         BW.buyCoins(p.id,PLAYLIST[cur].id,null,document.getElementById('coins-msg'));
       });
       list.appendChild(b);
     });
+    // Premium next to the packs: for anyone who watches a lot, the subscription is cheaper.
+    var pm=document.createElement('button');pm.type='button';pm.className='pack prem';
+    pm.innerHTML='<span>Premium<small>Every episode of every series, no ads. Cancel anytime.</small></span><span class="p">\u20ac4.99/mo</span>';
+    pm.addEventListener('click',function(){BW.checkout(pm,document.getElementById('coins-msg'))});
+    list.appendChild(pm);
     coinsDlg.showModal();
   }
   coinsDlg.querySelector('.x').addEventListener('click',function(){coinsDlg.close()});
