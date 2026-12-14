@@ -32,6 +32,9 @@ export async function POST(request) {
       success_url: SITE + '/watch?paid={CHECKOUT_SESSION_ID}#' + back,
       cancel_url: SITE + '/watch#' + back,
       locale: 'auto',
+      // Shows the price in the buyer's own currency (e.g. EUR in NL/BE/AT), which
+      // unlocks local methods like iDEAL, Bancontact and EPS that don't take USD.
+      adaptive_pricing: {enabled: true},
       ...(process.env.STRIPE_TOS_CONSENT === '1'
         ? {
             consent_collection: {terms_of_service: 'required'},
