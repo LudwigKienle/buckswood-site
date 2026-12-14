@@ -306,9 +306,85 @@
    ]
   },
   {
+   "id": "the-name-tag",
+   "title": "The Name Tag",
+   "rank": 8,
+   "tags": [
+    "Undercover boss",
+    "Workplace",
+    "Karma"
+   ],
+   "hook": "He tore off the new guy's name tag and wrote JOSÉ. The new guy owns the company.",
+   "logline": "On his first day in the warehouse of Calloway Market Store 114, manager Rick Dolan rips the name tag off the new stock worker and scrawls \"JOSÉ\" on a fresh one: \"Easier to remember.\" What Rick doesn't know: the new guy is Mateo Reyes, CEO and majority owner of all 1,900 stores, working undercover because of an anonymous letter. The only one who helps him is Abby, the night-shift cashier. What Mateo doesn't know: Abby wrote the letter.",
+   "cover": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/f2184f96-133c-4f47-8089-a1c9687f3e68.jpg",
+   "loop": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/e853533f-176a-43b0-a12e-82255b11dc53.mp4",
+   "episodes": [
+    {
+     "id": "the-name-tag-1",
+     "n": 1,
+     "title": "He tore off my name tag and wrote JOSÉ. He didn't know I own the store.",
+     "length": "1:36",
+     "date": "2026-12-14",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/f2184f96-133c-4f47-8089-a1c9687f3e68.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/b1d8c70f-fc5b-453e-a43a-e54fec5595be.mp4"
+    },
+    {
+     "id": "the-name-tag-2",
+     "n": 2,
+     "title": "The cashier who helped me wrote a letter to the CEO. To me.",
+     "length": "2:00",
+     "date": "2026-12-14",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/96977f69-cfc6-4e28-9c53-7d8042141a05.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/4f19fcd3-3b90-4c1e-a964-379225581724.mp4"
+    },
+    {
+     "id": "the-name-tag-3",
+     "n": 3,
+     "title": "They fired us both. The CEO visits at nine.",
+     "length": "2:00",
+     "date": "2026-12-14",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/95782ffe-c951-4f03-8bc4-0f7ecca79dc8.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/c288fbe5-f8ef-4cb9-aaaa-cf0abc9a6cc3.mp4"
+    },
+    {
+     "id": "the-name-tag-4",
+     "n": 4,
+     "title": "Fourteen complaints. All buried by the boss's brother-in-law.",
+     "length": "1:56",
+     "date": "2026-12-14",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/e907484d-1c9f-4a7f-bc3f-dfbedd270fea.jpg",
+     "locked": true
+    },
+    {
+     "id": "the-name-tag-5",
+     "n": 5,
+     "title": "\"Please welcome... Mateo Reyes.\" The man with the JOSÉ tag stood up.",
+     "length": "2:00",
+     "date": "2026-12-14",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/99780730-f568-4fb1-9755-116aacbc4951.jpg",
+     "locked": true
+    },
+    {
+     "id": "the-name-tag-6",
+     "n": 6,
+     "title": "Everyone got their real name back. (Finale)",
+     "length": "2:00",
+     "date": "2026-12-14",
+     "isNew": true,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/4613faad-519e-4f38-8485-d3d69527d4e4.jpg",
+     "locked": true
+    }
+   ]
+  },
+  {
    "id": "the-red-dress",
    "title": "The Red Dress",
-   "rank": 8,
+   "rank": 9,
    "tags": [
     "Mafia",
     "Revenge",
@@ -384,7 +460,7 @@
   {
    "id": "the-wedding-bill",
    "title": "The Wedding Bill",
-   "rank": 9,
+   "rank": 10,
    "tags": [
     "Family",
     "Wedding",
@@ -410,7 +486,7 @@
   {
    "id": "the-night-nurse",
    "title": "The Night Nurse",
-   "rank": 10,
+   "rank": 11,
    "tags": [
     "Hidden identity",
     "Hospital",
@@ -436,7 +512,7 @@
   {
    "id": "the-reunion",
    "title": "The Reunion",
-   "rank": 11,
+   "rank": 12,
    "tags": [
     "Hidden identity",
     "Revenge",
