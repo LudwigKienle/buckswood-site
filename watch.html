@@ -241,11 +241,11 @@ dialog .sub{text-align:center;color:var(--ash);margin:8px auto 22px;max-width:46
 <script>
 (function(){
   // ---- configuration -------------------------------------------------------
-  // VAST ad tag for the pre-roll. Empty = no video ads at all.
-  // Paste the tag of your own Google Ad Manager / AdSense-for-video ad unit here
-  // (it must end with "correlator="). Until then free viewers see no pre-roll.
-  // (Google's public IMA sample tag was used for testing and is switched off.)
-  var AD_TAG='';
+  // VAST ad tag for the pre-roll: Google Ad Manager network 23410586336, ad unit
+  // "buckswood-preroll" (640x480v). Empty = no video ads at all. It must end with
+  // "correlator="; description_url is added per request. Consent reaches the IMA SDK
+  // through Google's consent message (TCF), so no consent parameters are needed here.
+  var AD_TAG='https://pubads.g.doubleclick.net/gampad/ads?iu=/23410586336/buckswood-preroll&sz=640x480&gdfp_req=1&output=vast&unviewed_position_start=1&env=vp&impl=s&plcmt=1&correlator=';
   // One pre-roll before every Nth episode for free viewers.
   var AD_EVERY=1;
 
@@ -460,7 +460,7 @@ dialog .sub{text-align:center;color:var(--ash);margin:8px auto 22px;max-width:46
       }
       adc.initialize();
       var s=size(),req=new google.ima.AdsRequest();
-      req.adTagUrl=AD_TAG+Date.now();
+      req.adTagUrl=AD_TAG.replace('&correlator=','&description_url='+encodeURIComponent(location.origin+location.pathname)+'&correlator=')+Date.now();
       req.linearAdSlotWidth=s.w;req.linearAdSlotHeight=s.h;
       req.nonLinearAdSlotWidth=s.w;req.nonLinearAdSlotHeight=Math.round(s.h/3);
       loader.requestAds(req);
