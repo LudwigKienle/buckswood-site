@@ -7,7 +7,7 @@
 // (see api/_wallet.js, which has the same two numbers).
 window.BW = (function(){
   var FREE_EPS=3,EP_COINS=30;
-  var PACKS=[{id:'c300',coins:300,price:'$2.99'},{id:'c550',coins:550,price:'$4.99',extra:'+10%'},{id:'c1200',coins:1200,price:'$9.99',extra:'+20%'}];
+  var PACKS=[{id:'c300',coins:300,price:'$2.99'},{id:'c800',coins:800,price:'$6.99',extra:'+15% bonus'},{id:'c1950',coins:1950,price:'$14.99',extra:'+30% bonus',best:true}];
   var series=[
     {id:'the-new-cleaner',title:'The New Cleaner',rank:1,
      tags:['Hidden identity','Revenge','Office'],

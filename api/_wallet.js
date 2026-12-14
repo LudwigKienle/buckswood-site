@@ -17,6 +17,9 @@ export const FREE_EPS = 3;
 export const EP_COINS = 30;
 export const PACKS = {
   c300: {coins: 300, cents: 299},
+  c800: {coins: 800, cents: 699},    // +15% bonus
+  c1950: {coins: 1950, cents: 1499}, // +30% bonus, "Best value"
+  // Retired packs, still accepted from pages opened before the change.
   c550: {coins: 550, cents: 499},
   c1200: {coins: 1200, cents: 999}
 };
