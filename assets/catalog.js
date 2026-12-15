@@ -171,19 +171,21 @@ window.BW = (function(){
   // private windows), so the coins seemed gone after paying. The server also hands out the
   // same signed session as a token; we keep it here and send it along as a fallback.
   var SESSION='bw-session';
-  if(/^#s=/.test(location.hash)){write(SESSION,decodeURIComponent(location.hash.slice(3)));try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+  if(typeof location!=='undefined'&&/^#s=/.test(location.hash)){write(SESSION,decodeURIComponent(location.hash.slice(3)));try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
   function auth(h){var t=read(SESSION);h=h||{};if(t)h.Authorization='Bearer '+t;return h}
   function keep(d){if(d&&typeof d.token==='string')write(SESSION,d.token);return d}
 
   // Premium and coins come from the server (/api/me checks Stripe).
   var member={premium:false,checkout:false,coins:0,unlocked:[]},pending=null;
-  function setWallet(d){if(typeof d.coins==='number')member.coins=d.coins;if(d.unlocked)member.unlocked=d.unlocked}
+  function setWallet(d){if(typeof d.coins==='number')member.coins=d.coins;if(d.unlocked)member.unlocked=d.unlocked;if(d.coins!==undefined||d.member)member.member=member.member||!!d.member||typeof d.coins==='number'&&d.coins>0;announce()}
+  // assets/account.js shows the balance in the header and listens for changes.
+  function announce(){try{document.dispatchEvent(new CustomEvent('bw:member',{detail:member}))}catch(e){}}
   function membership(force){
     if(!pending||force){
       pending=fetch('/api/me',{credentials:'same-origin',headers:auth()})
         .then(function(r){return r.ok?r.json():{}}).then(keep)
         .catch(function(){return {}})
-        .then(function(d){member.premium=!!d.premium;member.checkout=!!d.checkout;member.member=!!d.member;member.email=d.email||'';setWallet(d);return member});
+        .then(function(d){member.premium=!!d.premium;member.checkout=!!d.checkout;member.member=!!d.member;member.email=d.email||'';setWallet(d);announce();return member});
     }
     return pending;
   }

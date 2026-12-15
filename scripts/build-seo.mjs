@@ -206,6 +206,7 @@ ${others.map(o => `      <a class="card reveal" href="/series/${o.id}"><div clas
 
 ${FOOTER}
 <script src="/assets/consent.js"></script>
+<script src="/assets/account.js" defer></script>
 <script src="/assets/adsense.js" defer></script>
 <script>if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('video').forEach(function(v){v.removeAttribute('autoplay');v.pause()})</script>
 </body>
@@ -312,6 +313,7 @@ ${list.map(s => `      <li><a href="/series/${s.id}"><span class="th"><img src="
 
 ${FOOTER}
 <script src="/assets/consent.js"></script>
+<script src="/assets/account.js" defer></script>
 <script src="/assets/adsense.js" defer></script>
 </body>
 </html>
