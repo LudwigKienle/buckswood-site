@@ -3,7 +3,7 @@
 //   Always answers the same way, so nobody can test which addresses are customers.
 // GET  /api/login?t=… – opens the link: sets the Premium cookie and goes to /premium.
 import {configured, stripe, json, fail, SITE, verifyLink, sessionCookie, sessionToken, activeSubscription, isCompEmail} from './_lib.js';
-import {readWallet, writeWallet} from './_wallet.js';
+import {mergeProfile} from './_profile.js';
 import {mailConfigured} from './_mail.js';
 import {sendLoginLink} from './_signin.js';
 
@@ -47,44 +47,19 @@ export async function POST(request) {
 }
 
 export async function GET(request) {
-  const back = (q) => new Response(null, {status: 302, headers: {Location: SITE + '/premium?login=' + q, 'Cache-Control': 'no-store'}});
+  const back = (q) => new Response(null, {status: 302, headers: {Location: SITE + '/account?login=' + q, 'Cache-Control': 'no-store'}});
   if (!configured()) return back('unavailable');
   const data = verifyLink(new URL(request.url).searchParams.get('t'));
   if (!data || !data.c || !data.exp || Date.now() > data.exp) return back('expired');
-  await creditMissed(data.c);
+  // The link proves the email: everything bought with it becomes one profile.
+  let c = data.c;
+  try { c = await mergeProfile(data.c); } catch (err) { console.error('profile merge failed', err); }
   // ok:false, at:0 → /api/me asks Stripe right away whether the subscription is active.
   // The same session also goes along in the address (#s=…) for browsers that drop cookies;
   // assets/catalog.js keeps it and removes it from the address bar.
-  const session = {c: data.c, ok: false, at: 0};
+  const session = {c, ok: false, at: 0};
   return new Response(null, {status: 302, headers: {
-    Location: SITE + '/premium?login=ok#s=' + encodeURIComponent(sessionToken(session)), 'Cache-Control': 'no-store',
+    Location: SITE + '/account?login=ok#s=' + encodeURIComponent(sessionToken(session)), 'Cache-Control': 'no-store',
     'Set-Cookie': sessionCookie(session)
   }});
-}
-
-// Coin packs that were paid but never credited, because the buyer did not come back from
-// Stripe (Instagram's browser, closed tab): credit them when the buyer signs in.
-const MARKED_SINCE = 1797325200; // 2026-12-15 09:00 UTC, from then on every credited pack is marked
-async function creditMissed(customer) {
-  try {
-    const list = await stripe('GET', '/checkout/sessions', {customer, status: 'complete', limit: 20});
-    const w = await readWallet(customer);
-    let changed = false;
-    for (const s of list.data) {
-      if (s.mode !== 'payment' || s.payment_status !== 'paid' || w.credited.includes(s.id)) continue;
-      // The wallet remembers only its last few packs, so the checkout itself must show that
-      // it was never credited: /api/activate marks it (credited, meta_sent since 15.12.2026).
-      if (s.created < MARKED_SINCE || s.metadata?.credited || s.metadata?.meta_sent) continue;
-      const coins = parseInt(s.metadata?.coins || '0', 10) || 0;
-      if (!coins) continue;
-      w.coins += coins;
-      w.credited.push(s.id);
-      changed = true;
-      await stripe('POST', '/checkout/sessions/' + s.id, {metadata: {credited: new Date().toISOString()}});
-      console.log('credited missed coin pack on sign-in', {customer, checkout: s.id, coins});
-    }
-    if (changed) await writeWallet(customer, w);
-  } catch (err) {
-    console.error('credit missed packs failed', err);
-  }
 }

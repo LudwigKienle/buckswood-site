@@ -183,7 +183,7 @@ window.BW = (function(){
       pending=fetch('/api/me',{credentials:'same-origin',headers:auth()})
         .then(function(r){return r.ok?r.json():{}}).then(keep)
         .catch(function(){return {}})
-        .then(function(d){member.premium=!!d.premium;member.checkout=!!d.checkout;setWallet(d);return member});
+        .then(function(d){member.premium=!!d.premium;member.checkout=!!d.checkout;member.member=!!d.member;member.email=d.email||'';setWallet(d);return member});
     }
     return pending;
   }

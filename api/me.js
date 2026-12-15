@@ -4,7 +4,10 @@ import {configured, readSession, hasSessionCookie, needsRecheck, activeSubscript
 import {readWallet, publicWallet} from './_wallet.js';
 
 async function wallet(customer) {
-  try { return publicWallet(await readWallet(customer)); } catch (err) { console.error(err); return {coins: 0, unlocked: []}; }
+  try {
+    const w = await readWallet(customer);
+    return {id: w.id, email: w.email, ...publicWallet(w)};
+  } catch (err) { console.error(err); return {id: customer, coins: 0, unlocked: []}; }
 }
 
 export async function GET(request) {
@@ -16,14 +19,16 @@ export async function GET(request) {
     return json({premium: false, checkout: true, coins: 0, unlocked: []}, 200, headers);
   }
   if (session.ax !== undefined) return json({premium: session.ok, checkout: true, member: true, apple: true, coins: 0, unlocked: []});
-  const w = await wallet(session.c);
-  if (!needsRecheck(session)) return json({premium: session.ok, checkout: true, member: true, ...w});
+  const {id, ...w} = await wallet(session.c);
+  // This browser's customer was merged into the buyer's profile: follow it from now on.
+  const moved = id !== session.c;
+  if (!moved && !needsRecheck(session)) return json({premium: session.ok, checkout: true, member: true, ...w});
   try {
-    const sub = await activeSubscription(session.c);
-    const fresh = {c: session.c, ok: Boolean(sub), at: Date.now()};
+    const sub = await activeSubscription(id);
+    const fresh = {c: id, ok: Boolean(sub), at: Date.now()};
     // The apps store the refreshed session themselves; browsers get it as a cookie.
     if (fromBearer(request) && !hasSessionCookie(request)) return json({premium: fresh.ok, checkout: true, member: true, token: sessionToken(fresh), ...w});
-    return json({premium: fresh.ok, checkout: true, member: true, ...w}, 200, {'Set-Cookie': sessionCookie(fresh)});
+    return json({premium: fresh.ok, checkout: true, member: true, token: sessionToken(fresh), ...w}, 200, {'Set-Cookie': sessionCookie(fresh)});
   } catch (err) {
     // Stripe unreachable: keep the last known state instead of locking a paying member out.
     console.error(err);

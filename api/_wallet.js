@@ -33,15 +33,22 @@ export function isLocked(id) {
   return episodeNumber(id) > FREE_EPS;
 }
 
+// A customer whose wallet was moved into the buyer's profile (api/_profile.js) points to it
+// with metadata.merged_into; the wallet is read from (and written to) that customer.
+// w.id is the customer that really holds the wallet, w.email its address.
 export async function readWallet(customer) {
-  const c = await stripe('GET', '/customers/' + customer);
+  let c = await stripe('GET', '/customers/' + customer);
+  for (let hop = 0; hop < 3 && /^cus_/.test(c.metadata?.merged_into || ''); hop++) {
+    c = await stripe('GET', '/customers/' + c.metadata.merged_into);
+  }
   const m = c.metadata || {};
   const unlocked = [];
   for (let i = 0; i < 10; i++) if (m['u' + i]) unlocked.push(...m['u' + i].split(','));
-  return {coins: parseInt(m.coins || '0', 10) || 0, unlocked, credited: m.cs ? m.cs.split(',') : []};
+  return {id: c.id, email: c.email || '', coins: parseInt(m.coins || '0', 10) || 0, unlocked, credited: m.cs ? m.cs.split(',') : []};
 }
 
 export async function writeWallet(customer, w) {
+  customer = w.id || customer;
   const chunks = [''];
   for (const id of w.unlocked) {
     const last = chunks.length - 1;
