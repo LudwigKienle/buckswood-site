@@ -55,6 +55,27 @@ export function sendWelcome({customer, email}) {
   });
 }
 
+// Sent after each coin pack: the coins belong to this email, the link brings them to any browser.
+export const COIN_LINK_DAYS = 30;
+export function sendCoinReceipt({customer, email, added, balance}) {
+  const url = loginUrl(customer, COIN_LINK_DAYS * 1440);
+  const lines = [
+    `${added} coins were added to your Buckswood wallet. Your balance: ${balance} coins.`,
+    'Your coins are saved with this email address. If they do not show up, or you want to watch on another phone, tablet or computer, open this link there:',
+    `It works for ${COIN_LINK_DAYS} days. After that, go to ${SITE}/premium, enter this email address and we send you a fresh link.`,
+    'Questions? Just reply to this email.'
+  ];
+  return sendMail({
+    to: email,
+    subject: `Your ${added} Buckswood coins`,
+    text: [lines[0], '', lines[1], url, '', lines[2], '', lines[3]].join('\n'),
+    html: `<div style="font-family:-apple-system,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.5;color:#111;max-width:560px">`
+      + `<p><b>${escapeHtml(lines[0])}</b></p><p>${escapeHtml(lines[1])}</p>`
+      + `<p><a href="${escapeHtml(url)}" style="display:inline-block;padding:10px 18px;background:#111;color:#fff;border-radius:10px;text-decoration:none">Open my coins</a></p>`
+      + `<p>${escapeHtml(lines[2])}</p><p>${escapeHtml(lines[3])}</p></div>`
+  });
+}
+
 // Another Stripe customer with the same email and an active Premium subscription, if any.
 export async function premiumCustomerFor(email, except) {
   if (!email) return null;

@@ -22,7 +22,7 @@ export async function GET(request) {
     const sub = await activeSubscription(session.c);
     const fresh = {c: session.c, ok: Boolean(sub), at: Date.now()};
     // The apps store the refreshed session themselves; browsers get it as a cookie.
-    if (fromBearer(request)) return json({premium: fresh.ok, checkout: true, member: true, token: sessionToken(fresh), ...w});
+    if (fromBearer(request) && !hasSessionCookie(request)) return json({premium: fresh.ok, checkout: true, member: true, token: sessionToken(fresh), ...w});
     return json({premium: fresh.ok, checkout: true, member: true, ...w}, 200, {'Set-Cookie': sessionCookie(fresh)});
   } catch (err) {
     // Stripe unreachable: keep the last known state instead of locking a paying member out.

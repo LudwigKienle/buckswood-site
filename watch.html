@@ -547,6 +547,9 @@ dialog .sub{text-align:center;color:var(--ash);margin:8px auto 22px;max-width:46
         renderTier();
         if(d.premiumElsewhere){var t='Your email already has Premium. Open the sign-in link we just emailed you on this device.';toast(t);renderLock();document.getElementById('l-msg').textContent=t;return}
         if(d.added)toast(d.added+' coins added');
+        // The coins are on the server, but this browser kept no session (cookies and storage
+        // blocked): say so instead of showing 0 coins, so nobody buys the same pack again.
+        if(d.added&&!BW.walletVisible()){var lost='Your '+d.added+' coins are saved. This browser blocks our sign-in, so we emailed you a link: open it here or in another browser to watch.';renderLock();document.getElementById('l-msg').textContent=lost;toast(lost);return}
         var e=PLAYLIST[cur];
         if(d.added&&e&&!BW.canWatch(e)&&BW.coins()>=BW.EP_COINS)unlockNow(e);
       });

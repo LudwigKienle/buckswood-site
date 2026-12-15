@@ -148,7 +148,8 @@
     else{show('','Link expired','This sign-in link has expired. Request a new one below.');buy.onclick=function(){BW.checkout(buy,msg)}}
   }else if(sid){
     show('','Activating Premium…','This takes a second.');
-    fetch('/api/activate?session_id='+encodeURIComponent(sid),{credentials:'same-origin'}).then(function(r){return r.json()}).then(function(d){
+    fetch('/api/activate?session_id='+encodeURIComponent(sid),{credentials:'same-origin',headers:BW.auth()}).then(function(r){return r.json()}).then(function(d){
+      BW.keep(d);
       history.replaceState(null,'','/premium');
       BW.purchased(d);
       if(d.premium){BW.membership(true).then(member)}
@@ -162,7 +163,7 @@
     });
   }
   document.getElementById('signout-btn').addEventListener('click',function(){
-    fetch('/api/me',{method:'DELETE',credentials:'same-origin'}).then(function(){location.reload()});
+    BW.forget();fetch('/api/me',{method:'DELETE',credentials:'same-origin'}).then(function(){location.reload()});
   });
 })();
 </script>

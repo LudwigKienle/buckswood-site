@@ -4,10 +4,10 @@
 // Coins (payment): credits the pack once. If the buyer's email already has Premium on
 //   another customer (bought coins on a new device by mistake), emails that customer a
 //   sign-in link and tells the owner, so the coins can be refunded.
-import {configured, stripe, json, fail, sessionCookie, readSession} from './_lib.js';
+import {configured, stripe, json, fail, sessionCookie, sessionToken, readSession} from './_lib.js';
 import {readWallet, writeWallet, publicWallet} from './_wallet.js';
 import {mailConfigured, sendMail, OWNER} from './_mail.js';
-import {sendWelcome, sendLoginLink, premiumCustomerFor} from './_signin.js';
+import {sendWelcome, sendLoginLink, sendCoinReceipt, premiumCustomerFor} from './_signin.js';
 import {purchaseEvents, sendPurchase} from './_meta.js';
 
 export async function GET(request) {
@@ -31,15 +31,31 @@ export async function GET(request) {
       w.coins += added;
       w.credited.push(id);
       await writeWallet(s.customer, w);
+      // Marks the checkout itself (the wallet keeps only its last packs), see /api/login.
+      await stripe('POST', '/checkout/sessions/' + id, {metadata: {credited: new Date().toISOString()}}).catch(err => console.error('credited flag failed', err));
       premiumElsewhere = await flagPremiumBuyer(s, email);
+      if (!premiumElsewhere) await coinReceipt(s, email, added, w.coins);
     }
     const track = added ? await trackOnce(s, email) : [];
     // Keep a known Premium state for the same customer; otherwise /api/me checks Stripe next time.
     const prev = readSession(request);
     const cookie = prev && prev.c === s.customer ? prev : {c: s.customer, ok: false, at: 0};
-    return json({added, premiumElsewhere, track, ...publicWallet(w)}, 200, {'Set-Cookie': sessionCookie(cookie)});
+    // The token is a fallback for browsers that drop the cookie (the page keeps it and
+    // sends it as a bearer token), so the coins never vanish after paying.
+    return json({added, premiumElsewhere, track, token: sessionToken(cookie), ...publicWallet(w)}, 200, {'Set-Cookie': sessionCookie(cookie)});
   } catch (err) {
     return fail(err);
+  }
+}
+
+// After a coin pack: a receipt with a sign-in link, so the buyer can get the coins back in
+// any browser (cookies blocked, private window, Instagram's browser, another device).
+async function coinReceipt(s, email, added, balance) {
+  if (!email || !mailConfigured()) return;
+  try {
+    await sendCoinReceipt({customer: s.customer, email, added, balance});
+  } catch (err) {
+    console.error('coin receipt failed', err);
   }
 }
 

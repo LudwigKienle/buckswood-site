@@ -108,7 +108,8 @@ export function hasSessionCookie(request) {
 }
 export function readSession(request) {
   const m = (request.headers.get('cookie') || '').match(/(?:^|;\s*)bw_premium=([^;]+)/);
-  const s = m ? verify(decodeURIComponent(m[1])) : bearerSession(request);
+  // Cookie first; the bearer token is the fallback (apps, and browsers that drop the cookie).
+  const s = (m && verify(decodeURIComponent(m[1]))) || bearerSession(request);
   if (s && s.ax !== undefined) {
     // Bought through Apple in the iOS app: valid until the subscription ends (one day of
     // grace, because the app refreshes the token with Apple's latest transaction on start).
