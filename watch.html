@@ -312,12 +312,14 @@ dialog .sub{text-align:center;color:var(--ash);margin:8px auto 22px;max-width:46
     if(srcFor===e)return Promise.resolve();
     return BW.source(e).then(function(url){if(PLAYLIST[cur]===e){video.src=url;srcFor=e}});
   }
+  var lockedSeen=null;
   function renderLock(){
     var e=PLAYLIST[cur];if(!e)return;
     var open=BW.canWatch(e);
     lock.hidden=open;
     if(open)return;
     cover.hidden=true;
+    if(lockedSeen!==e.id){lockedSeen=e.id;BW.track('EpisodeLocked',{content_ids:[e.id],content_name:e.series.title+' – Episode '+e.n,coins:BW.coins()})}
     var c=BW.coins(),enough=c>=BW.EP_COINS;
     document.getElementById('l-ep').textContent=e.series.title+' · Episode '+e.n;
     document.getElementById('l-text').textContent='Episodes 1–'+BW.FREE_EPS+' are free. Unlock this one for '+BW.EP_COINS+' coins and keep it for good.';
@@ -407,6 +409,7 @@ dialog .sub{text-align:center;color:var(--ash);margin:8px auto 22px;max-width:46
     BW.membership().then(function(){
       if(PLAYLIST[cur]!==e)return;
       if(!BW.canWatch(e)){renderLock();return}
+      BW.track('ViewContent',{content_ids:[e.id],content_name:e.series.title+' – Episode '+e.n,content_category:e.series.title,content_type:'product',episode:e.n,locked:e.locked});
       setSource(e).then(playNow,function(err){toast(err.message||'This episode could not be loaded.');cover.hidden=false});
     });
   }

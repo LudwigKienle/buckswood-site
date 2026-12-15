@@ -2,6 +2,7 @@
 // After paying, Stripe sends the viewer to /watch?paid=cs_…#<back>, which calls /api/activate.
 import {configured, readSession, stripe, json, fail, SITE} from './_lib.js';
 import {PACKS, EP_COINS} from './_wallet.js';
+import {checkoutMeta} from './_meta.js';
 
 const CONSENT = 'I agree to the [terms](https://www.buckswood.art/agb) and want the coins credited right away. I know that this ends my [right of withdrawal](https://www.buckswood.art/widerruf).';
 
@@ -28,7 +29,7 @@ export async function POST(request) {
       }],
       // Coins belong to the Stripe customer in this browser's cookie, or to a new one.
       ...(session && session.c ? {customer: session.c} : {customer_creation: 'always'}),
-      metadata: {coins: pack.coins},
+      metadata: {coins: pack.coins, ...checkoutMeta(request, body)},
       success_url: SITE + '/watch?paid={CHECKOUT_SESSION_ID}#' + back,
       cancel_url: SITE + '/watch#' + back,
       locale: 'auto',

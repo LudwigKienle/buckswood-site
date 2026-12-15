@@ -8,6 +8,7 @@ import {configured, stripe, json, fail, sessionCookie, readSession} from './_lib
 import {readWallet, writeWallet, publicWallet} from './_wallet.js';
 import {mailConfigured, sendMail, OWNER} from './_mail.js';
 import {sendWelcome, sendLoginLink, premiumCustomerFor} from './_signin.js';
+import {purchaseEvents, sendPurchase} from './_meta.js';
 
 export async function GET(request) {
   if (!configured()) return json({premium: false}, 503);
@@ -19,7 +20,8 @@ export async function GET(request) {
     const email = s.customer_details?.email || '';
     if (s.mode !== 'payment') {
       await welcomeOnce(s, email);
-      return json({premium: true}, 200, {'Set-Cookie': sessionCookie({c: s.customer, ok: true, at: Date.now()})});
+      const track = await trackOnce(s, email);
+      return json({premium: true, track}, 200, {'Set-Cookie': sessionCookie({c: s.customer, ok: true, at: Date.now()})});
     }
     if (s.payment_status !== 'paid') return json({premium: false, error: 'The payment is not finished yet.'}, 402);
     const w = await readWallet(s.customer);
@@ -31,10 +33,11 @@ export async function GET(request) {
       await writeWallet(s.customer, w);
       premiumElsewhere = await flagPremiumBuyer(s, email);
     }
+    const track = added ? await trackOnce(s, email) : [];
     // Keep a known Premium state for the same customer; otherwise /api/me checks Stripe next time.
     const prev = readSession(request);
     const cookie = prev && prev.c === s.customer ? prev : {c: s.customer, ok: false, at: 0};
-    return json({added, premiumElsewhere, ...publicWallet(w)}, 200, {'Set-Cookie': sessionCookie(cookie)});
+    return json({added, premiumElsewhere, track, ...publicWallet(w)}, 200, {'Set-Cookie': sessionCookie(cookie)});
   } catch (err) {
     return fail(err);
   }
@@ -74,4 +77,18 @@ async function flagPremiumBuyer(s, email) {
     console.error('premium buyer check failed', err);
     return false;
   }
+}
+
+// Meta Pixel + Conversions API: report a checkout once. The checkout remembers it in its
+// metadata; the browser gets the same events (same IDs) to fire them with the pixel.
+async function trackOnce(s, email) {
+  if (s.metadata?.meta_sent) return [];
+  const events = purchaseEvents(s);
+  try {
+    await stripe('POST', '/checkout/sessions/' + s.id, {metadata: {meta_sent: new Date().toISOString()}});
+  } catch (err) {
+    console.error('meta flag failed', err);
+  }
+  await sendPurchase(s, events, email);
+  return events;
 }

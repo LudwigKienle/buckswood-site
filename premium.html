@@ -130,6 +130,7 @@
   var lf=document.getElementById('login-form'),lm=document.getElementById('login-msg'),lb=document.getElementById('login-btn');
   lf.addEventListener('submit',function(e){
     e.preventDefault();lb.disabled=true;lm.textContent='Sending…';
+    BW.track('Lead',{content_name:'Sign-in link'});
     fetch('/api/login',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:document.getElementById('login-email').value})})
       .then(function(r){return r.json()}).then(function(d){lm.textContent=d.message||d.error||'Please try again.'})
       .catch(function(){lm.textContent='Could not send the link. Please try again.'})
@@ -148,6 +149,7 @@
     show('','Activating Premium…','This takes a second.');
     fetch('/api/activate?session_id='+encodeURIComponent(sid),{credentials:'same-origin'}).then(function(r){return r.json()}).then(function(d){
       history.replaceState(null,'','/premium');
+      BW.purchased(d);
       if(d.premium){BW.membership(true).then(member)}
       else show('','Payment not finished',d.error||'Please try again or write to us.');
     }).catch(function(){show('','Could not check the payment','Please reload this page in a moment.')});

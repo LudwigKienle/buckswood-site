@@ -33,3 +33,9 @@ window.BWConsent = (function(){
     on:function(){}
   };
 })();
+// Meta Pixel: loads itself only with consent (see assets/meta-pixel.js).
+(function(){
+  if(window.BWMeta)return;
+  var s=document.createElement('script');s.src='/assets/meta-pixel.js';s.async=true;
+  document.head.appendChild(s);
+})();
