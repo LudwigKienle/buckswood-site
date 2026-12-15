@@ -11,5 +11,10 @@
       "destination": "/",
       "permanent": false
     }
-  ]
+  ],
+  "functions": {
+    "api/stripe-webhook.js": {
+      "maxDuration": 30
+    }
+  }
 }
