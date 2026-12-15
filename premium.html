@@ -140,6 +140,7 @@
   var params=new URLSearchParams(location.search),sid=params.get('session_id'),login=params.get('login');
   if(login){
     history.replaceState(null,'','/premium');
+    if(login==='ok')BW.track('CompleteRegistration',{content_name:'Email sign-in',status:true});
     if(login==='ok')BW.membership(true).then(function(s){
       if(s.premium)member();
       else{show('','Signed in','Your coins are available in this browser. This email has no active Premium subscription.');buy.onclick=function(){BW.checkout(buy,msg)}}

@@ -210,7 +210,7 @@ window.BW = (function(){
         .then(function(r){return r.json()}).catch(function(){return {error:'That did not work. Please try again in a moment.'}})
         .then(function(d){
           setWallet(d);
-          if(d.ok&&member.unlocked.indexOf(e.id)<0){member.unlocked.push(e.id);if(!d.premium)meta('UnlockEpisode',{content_ids:[e.id],content_name:e.series.title+' – Episode '+e.n,content_type:'product',coins:EP_COINS})}
+          if(d.ok&&member.unlocked.indexOf(e.id)<0){member.unlocked.push(e.id);if(!d.premium)meta('UnlockContent',{content_ids:[e.id],content_name:e.series.title+' – Episode '+e.n,content_type:'product',coins:EP_COINS})}
           return d;
         });
     },
