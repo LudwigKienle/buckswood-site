@@ -355,8 +355,28 @@
      "title": "\"If you love me, sign.\" He locked his mistress in with the papers.",
      "length": "2:00",
      "date": "2026-12-15",
-     "isNew": true,
+     "isNew": false,
      "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/a9d666c1-ea2d-422c-95fa-e18f53cbff4b.jpg",
+     "locked": true
+    },
+    {
+     "id": "the-last-signature-5",
+     "n": 5,
+     "title": "He signed the last page. Then the lawyer read page twelve.",
+     "length": "1:36",
+     "date": "2026-12-15",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/4197070c-183e-44ed-a6a4-64709a353d2d.jpg",
+     "locked": true
+    },
+    {
+     "id": "the-last-signature-6",
+     "n": 6,
+     "title": "\"Happy divorce, darling.\" (Finale)",
+     "length": "2:00",
+     "date": "2026-12-15",
+     "isNew": true,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/4ceab6a4-658c-4ee8-a940-31c054a90864.jpg",
      "locked": true
     }
    ]
