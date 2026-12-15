@@ -306,9 +306,85 @@
    ]
   },
   {
+   "id": "the-santa-suit",
+   "title": "The Santa Suit",
+   "rank": 8,
+   "tags": [
+    "Christmas",
+    "Hidden billionaire",
+    "Betrayal"
+   ],
+   "hook": "They humiliated the store Santa. He owns the store.",
+   "logline": "Every December, the owner of the Thorne & Lake department stores secretly sits in the Santa chair, like his father did. This year the floor manager Blake rips off his beard in front of the kids: \"You smell like a park bench.\" Only June, the gift wrapper, stands up for him. Then a $40,000 necklace turns up in her bag. Her fiancé fires her, her best friend is wearing her grandmother's ring, and on Christmas Eve she is arrested. They have no idea who was sitting in that chair.",
+   "cover": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/00eb7064-5b88-4f4b-ac90-72c339f298db.jpg",
+   "loop": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/585f38b3-d41f-4991-95d5-b64ce0d8691e.mp4",
+   "episodes": [
+    {
+     "id": "the-santa-suit-1",
+     "n": 1,
+     "title": "He pulled Santa's beard in front of the kids. Santa owns the store.",
+     "length": "2:00",
+     "date": "2026-12-15",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/00eb7064-5b88-4f4b-ac90-72c339f298db.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/7c5a1ca4-f74a-4b9d-bcce-261fea4e3618.mp4"
+    },
+    {
+     "id": "the-santa-suit-2",
+     "n": 2,
+     "title": "They framed her at Christmas. Her best friend wore her grandma's ring.",
+     "length": "2:00",
+     "date": "2026-12-15",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/b5b6416d-edbb-4241-8d80-1e98288bef71.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/15979706-d3cf-4bd5-9912-08d302ede51f.mp4"
+    },
+    {
+     "id": "the-santa-suit-3",
+     "n": 3,
+     "title": "They had her arrested on Christmas Eve. They have no idea who's watching.",
+     "length": "2:00",
+     "date": "2026-12-15",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/a366b042-dd80-4ed8-aa28-4415fb50576d.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/f4ece353-af84-4b57-8a39-f07d95bf8fc8.mp4"
+    },
+    {
+     "id": "the-santa-suit-4",
+     "n": 4,
+     "title": "Her bail was paid. The officer said: \"Guy said... Santa.\"",
+     "length": "2:00",
+     "date": "2026-12-15",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/7bd406cb-0977-4f53-ba34-46a0bb80c339.jpg",
+     "locked": true
+    },
+    {
+     "id": "the-santa-suit-5",
+     "n": 5,
+     "title": "\"Who let the thief in?\" Then the owner walked on stage.",
+     "length": "2:00",
+     "date": "2026-12-15",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/51cc77ed-db43-482f-886e-632477d8f35b.jpg",
+     "locked": true
+    },
+    {
+     "id": "the-santa-suit-6",
+     "n": 6,
+     "title": "Who sat in that chair (Finale)",
+     "length": "2:00",
+     "date": "2026-12-15",
+     "isNew": true,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/22819887-1d8f-49c5-acf0-60937999a13c.jpg",
+     "locked": true
+    }
+   ]
+  },
+  {
    "id": "ask-me-in",
    "title": "Ask Me In",
-   "rank": 8,
+   "rank": 9,
    "tags": [
     "Romance",
     "Supernatural",
@@ -384,7 +460,7 @@
   {
    "id": "the-last-signature",
    "title": "The Last Signature",
-   "rank": 9,
+   "rank": 10,
    "tags": [
     "Divorce",
     "Revenge",
@@ -460,7 +536,7 @@
   {
    "id": "the-name-tag",
    "title": "The Name Tag",
-   "rank": 10,
+   "rank": 11,
    "tags": [
     "Undercover boss",
     "Workplace",
@@ -536,7 +612,7 @@
   {
    "id": "the-red-dress",
    "title": "The Red Dress",
-   "rank": 11,
+   "rank": 12,
    "tags": [
     "Mafia",
     "Revenge",
@@ -612,7 +688,7 @@
   {
    "id": "the-wedding-bill",
    "title": "The Wedding Bill",
-   "rank": 12,
+   "rank": 13,
    "tags": [
     "Family",
     "Wedding",
@@ -638,7 +714,7 @@
   {
    "id": "the-night-nurse",
    "title": "The Night Nurse",
-   "rank": 13,
+   "rank": 14,
    "tags": [
     "Hidden identity",
     "Hospital",
@@ -664,7 +740,7 @@
   {
    "id": "the-reunion",
    "title": "The Reunion",
-   "rank": 14,
+   "rank": 15,
    "tags": [
     "Hidden identity",
     "Revenge",
