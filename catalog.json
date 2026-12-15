@@ -306,9 +306,85 @@
    ]
   },
   {
+   "id": "ask-me-in",
+   "title": "Ask Me In",
+   "rank": 8,
+   "tags": [
+    "Romance",
+    "Supernatural",
+    "Secret identity"
+   ],
+   "hook": "She cooked for three hours. He said \"No garlic.\" The castle knew why.",
+   "logline": "Nora cooked for three hours: garlic pasta, garlic bread, aioli. Adrian pushes the plate away: \"I told you. No garlic.\" He sleeps all day behind blackout curtains and plays a video game all night. Their therapist sends them to an old castle hotel. \"Old castles bring out the truth.\" The butler bows to Adrian: \"Welcome home, my l—\" Before dinner, Adrian is gone. In the portrait gallery hangs a painting from 1794 with his face. Next to it, under a black cloth: a woman who looks exactly like Nora.",
+   "cover": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/61fe250a-3c13-4f50-a27a-a316f6460485.jpg",
+   "loop": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/6b13b378-e47b-4e45-bd8e-7e6925588c58.mp4",
+   "episodes": [
+    {
+     "id": "ask-me-in-1",
+     "n": 1,
+     "title": "She cooked for 3 hours. He said \"No garlic.\" Then she found out why.",
+     "length": "2:00",
+     "date": "2026-12-15",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/61fe250a-3c13-4f50-a27a-a316f6460485.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/3b087774-6b6e-4133-954f-d09d5258f5b2.mp4"
+    },
+    {
+     "id": "ask-me-in-2",
+     "n": 2,
+     "title": "The butler said \"Welcome home.\" He swore he'd never been there.",
+     "length": "2:00",
+     "date": "2026-12-15",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/b459d372-ef69-4125-8aab-974ed93910a4.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/438ce374-c553-4cc4-8c43-b6f311e1fcfa.mp4"
+    },
+    {
+     "id": "ask-me-in-3",
+     "n": 3,
+     "title": "A painting from 1794 had her boyfriend's face. The next one had hers.",
+     "length": "2:00",
+     "date": "2026-12-15",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/b41b997f-877d-4606-a8e1-f827394a93d1.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/9b73554a-e170-4a00-b91c-890094c837e8.mp4"
+    },
+    {
+     "id": "ask-me-in-4",
+     "n": 4,
+     "title": "The attic was closed after dark. He was waiting up there.",
+     "length": "2:00",
+     "date": "2026-12-15",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/673cdb8f-451d-4e40-97be-827bc014c2ce.jpg",
+     "locked": true
+    },
+    {
+     "id": "ask-me-in-5",
+     "n": 5,
+     "title": "\"He cannot come in. Not unless you ask him.\"",
+     "length": "2:00",
+     "date": "2026-12-15",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/7aab0b40-1292-4179-b887-8af049c427de.jpg",
+     "locked": true
+    },
+    {
+     "id": "ask-me-in-6",
+     "n": 6,
+     "title": "\"Ask me in.\" (Finale)",
+     "length": "2:00",
+     "date": "2026-12-15",
+     "isNew": true,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/4f332566-7923-477d-90a5-fd1ac2590a5d.jpg",
+     "locked": true
+    }
+   ]
+  },
+  {
    "id": "the-last-signature",
    "title": "The Last Signature",
-   "rank": 8,
+   "rank": 9,
    "tags": [
     "Divorce",
     "Revenge",
@@ -384,7 +460,7 @@
   {
    "id": "the-name-tag",
    "title": "The Name Tag",
-   "rank": 9,
+   "rank": 10,
    "tags": [
     "Undercover boss",
     "Workplace",
@@ -460,7 +536,7 @@
   {
    "id": "the-red-dress",
    "title": "The Red Dress",
-   "rank": 10,
+   "rank": 11,
    "tags": [
     "Mafia",
     "Revenge",
@@ -536,7 +612,7 @@
   {
    "id": "the-wedding-bill",
    "title": "The Wedding Bill",
-   "rank": 11,
+   "rank": 12,
    "tags": [
     "Family",
     "Wedding",
@@ -562,7 +638,7 @@
   {
    "id": "the-night-nurse",
    "title": "The Night Nurse",
-   "rank": 12,
+   "rank": 13,
    "tags": [
     "Hidden identity",
     "Hospital",
@@ -588,7 +664,7 @@
   {
    "id": "the-reunion",
    "title": "The Reunion",
-   "rank": 13,
+   "rank": 14,
    "tags": [
     "Hidden identity",
     "Revenge",
