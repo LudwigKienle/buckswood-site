@@ -62,7 +62,7 @@ export function sendCoinReceipt({customer, email, added, balance}) {
   const lines = [
     `${added} coins were added to your Buckswood wallet. Your balance: ${balance} coins.`,
     'Your coins are saved with this email address. If they do not show up, or you want to watch on another phone, tablet or computer, open this link there:',
-    `It works for ${COIN_LINK_DAYS} days. After that, go to ${SITE}/premium, enter this email address and we send you a fresh link.`,
+    `It works for ${COIN_LINK_DAYS} days. After that, go to ${SITE}/account, enter this email address and we send you a fresh link.`,
     'Questions? Just reply to this email.'
   ];
   return sendMail({
