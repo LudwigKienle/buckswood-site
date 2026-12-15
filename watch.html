@@ -82,6 +82,7 @@ body.is-premium .upsell{display:none}
 .next.show{display:block}
 .next h4{margin:4px 0 12px;font-size:17px;font-weight:600;letter-spacing:-.02em}
 .next .row2{display:flex;gap:8px}
+.toast a{color:inherit;font-weight:600;margin-left:10px;text-decoration:underline}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--paper);color:var(--ink);border-radius:999px;padding:9px 18px;font-size:14px;font-weight:500;z-index:40}
 
 /* plans sheet */
@@ -244,6 +245,7 @@ dialog .sub{text-align:center;color:var(--ash);margin:8px auto 22px;max-width:46
 
 <script src="/assets/consent.js"></script>
 <script src="assets/catalog.js"></script>
+<script src="/assets/account.js" defer></script>
 <script src="/assets/adsense.js" defer></script>
 <script>
 (function(){
@@ -365,7 +367,7 @@ dialog .sub{text-align:center;color:var(--ash);margin:8px auto 22px;max-width:46
   }
   coinsDlg.querySelector('.x').addEventListener('click',function(){coinsDlg.close()});
   coinsDlg.addEventListener('click',function(e){if(e.target===coinsDlg)coinsDlg.close()});
-  function toast(msg){var t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);setTimeout(function(){t.remove()},2600)}
+  function toast(msg,href,label){var t=document.createElement('div');t.className='toast';t.textContent=msg;if(href){var a=document.createElement('a');a.href=href;a.textContent=label;t.appendChild(a)}document.body.appendChild(t);setTimeout(function(){t.remove()},href?6000:2600)}
 
   function renderSide(e){
     var s=e.series,prog=BW.progress();
@@ -546,7 +548,7 @@ dialog .sub{text-align:center;color:var(--ash);margin:8px auto 22px;max-width:46
       return BW.membership(true).then(function(){
         renderTier();
         if(d.premiumElsewhere){var t='Your email already has Premium. Open the sign-in link we just emailed you on this device.';toast(t);renderLock();document.getElementById('l-msg').textContent=t;return}
-        if(d.added)toast(d.added+' coins added');
+        if(d.added)toast(d.added+' coins added.','/account','My account');
         // The coins are on the server, but this browser kept no session (cookies and storage
         // blocked): say so instead of showing 0 coins, so nobody buys the same pack again.
         if(d.added&&!BW.walletVisible()){var lost='Your '+d.added+' coins are saved. This browser blocks our sign-in, so we emailed you a link: open it here or in another browser to watch.';renderLock();document.getElementById('l-msg').textContent=lost;toast(lost);return}
