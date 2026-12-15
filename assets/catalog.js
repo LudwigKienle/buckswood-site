@@ -167,13 +167,21 @@ window.BW = (function(){
   function write(k,v){try{v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
   write('bw-premium',null); // old preview flag, no longer used
 
+  // The session lives in an HttpOnly cookie. Some browsers drop it (strict privacy settings,
+  // private windows), so the coins seemed gone after paying. The server also hands out the
+  // same signed session as a token; we keep it here and send it along as a fallback.
+  var SESSION='bw-session';
+  if(/^#s=/.test(location.hash)){write(SESSION,decodeURIComponent(location.hash.slice(3)));try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+  function auth(h){var t=read(SESSION);h=h||{};if(t)h.Authorization='Bearer '+t;return h}
+  function keep(d){if(d&&typeof d.token==='string')write(SESSION,d.token);return d}
+
   // Premium and coins come from the server (/api/me checks Stripe).
   var member={premium:false,checkout:false,coins:0,unlocked:[]},pending=null;
   function setWallet(d){if(typeof d.coins==='number')member.coins=d.coins;if(d.unlocked)member.unlocked=d.unlocked}
   function membership(force){
     if(!pending||force){
-      pending=fetch('/api/me',{credentials:'same-origin'})
-        .then(function(r){return r.ok?r.json():{}})
+      pending=fetch('/api/me',{credentials:'same-origin',headers:auth()})
+        .then(function(r){return r.ok?r.json():{}}).then(keep)
         .catch(function(){return {}})
         .then(function(d){member.premium=!!d.premium;member.checkout=!!d.checkout;setWallet(d);return member});
     }
@@ -193,7 +201,7 @@ window.BW = (function(){
     body=Object.assign({meta:metaCtx()},body||{});
     if(btn){btn.disabled=true;btn.dataset.label=btn.textContent;btn.textContent=label}
     if(msg)msg.textContent='';
-    return fetch(url,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+    return fetch(url,{method:'POST',credentials:'same-origin',headers:auth({'Content-Type':'application/json'}),body:JSON.stringify(body)})
       .then(function(r){return r.json()})
       .then(function(d){if(d.url){location.href=d.url;return}throw new Error(d.error||'')})
       .catch(function(e){
@@ -230,7 +238,7 @@ window.BW = (function(){
     // Spend coins on an episode. Resolves with the server's answer ({ok} or {error,coins}).
     purchased:purchased,
     unlock:function(e){
-      return fetch('/api/unlock',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({ep:e.id})})
+      return fetch('/api/unlock',{method:'POST',credentials:'same-origin',headers:auth({'Content-Type':'application/json'}),body:JSON.stringify({ep:e.id})})
         .then(function(r){return r.json()}).catch(function(){return {error:'That did not work. Please try again in a moment.'}})
         .then(function(d){
           setWallet(d);
@@ -240,14 +248,21 @@ window.BW = (function(){
     },
     // Credit a coin pack after Stripe sends the viewer back with ?paid=cs_…
     activate:function(id){
-      return fetch('/api/activate?session_id='+encodeURIComponent(id),{credentials:'same-origin'})
+      return fetch('/api/activate?session_id='+encodeURIComponent(id),{credentials:'same-origin',headers:auth()})
         .then(function(r){return r.json()}).catch(function(){return {}})
-        .then(function(d){setWallet(d);purchased(d);return d});
+        .then(function(d){keep(d);setWallet(d);purchased(d);return d});
+    },
+    // "Remove from this browser": the cookie is cleared by the server, the token here.
+    forget:function(){write(SESSION,null)},
+    keep:keep,
+    auth:auth,
+    // After paying: did the coins arrive in this browser? (false = browser keeps no session)
+    walletVisible:function(){return member.coins>0||member.unlocked.length>0||member.premium
     },
     // Where the video file is: static for free episodes, from /api/play for paid ones.
     source:function(e){
       if(!e.locked)return Promise.resolve(freeSrc(e));
-      return fetch('/api/play?ep='+encodeURIComponent(e.id),{credentials:'same-origin'})
+      return fetch('/api/play?ep='+encodeURIComponent(e.id),{credentials:'same-origin',headers:auth()})
         .then(function(r){return r.json()}).then(function(d){if(d.url)return d.url;throw new Error(d.error||'')});
     }
   };
