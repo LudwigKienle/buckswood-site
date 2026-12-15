@@ -5,7 +5,8 @@
 //  - Pages without Google's ad script (Premium, legal pages) reuse the last answer from this browser.
 // Without consent nothing is loaded and events are dropped.
 // Events (browser; purchases also go server-side through api/_meta.js with the same event ID):
-//   PageView, ViewContent (episode starts), EpisodeLocked (paywall shown), UnlockEpisode (coins spent),
+//   PageView, ViewContent (episode starts), EpisodeLocked (paywall shown), UnlockContent (coins spent), EpisodeCompleted (episode watched to the end),
+//   CompleteRegistration (signed in by email link),
 //   InitiateCheckout (Premium / coin checkout), Lead (sign-in link requested), Purchase + Subscribe.
 window.BWMeta=(function(){
   var PIXEL='1698729201802693',KEY='bw-meta-consent';

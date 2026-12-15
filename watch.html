@@ -488,6 +488,7 @@ dialog .sub{text-align:center;color:var(--ash);margin:8px auto 22px;max-width:46
   // ---- up next ---------------------------------------------------------------
   function clearCountdown(){clearInterval(countdown);countdown=null;upnext.classList.remove('show')}
   video.addEventListener('ended',function(){
+    if(!stage.classList.contains('ad')){var de=PLAYLIST[cur];if(de)BW.track('EpisodeCompleted',{content_ids:[de.id],content_name:de.series.title+' – Episode '+de.n,content_category:de.series.title,episode:de.n})}
     if(stage.classList.contains('ad'))return;
     if(loader)loader.contentComplete();
     BW.saveProgress(PLAYLIST[cur].id,video.duration,video.duration);
