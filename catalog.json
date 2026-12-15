@@ -1,7 +1,7 @@
 {
  "freeEpisodes": 3,
  "episodeCoins": 30,
- "updated": "2026-12-14",
+ "updated": "2026-12-15",
  "series": [
   {
    "id": "the-new-cleaner",
@@ -306,9 +306,65 @@
    ]
   },
   {
+   "id": "the-last-signature",
+   "title": "The Last Signature",
+   "rank": 8,
+   "tags": [
+    "Divorce",
+    "Revenge",
+    "Betrayal"
+   ],
+   "hook": "He brought his pregnant mistress and five guards to the divorce. She just smiled.",
+   "logline": "On the day of her divorce, Eleanor Vossler sits in her husband's 40th-floor boardroom. Next to Preston: his heavily pregnant mistress Vanessa, and their younger daughter Lily. \"Twenty years, Eleanor. You'll walk out of here with nothing.\" Five guards march in, in case she makes a scene. Eleanor signs first. And smiles. What Preston doesn't know: Vanessa isn't pregnant. Eleanor hired her three years ago.",
+   "cover": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/8ce6efe7-7fcb-4fa8-9273-1ec7115f433e.jpg",
+   "loop": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/07cd8232-5ee5-488d-bc73-e8e8bc444657.mp4",
+   "episodes": [
+    {
+     "id": "the-last-signature-1",
+     "n": 1,
+     "title": "He brought his pregnant mistress and 5 guards to the divorce. She just smiled.",
+     "length": "2:00",
+     "date": "2026-12-15",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/8ce6efe7-7fcb-4fa8-9273-1ec7115f433e.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/5e4c5863-f7fb-48c8-a8d7-2ce789247e42.mp4"
+    },
+    {
+     "id": "the-last-signature-2",
+     "n": 2,
+     "title": "His mistress said \"It's a boy.\" Then she took off the belly.",
+     "length": "2:00",
+     "date": "2026-12-15",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/18f808b6-bffd-4e5b-a0f5-25267c61e58d.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/c81443a3-deeb-4539-95ad-107edea01ecf.mp4"
+    },
+    {
+     "id": "the-last-signature-3",
+     "n": 3,
+     "title": "The wife hired his mistress. Three years ago.",
+     "length": "2:00",
+     "date": "2026-12-15",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/6678fd2a-f75d-499d-88d6-04c5463687d4.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/3f1a100d-876b-4f1f-89d1-b93c71bd4fdf.mp4"
+    },
+    {
+     "id": "the-last-signature-4",
+     "n": 4,
+     "title": "\"If you love me, sign.\" He locked his mistress in with the papers.",
+     "length": "2:00",
+     "date": "2026-12-15",
+     "isNew": true,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/a9d666c1-ea2d-422c-95fa-e18f53cbff4b.jpg",
+     "locked": true
+    }
+   ]
+  },
+  {
    "id": "the-name-tag",
    "title": "The Name Tag",
-   "rank": 8,
+   "rank": 9,
    "tags": [
     "Undercover boss",
     "Workplace",
@@ -384,7 +440,7 @@
   {
    "id": "the-red-dress",
    "title": "The Red Dress",
-   "rank": 9,
+   "rank": 10,
    "tags": [
     "Mafia",
     "Revenge",
@@ -460,7 +516,7 @@
   {
    "id": "the-wedding-bill",
    "title": "The Wedding Bill",
-   "rank": 10,
+   "rank": 11,
    "tags": [
     "Family",
     "Wedding",
@@ -486,7 +542,7 @@
   {
    "id": "the-night-nurse",
    "title": "The Night Nurse",
-   "rank": 11,
+   "rank": 12,
    "tags": [
     "Hidden identity",
     "Hospital",
@@ -512,7 +568,7 @@
   {
    "id": "the-reunion",
    "title": "The Reunion",
-   "rank": 12,
+   "rank": 13,
    "tags": [
     "Hidden identity",
     "Revenge",
