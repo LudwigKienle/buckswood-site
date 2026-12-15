@@ -155,10 +155,21 @@ window.BW = (function(){
     }
     return pending;
   }
+  // Meta Pixel helper (assets/meta-pixel.js loads after this file, so look it up per call).
+  function meta(name,params,id){try{if(window.BWMeta)BWMeta.track(name,params,id)}catch(e){}}
+  function metaCtx(){try{return window.BWMeta?BWMeta.ctx():{mc:0}}catch(e){return {mc:0}}}
+  // /api/activate answers with the purchase once (track: [{name,value,currency,id,…}]);
+  // the server sends the same events through the Conversions API with the same IDs.
+  function purchased(d){
+    (d&&d.track||[]).forEach(function(t){
+      meta(t.name,{value:t.value,currency:t.currency,content_ids:t.content_ids,content_type:'product',content_name:t.content_name,num_items:1},t.id);
+    });
+  }
   function post(url,msg,label,btn,body){
+    body=Object.assign({meta:metaCtx()},body||{});
     if(btn){btn.disabled=true;btn.dataset.label=btn.textContent;btn.textContent=label}
     if(msg)msg.textContent='';
-    return fetch(url,{method:'POST',credentials:'same-origin',headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined})
+    return fetch(url,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
       .then(function(r){return r.json()})
       .then(function(d){if(d.url){location.href=d.url;return}throw new Error(d.error||'')})
       .catch(function(e){
@@ -176,24 +187,38 @@ window.BW = (function(){
     membership:membership,
     isPremium:function(){return member.premium},
     canBuy:function(){return member.checkout},
-    checkout:function(btn,msg){return post('/api/checkout',msg,'Opening checkout…',btn)},
+    checkout:function(btn,msg){
+      meta('InitiateCheckout',{value:4.99,currency:'EUR',content_ids:['premium-monthly'],content_type:'product',content_name:'Buckswood Premium',num_items:1});
+      return post('/api/checkout',msg,'Opening checkout…',btn);
+    },
+    // Meta Pixel events from the pages (no-op without consent).
+    track:meta,
     portal:function(msg){return post('/api/portal',msg,'',null)},
     // ---- paid episodes ----
     FREE_EPS:FREE_EPS,EP_COINS:EP_COINS,packs:PACKS,
     coins:function(){return member.coins},
     canWatch:function(e){return !e.locked||member.premium||member.unlocked.indexOf(e.id)>=0},
-    buyCoins:function(pack,back,btn,msg){return post('/api/coins',msg,'Opening checkout…',btn,{pack:pack,back:back})},
+    buyCoins:function(pack,back,btn,msg){
+      var p=PACKS.filter(function(x){return x.id===pack})[0];
+      if(p)meta('InitiateCheckout',{value:parseFloat(p.price.replace(/[^0-9.]/g,'')),currency:'USD',content_ids:[pack],content_type:'product',content_name:p.coins+' Buckswood Coins',num_items:1});
+      return post('/api/coins',msg,'Opening checkout…',btn,{pack:pack,back:back});
+    },
     // Spend coins on an episode. Resolves with the server's answer ({ok} or {error,coins}).
+    purchased:purchased,
     unlock:function(e){
       return fetch('/api/unlock',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({ep:e.id})})
         .then(function(r){return r.json()}).catch(function(){return {error:'That did not work. Please try again in a moment.'}})
-        .then(function(d){setWallet(d);if(d.ok&&member.unlocked.indexOf(e.id)<0)member.unlocked.push(e.id);return d});
+        .then(function(d){
+          setWallet(d);
+          if(d.ok&&member.unlocked.indexOf(e.id)<0){member.unlocked.push(e.id);if(!d.premium)meta('UnlockEpisode',{content_ids:[e.id],content_name:e.series.title+' – Episode '+e.n,content_type:'product',coins:EP_COINS})}
+          return d;
+        });
     },
     // Credit a coin pack after Stripe sends the viewer back with ?paid=cs_…
     activate:function(id){
       return fetch('/api/activate?session_id='+encodeURIComponent(id),{credentials:'same-origin'})
         .then(function(r){return r.json()}).catch(function(){return {}})
-        .then(function(d){setWallet(d);return d});
+        .then(function(d){setWallet(d);purchased(d);return d});
     },
     // Where the video file is: static for free episodes, from /api/play for paid ones.
     source:function(e){
