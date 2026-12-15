@@ -4,7 +4,7 @@
 // Environment:
 //   META_CAPI_TOKEN        access token from Events Manager → dataset → Settings → Conversions API
 //   META_TEST_EVENT_CODE   optional, e.g. TEST12345 while checking events in "Test events"
-// Events are only sent when the viewer agreed to the pixel before checkout (metadata mc=1).
+// Events are only sent with consent (metadata mc=1) or for buyers outside the EEA, UK and Switzerland.
 import crypto from 'node:crypto';
 import {SITE} from './_lib.js';
 
@@ -13,19 +13,66 @@ const API = 'https://graph.facebook.com/v21.0/';
 
 const sha = v => crypto.createHash('sha256').update(String(v).trim().toLowerCase()).digest('hex');
 
-// Checkout metadata from the browser: consent, Meta cookies, IP and user agent of the buyer.
-export function checkoutMeta(request, body) {
-  const m = body && typeof body.meta === 'object' ? body.meta : {};
-  if (m.mc !== 1) return {mc: '0'};
-  const clean = v => (typeof v === 'string' && /^fb\.\d\.\d+\.[\w.-]{1,200}$/.test(v) ? v : undefined);
-  const ip = (request.headers.get('x-forwarded-for') || '').split(',')[0].trim();
+// Consent: in the EEA, the UK and Switzerland only with the viewer's consent in Google's
+// consent message (the browser says mc=1). Everywhere else the pixel runs without asking.
+const CONSENT_REGION = new Set(('AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE ' +
+  'IS LI NO GB CH').split(' '));
+export function country(request) {
+  return (request.headers.get('x-vercel-ip-country') || '').toUpperCase();
+}
+// Unknown country counts as consent region, to be safe.
+export function needsConsent(request) {
+  const c = country(request);
+  return !c || CONSENT_REGION.has(c);
+}
+const outsideConsentRegion = c => Boolean(c) && !CONSENT_REGION.has(String(c).toUpperCase());
+export function allowed(request, mc) {
+  return mc === 1 || mc === '1' || !needsConsent(request);
+}
+
+const cleanFb = v => (typeof v === 'string' && /^fb\.\d\.\d+\.[\w.-]{1,200}$/.test(v) ? v : undefined);
+function cookie(request, name) {
+  const m = (request.headers.get('cookie') || '').match(new RegExp('(?:^|;\\s*)' + name + '=([^;]+)'));
+  return m ? decodeURIComponent(m[1]) : '';
+}
+function clientIp(request) {
+  return (request.headers.get('x-forwarded-for') || '').split(',')[0].trim().slice(0, 64) || undefined;
+}
+function browserData(request, m = {}) {
   return {
-    mc: '1',
-    fbp: clean(m.fbp),
-    fbc: clean(m.fbc),
-    ip: ip ? ip.slice(0, 64) : undefined,
+    fbp: cleanFb(m.fbp) || cleanFb(cookie(request, '_fbp')),
+    fbc: cleanFb(m.fbc) || cleanFb(cookie(request, '_fbc')),
+    ip: clientIp(request),
     ua: (request.headers.get('user-agent') || '').slice(0, 450) || undefined
   };
+}
+
+// Checkout metadata: consent, Meta cookies, IP and user agent of the buyer, for the purchase later.
+export function checkoutMeta(request, body) {
+  const m = body && typeof body.meta === 'object' ? body.meta : {};
+  if (!allowed(request, m.mc)) return {mc: '0'};
+  return {mc: '1', ...browserData(request, m)};
+}
+
+// Browser events (PageView, ViewContent, …) mirrored from the pixel with the same event ID
+// (POST /api/track), so Meta also gets them when the pixel is blocked.
+export async function sendBrowserEvent(request, e) {
+  const b = browserData(request, e);
+  return post([{
+    event_name: e.name,
+    event_time: Math.floor(Date.now() / 1000),
+    event_id: e.id,
+    action_source: 'website',
+    event_source_url: e.url,
+    user_data: {
+      ...(b.fbp ? {fbp: b.fbp} : {}),
+      ...(b.fbc ? {fbc: b.fbc} : {}),
+      ...(b.ip ? {client_ip_address: b.ip} : {}),
+      ...(b.ua ? {client_user_agent: b.ua} : {}),
+      ...(country(request) ? {country: [sha(country(request))]} : {})
+    },
+    custom_data: e.params || {}
+  }]);
 }
 
 // What a finished checkout was, for the pixel and the Conversions API.
@@ -49,7 +96,8 @@ export function metaConfigured() {
 
 export async function sendPurchase(s, events, email) {
   const md = s.metadata || {};
-  if (!metaConfigured() || md.mc !== '1') return false;
+  // Without mc=1 still allowed when Stripe's billing country is outside the consent region.
+  if (!metaConfigured() || (md.mc !== '1' && !outsideConsentRegion(s.customer_details?.address?.country))) return false;
   const user_data = {
     ...(email ? {em: [sha(email)]} : {}),
     ...(s.customer ? {external_id: [sha(s.customer)]} : {}),
@@ -72,6 +120,11 @@ export async function sendPurchase(s, events, email) {
       ...(e.predicted_ltv ? {predicted_ltv: e.predicted_ltv} : {})
     }
   }));
+  return post(data);
+}
+
+async function post(data) {
+  if (!metaConfigured()) return false;
   try {
     const res = await fetch(API + PIXEL_ID + '/events?access_token=' + encodeURIComponent(process.env.META_CAPI_TOKEN), {
       method: 'POST',
