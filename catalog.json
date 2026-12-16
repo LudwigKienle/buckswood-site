@@ -1,7 +1,7 @@
 {
  "freeEpisodes": 3,
  "episodeCoins": 30,
- "updated": "2026-12-15",
+ "updated": "2026-12-16",
  "series": [
   {
    "id": "the-new-cleaner",
@@ -306,9 +306,85 @@
    ]
   },
   {
+   "id": "last-chair",
+   "title": "Last Chair",
+   "rank": 8,
+   "tags": [
+    "Hidden billionaire",
+    "Winter",
+    "Betrayal"
+   ],
+   "hook": "She said yes to his boss while he shoveled the snow. He owns the mountain.",
+   "logline": "For twelve winters Wes Dalton has driven the snowcat at night on Ravenrock Mountain. When the resort went bankrupt, he quietly bought it through a trust and saved 400 jobs. Nobody knows. At the Christmas party, general manager Chase proposes to Wes's girlfriend Kayla while Wes shovels the terrace, and Wes's own brother films it. Only Hannah, the night cook who brings him coffee at 4 a.m., stays kind. Then the lift Wes warned about breaks down, and Chase needs someone to blame. On New Year's Eve, the owner is coming to the gala.",
+   "cover": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/10a09e25-385c-45b6-8540-fa29709b4f2d.jpg",
+   "loop": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/bd7cf598-cef9-4fab-855f-e8f9a9ae239f.mp4",
+   "episodes": [
+    {
+     "id": "last-chair-1",
+     "n": 1,
+     "title": "He shoveled snow while she said yes to his boss. He owns the mountain.",
+     "length": "2:00",
+     "date": "2026-12-16",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/10a09e25-385c-45b6-8540-fa29709b4f2d.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/4aa22368-0b8b-4d07-9495-5bd54137a02b.mp4"
+    },
+    {
+     "id": "last-chair-2",
+     "n": 2,
+     "title": "He warned them twice about the lift. They laughed.",
+     "length": "2:00",
+     "date": "2026-12-16",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/5abee0b4-802c-47f6-b58c-81e86779b41f.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/36abb7f8-21b5-4f23-8762-b1a1e03359b1.mp4"
+    },
+    {
+     "id": "last-chair-3",
+     "n": 3,
+     "title": "He saved everyone on the lift. Then his brother lied to the police.",
+     "length": "2:00",
+     "date": "2026-12-16",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/7a781fce-c043-4b54-9616-02a80d42386f.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/cdee0d58-dd53-4c6e-a0f7-2c4fc779ebd6.mp4"
+    },
+    {
+     "id": "last-chair-4",
+     "n": 4,
+     "title": "His bail was paid at 4 a.m. She was waiting in the snow.",
+     "length": "2:00",
+     "date": "2026-12-16",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/83550a28-c1c2-45dc-9e0c-f23253898b62.jpg",
+     "locked": true
+    },
+    {
+     "id": "last-chair-5",
+     "n": 5,
+     "title": "\"Security! It's the plow guy.\" Then the countdown started.",
+     "length": "2:00",
+     "date": "2026-12-16",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/66bff7c6-cec7-4178-a9c3-d92b4618a9ab.jpg",
+     "locked": true
+    },
+    {
+     "id": "last-chair-6",
+     "n": 6,
+     "title": "Last chair or first chair? (Finale)",
+     "length": "2:00",
+     "date": "2026-12-16",
+     "isNew": true,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/4a76e48f-ff96-4178-81b2-e35f270076e0.jpg",
+     "locked": true
+    }
+   ]
+  },
+  {
    "id": "the-santa-suit",
    "title": "The Santa Suit",
-   "rank": 8,
+   "rank": 9,
    "tags": [
     "Christmas",
     "Hidden billionaire",
@@ -384,7 +460,7 @@
   {
    "id": "ask-me-in",
    "title": "Ask Me In",
-   "rank": 9,
+   "rank": 10,
    "tags": [
     "Romance",
     "Supernatural",
@@ -460,7 +536,7 @@
   {
    "id": "the-last-signature",
    "title": "The Last Signature",
-   "rank": 10,
+   "rank": 11,
    "tags": [
     "Divorce",
     "Revenge",
@@ -536,7 +612,7 @@
   {
    "id": "the-name-tag",
    "title": "The Name Tag",
-   "rank": 11,
+   "rank": 12,
    "tags": [
     "Undercover boss",
     "Workplace",
@@ -612,7 +688,7 @@
   {
    "id": "the-red-dress",
    "title": "The Red Dress",
-   "rank": 12,
+   "rank": 13,
    "tags": [
     "Mafia",
     "Revenge",
@@ -688,7 +764,7 @@
   {
    "id": "the-wedding-bill",
    "title": "The Wedding Bill",
-   "rank": 13,
+   "rank": 14,
    "tags": [
     "Family",
     "Wedding",
@@ -714,7 +790,7 @@
   {
    "id": "the-night-nurse",
    "title": "The Night Nurse",
-   "rank": 14,
+   "rank": 15,
    "tags": [
     "Hidden identity",
     "Hospital",
@@ -740,7 +816,7 @@
   {
    "id": "the-reunion",
    "title": "The Reunion",
-   "rank": 15,
+   "rank": 16,
    "tags": [
     "Hidden identity",
     "Revenge",

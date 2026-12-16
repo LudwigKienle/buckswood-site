@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.buckswood.art/</loc><lastmod>2026-12-15</lastmod><priority>1.0</priority></url>
+  <url><loc>https://www.buckswood.art/</loc><lastmod>2026-12-16</lastmod><priority>1.0</priority></url>
   <url><loc>https://www.buckswood.art/series/the-new-cleaner</loc><lastmod>2026-11-12</lastmod><priority>0.9</priority></url>
   <url><loc>https://www.buckswood.art/series/the-anniversary</loc><lastmod>2026-11-10</lastmod><priority>0.9</priority></url>
   <url><loc>https://www.buckswood.art/series/the-worn-jacket</loc><lastmod>2026-11-12</lastmod><priority>0.9</priority></url>
@@ -8,6 +8,7 @@
   <url><loc>https://www.buckswood.art/series/sisters-at-the-stove</loc><lastmod>2026-11-16</lastmod><priority>0.9</priority></url>
   <url><loc>https://www.buckswood.art/series/the-emergency-date</loc><lastmod>2026-12-13</lastmod><priority>0.9</priority></url>
   <url><loc>https://www.buckswood.art/series/the-homecoming</loc><lastmod>2026-12-13</lastmod><priority>0.9</priority></url>
+  <url><loc>https://www.buckswood.art/series/last-chair</loc><lastmod>2026-12-16</lastmod><priority>0.9</priority></url>
   <url><loc>https://www.buckswood.art/series/the-santa-suit</loc><lastmod>2026-12-15</lastmod><priority>0.9</priority></url>
   <url><loc>https://www.buckswood.art/series/ask-me-in</loc><lastmod>2026-12-15</lastmod><priority>0.9</priority></url>
   <url><loc>https://www.buckswood.art/series/the-last-signature</loc><lastmod>2026-12-15</lastmod><priority>0.9</priority></url>
@@ -16,12 +17,12 @@
   <url><loc>https://www.buckswood.art/series/the-wedding-bill</loc><lastmod>2026-12-04</lastmod><priority>0.9</priority></url>
   <url><loc>https://www.buckswood.art/series/the-night-nurse</loc><lastmod>2026-11-30</lastmod><priority>0.9</priority></url>
   <url><loc>https://www.buckswood.art/series/the-reunion</loc><lastmod>2026-11-30</lastmod><priority>0.9</priority></url>
-  <url><loc>https://www.buckswood.art/genre/billionaire-drama</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
-  <url><loc>https://www.buckswood.art/genre/revenge-drama</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
-  <url><loc>https://www.buckswood.art/genre/hidden-identity-drama</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.buckswood.art/genre/billionaire-drama</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.buckswood.art/genre/revenge-drama</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.buckswood.art/genre/hidden-identity-drama</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
   <url><loc>https://www.buckswood.art/genre/romance-drama</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
   <url><loc>https://www.buckswood.art/genre/family-drama</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
-  <url><loc>https://www.buckswood.art/watch</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
-  <url><loc>https://www.buckswood.art/about</loc><lastmod>2026-12-15</lastmod><priority>0.5</priority></url>
+  <url><loc>https://www.buckswood.art/watch</loc><lastmod>2026-12-16</lastmod><priority>0.7</priority></url>
+  <url><loc>https://www.buckswood.art/about</loc><lastmod>2026-12-16</lastmod><priority>0.5</priority></url>
   <url><loc>https://www.buckswood.art/editor</loc><priority>0.3</priority></url>
 </urlset>
