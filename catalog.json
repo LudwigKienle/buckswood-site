@@ -4,463 +4,9 @@
  "updated": "2026-12-16",
  "series": [
   {
-   "id": "the-new-cleaner",
-   "title": "The New Cleaner",
-   "rank": 1,
-   "tags": [
-    "Hidden identity",
-    "Revenge",
-    "Office"
-   ],
-   "hook": "They mocked the cleaner. She owns the company.",
-   "logline": "On her first day, the new cleaner gets kicked, mocked and told she's \"done by lunch\" by people who have no idea she just bought the company.",
-   "cover": "/assets/microdramas/cleaner1.jpg",
-   "loop": "/assets/microdramas/loop-cleaner.mp4",
-   "episodes": [
-    {
-     "id": "the-new-cleaner-1",
-     "n": 1,
-     "title": "They humiliated the cleaner. She owns the company.",
-     "length": "2:04",
-     "date": "2026-11-10",
-     "isNew": false,
-     "poster": "/assets/microdramas/cleaner1.jpg",
-     "video": "/media/episodes/the-new-cleaner-1.mp4"
-    },
-    {
-     "id": "the-new-cleaner-2",
-     "n": 2,
-     "title": "She fired him with one sentence: \"You're done by lunch.\"",
-     "length": "1:17",
-     "date": "2026-11-11",
-     "isNew": false,
-     "poster": "/assets/microdramas/cleaner2.jpg",
-     "video": "/media/episodes/the-new-cleaner-2.mp4"
-    },
-    {
-     "id": "the-new-cleaner-3",
-     "n": 3,
-     "title": "He offered half what she paid. She said one word.",
-     "length": "1:15",
-     "date": "2026-11-12",
-     "isNew": false,
-     "poster": "/assets/microdramas/cleaner3.jpg",
-     "video": "/media/episodes/the-new-cleaner-3.mp4"
-    }
-   ]
-  },
-  {
-   "id": "the-anniversary",
-   "title": "The Anniversary",
-   "rank": 2,
-   "tags": [
-    "Betrayal",
-    "Divorce",
-    "Karma"
-   ],
-   "hook": "Divorce papers at dinner. Then his card got declined.",
-   "logline": "On their 15th anniversary he hands his wife divorce papers in front of the whole restaurant. He keeps the house and the accounts. Or so he thinks.",
-   "cover": "/assets/microdramas/anniv1.jpg",
-   "loop": "/assets/microdramas/loop-anniv.mp4",
-   "episodes": [
-    {
-     "id": "the-anniversary-1",
-     "n": 1,
-     "title": "Divorce papers at dinner. Then his card got declined.",
-     "length": "2:05",
-     "date": "2026-11-10",
-     "isNew": false,
-     "poster": "/assets/microdramas/anniv1.jpg",
-     "video": "/media/episodes/the-anniversary-1.mp4"
-    }
-   ]
-  },
-  {
-   "id": "the-worn-jacket",
-   "title": "The Worn Jacket",
-   "rank": 3,
-   "tags": [
-    "Hidden millionaire",
-    "Respect",
-    "Karma"
-   ],
-   "hook": "They mocked his old jacket. He owns the whole dealership.",
-   "logline": "A 71-year-old man in a worn work jacket walks into a luxury car dealership to buy his granddaughter a car. They show him the door. Then the regional director walks in.",
-   "cover": "/assets/microdramas/jacket1.jpg",
-   "loop": "/assets/microdramas/loop-jacket.mp4",
-   "episodes": [
-    {
-     "id": "the-worn-jacket-1",
-     "n": 1,
-     "title": "They mocked his old jacket. He owns the whole dealership.",
-     "length": "1:48",
-     "date": "2026-11-12",
-     "isNew": false,
-     "poster": "/assets/microdramas/jacket1.jpg",
-     "video": "/media/episodes/the-worn-jacket-1.mp4"
-    }
-   ]
-  },
-  {
-   "id": "written-off",
-   "title": "Written Off",
-   "rank": 4,
-   "tags": [
-    "Ageism",
-    "Hidden investor",
-    "Karma"
-   ],
-   "hook": "They shredded his resume. He was the investor.",
-   "logline": "A 67-year-old engineer applies for a job at a young tech startup. They ask if he knows what an app is and feed his resume into the shredder. Then the CEO walks in: \"Mr. Ambler! You're early.\"",
-   "cover": "/assets/microdramas/written1.jpg",
-   "loop": "/assets/microdramas/loop-written.mp4",
-   "episodes": [
-    {
-     "id": "written-off-1",
-     "n": 1,
-     "title": "They shredded his resume. He was the investor.",
-     "length": "1:37",
-     "date": "2026-11-14",
-     "isNew": false,
-     "poster": "/assets/microdramas/written1.jpg",
-     "video": "/media/episodes/written-off-1.mp4"
-    }
-   ]
-  },
-  {
-   "id": "sisters-at-the-stove",
-   "title": "Sisters at the Stove",
-   "rank": 5,
-   "tags": [
-    "Family secrets",
-    "Sisters",
-    "Inheritance"
-   ],
-   "hook": "She stayed 12 years. Her sister got famous on her soup.",
-   "logline": "The night of their mother's funeral, a famous TV chef comes home to South Philly to sell the family restaurant. Her older sister never left the kitchen. Then she hands her a spoon of soup: \"That's my handwriting. I was sixteen.\"",
-   "cover": "/assets/microdramas/sisters1.jpg",
-   "loop": "/assets/microdramas/loop-sisters.mp4",
-   "episodes": [
-    {
-     "id": "sisters-at-the-stove-1",
-     "n": 1,
-     "title": "She stayed 12 years. Her sister got famous on her soup.",
-     "length": "1:53",
-     "date": "2026-11-16",
-     "isNew": false,
-     "poster": "/assets/microdramas/sisters1.jpg",
-     "video": "/media/episodes/sisters-at-the-stove-1.mp4"
-    }
-   ]
-  },
-  {
-   "id": "the-emergency-date",
-   "title": "The Emergency Date",
-   "rank": 6,
-   "tags": [
-    "Hidden billionaire",
-    "Romance",
-    "Betrayal"
-   ],
-   "hook": "She took the homeless man home. He owns the company.",
-   "logline": "The day Grace expects a proposal, she finds out her boyfriend has been cheating on her with her sister for years. Her only ally is the bearded stranger security just threw out of the bank. She brings him to the company ball as her emergency date. Nobody knows he owns the company.",
-   "cover": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/d62348de-9102-4312-802e-18eaada6c739.jpg",
-   "loop": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/aa9e4952-fa85-49ae-b1f4-cc6c7c2bcec7.mp4",
-   "episodes": [
-    {
-     "id": "the-emergency-date-1",
-     "n": 1,
-     "title": "She thought he'd propose today. He brought her sister.",
-     "length": "2:02",
-     "date": "2026-12-12",
-     "isNew": false,
-     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/d62348de-9102-4312-802e-18eaada6c739.jpg",
-     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/2962ef63-0d09-4051-90fa-36d31ff90453.mp4"
-    },
-    {
-     "id": "the-emergency-date-2",
-     "n": 2,
-     "title": "She took the homeless man home. After a shave, she couldn't look away.",
-     "length": "2:04",
-     "date": "2026-12-12",
-     "isNew": false,
-     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/b726dff5-1347-40b6-b07e-dd8f61d2c537.jpg",
-     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/b213b204-015b-4cbe-a1cc-c8c8fcc711ab.mp4"
-    },
-    {
-     "id": "the-emergency-date-3",
-     "n": 3,
-     "title": "He handed her the mic to humiliate her. She exposed him instead.",
-     "length": "2:05",
-     "date": "2026-12-13",
-     "isNew": false,
-     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/65cfefa6-c743-4105-93cb-be19b7782be1.jpg",
-     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/35d0b005-34ff-4832-837e-54448865ad04.mp4"
-    },
-    {
-     "id": "the-emergency-date-4",
-     "n": 4,
-     "title": "Her mother called him a beggar. \"If he goes, I go.\"",
-     "length": "2:05",
-     "date": "2026-12-13",
-     "isNew": false,
-     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/1d47c491-c9eb-4d8f-8dda-d73a17a83ac0.jpg",
-     "locked": true
-    },
-    {
-     "id": "the-emergency-date-5",
-     "n": 5,
-     "title": "They laughed at her \"homeless\" date. Then he took the stage.",
-     "length": "1:52",
-     "date": "2026-12-13",
-     "isNew": false,
-     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/7a25c012-7c8a-43f1-b6a1-143b43ac38da.jpg",
-     "locked": true
-    },
-    {
-     "id": "the-emergency-date-6",
-     "n": 6,
-     "title": "She paid back the billionaire. In coins.",
-     "length": "1:54",
-     "date": "2026-12-13",
-     "isNew": true,
-     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/745f98d0-8f3c-4621-a6b8-f1b544f11bbf.jpg",
-     "locked": true
-    }
-   ]
-  },
-  {
-   "id": "the-homecoming",
-   "title": "The Homecoming",
-   "rank": 7,
-   "tags": [
-    "Hidden billionaire",
-    "Soldier",
-    "Betrayal"
-   ],
-   "hook": "He came home to propose. She was already wearing another man's ring.",
-   "logline": "After four years overseas, Staff Sergeant Cole Harlan lands with a ring in his pocket. At the airport his girlfriend already wears someone else's, from the rich new boyfriend her mother picked. \"Bye, loser.\" What none of them know: everything the new boyfriend shows off belongs to Cole's company.",
-   "cover": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/acde1875-31af-451e-9075-e129ff966935.jpg",
-   "loop": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/55e0e079-d1eb-4061-95c5-82b8670a27a9.mp4",
-   "episodes": [
-    {
-     "id": "the-homecoming-1",
-     "n": 1,
-     "title": "He came home to propose. She was already wearing another man's ring.",
-     "length": "2:04",
-     "date": "2026-12-13",
-     "isNew": false,
-     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/acde1875-31af-451e-9075-e129ff966935.jpg",
-     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/54868024-86b9-447d-9778-b31ee192d8cc.mp4"
-    },
-    {
-     "id": "the-homecoming-2",
-     "n": 2,
-     "title": "She served him leftovers. He owns her boyfriend's company.",
-     "length": "2:03",
-     "date": "2026-12-13",
-     "isNew": false,
-     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/6c8ea937-c3ea-4c04-90d1-1b3dfc654a59.jpg",
-     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/f5ad996e-d19b-467f-a7ba-2ac22d9c3dd6.mp4"
-    },
-    {
-     "id": "the-homecoming-3",
-     "n": 3,
-     "title": "He fired a veteran two years before his pension. The new guy owns the company.",
-     "length": "2:04",
-     "date": "2026-12-13",
-     "isNew": false,
-     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/22f614db-153b-4674-ac0a-fa13b70999b5.jpg",
-     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/1325e5cd-3c06-4203-85c5-70dae9e01f46.mp4"
-    },
-    {
-     "id": "the-homecoming-4",
-     "n": 4,
-     "title": "They made him serve at her engagement party. Then the CEO saluted the waiter.",
-     "length": "2:07",
-     "date": "2026-12-13",
-     "isNew": false,
-     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/d65b1e13-76d5-4324-837a-fb0e9aa9d956.jpg",
-     "locked": true
-    },
-    {
-     "id": "the-homecoming-5",
-     "n": 5,
-     "title": "She knelt and begged him to propose. He closed the ring box.",
-     "length": "2:05",
-     "date": "2026-12-13",
-     "isNew": false,
-     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/e91cb3ca-1fcd-4012-9add-e37b190c418e.jpg",
-     "locked": true
-    },
-    {
-     "id": "the-homecoming-6",
-     "n": 6,
-     "title": "She showed up in white and cried. \"Bye, Ashley.\" (Finale)",
-     "length": "2:05",
-     "date": "2026-12-13",
-     "isNew": true,
-     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/90976c8a-a53f-418a-962a-2b408e47c693.jpg",
-     "locked": true
-    }
-   ]
-  },
-  {
-   "id": "the-shoe-shine",
-   "title": "The Shoe Shine",
-   "rank": 8,
-   "tags": [
-    "Hidden billionaire",
-    "Cinderella",
-    "Betrayal"
-   ],
-   "hook": "He kicked the shoe shiner's box and told him to lick the polish off. The shoe shiner owns the station.",
-   "logline": "Every January a bearded shoe shiner kneels in the hall of the Linden Grand Terminal, on the spot where he shined shoes as a twelve-year-old boy. Nobody knows that Adrian Kell now owns the station, the tower above it and the company inside. When Lucy's fiancé kicks his box across the marble, she is the only one who kneels down to help. An hour later she loses everything: her fiancé gives her ring to her stepsister, fires her in front of the whole hall, and her stepmother throws her out of her late father's house. Only the shoe shiner stays. A Cinderella story of betrayal, karma and a hidden billionaire.",
-   "cover": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/f846e706-b31c-47ab-9ab5-63e8e188c3ff.jpg",
-   "loop": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/3a728602-6949-4eb3-a0c0-310aed6e534f.mp4",
-   "episodes": [
-    {
-     "id": "the-shoe-shine-1",
-     "n": 1,
-     "title": "He kicked the shoe shiner's box. The shoe shiner owns the station.",
-     "length": "2:00",
-     "date": "2026-12-16",
-     "isNew": false,
-     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/f846e706-b31c-47ab-9ab5-63e8e188c3ff.jpg",
-     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/75e588df-6c93-480d-95d1-017b03ee828b.mp4"
-    },
-    {
-     "id": "the-shoe-shine-2",
-     "n": 2,
-     "title": "Her stepmother threw her out in the snow. The shoe shiner took her in.",
-     "length": "2:00",
-     "date": "2026-12-16",
-     "isNew": false,
-     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/a230ca16-1782-4b0f-b655-f0d66a53c007.jpg",
-     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/e4620d84-3848-4899-9d66-2f279db78323.mp4"
-    },
-    {
-     "id": "the-shoe-shine-3",
-     "n": 3,
-     "title": "He made her date shine his shoes. At his own gala.",
-     "length": "2:00",
-     "date": "2026-12-16",
-     "isNew": false,
-     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/80b17161-7598-48c0-94c2-883c1fce02a1.jpg",
-     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/3a593dd0-614e-460e-a844-f4cb2995b36d.mp4"
-    },
-    {
-     "id": "the-shoe-shine-4",
-     "n": 4,
-     "title": "She lost her shoe at midnight. He brought it back.",
-     "length": "2:00",
-     "date": "2026-12-16",
-     "isNew": false,
-     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/d015db4e-8736-4106-a6c3-a2f8facfd2d5.jpg",
-     "locked": true
-    },
-    {
-     "id": "the-shoe-shine-5",
-     "n": 5,
-     "title": "The shoe shiner owns the building. Tonight he shows his face.",
-     "length": "2:00",
-     "date": "2026-12-16",
-     "isNew": false,
-     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/14d6630e-d17d-4e47-b003-afe772625615.jpg",
-     "locked": true
-    },
-    {
-     "id": "the-shoe-shine-6",
-     "n": 6,
-     "title": "\"Shine, miss?\" (Finale)",
-     "length": "2:00",
-     "date": "2026-12-16",
-     "isNew": true,
-     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/f0d4a9ce-de91-431a-bc2f-7604de6ce5de.jpg",
-     "locked": true
-    }
-   ]
-  },
-  {
-   "id": "last-chair",
-   "title": "Last Chair",
-   "rank": 9,
-   "tags": [
-    "Hidden billionaire",
-    "Winter",
-    "Betrayal"
-   ],
-   "hook": "She said yes to his boss while he shoveled the snow. He owns the mountain.",
-   "logline": "For twelve winters Wes Dalton has driven the snowcat at night on Ravenrock Mountain. When the resort went bankrupt, he quietly bought it through a trust and saved 400 jobs. Nobody knows. At the Christmas party, general manager Chase proposes to Wes's girlfriend Kayla while Wes shovels the terrace, and Wes's own brother films it. Only Hannah, the night cook who brings him coffee at 4 a.m., stays kind. Then the lift Wes warned about breaks down, and Chase needs someone to blame. On New Year's Eve, the owner is coming to the gala.",
-   "cover": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/10a09e25-385c-45b6-8540-fa29709b4f2d.jpg",
-   "loop": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/bd7cf598-cef9-4fab-855f-e8f9a9ae239f.mp4",
-   "episodes": [
-    {
-     "id": "last-chair-1",
-     "n": 1,
-     "title": "He shoveled snow while she said yes to his boss. He owns the mountain.",
-     "length": "2:00",
-     "date": "2026-12-16",
-     "isNew": false,
-     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/10a09e25-385c-45b6-8540-fa29709b4f2d.jpg",
-     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/4aa22368-0b8b-4d07-9495-5bd54137a02b.mp4"
-    },
-    {
-     "id": "last-chair-2",
-     "n": 2,
-     "title": "He warned them twice about the lift. They laughed.",
-     "length": "2:00",
-     "date": "2026-12-16",
-     "isNew": false,
-     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/5abee0b4-802c-47f6-b58c-81e86779b41f.jpg",
-     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/36abb7f8-21b5-4f23-8762-b1a1e03359b1.mp4"
-    },
-    {
-     "id": "last-chair-3",
-     "n": 3,
-     "title": "He saved everyone on the lift. Then his brother lied to the police.",
-     "length": "2:00",
-     "date": "2026-12-16",
-     "isNew": false,
-     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/7a781fce-c043-4b54-9616-02a80d42386f.jpg",
-     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/cdee0d58-dd53-4c6e-a0f7-2c4fc779ebd6.mp4"
-    },
-    {
-     "id": "last-chair-4",
-     "n": 4,
-     "title": "His bail was paid at 4 a.m. She was waiting in the snow.",
-     "length": "2:00",
-     "date": "2026-12-16",
-     "isNew": false,
-     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/83550a28-c1c2-45dc-9e0c-f23253898b62.jpg",
-     "locked": true
-    },
-    {
-     "id": "last-chair-5",
-     "n": 5,
-     "title": "\"Security! It's the plow guy.\" Then the countdown started.",
-     "length": "2:00",
-     "date": "2026-12-16",
-     "isNew": false,
-     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/66bff7c6-cec7-4178-a9c3-d92b4618a9ab.jpg",
-     "locked": true
-    },
-    {
-     "id": "last-chair-6",
-     "n": 6,
-     "title": "Last chair or first chair? (Finale)",
-     "length": "2:00",
-     "date": "2026-12-16",
-     "isNew": true,
-     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/4a76e48f-ff96-4178-81b2-e35f270076e0.jpg",
-     "locked": true
-    }
-   ]
-  },
-  {
    "id": "the-santa-suit",
    "title": "The Santa Suit",
-   "rank": 10,
+   "rank": 1,
    "tags": [
     "Christmas",
     "Hidden billionaire",
@@ -534,153 +80,305 @@
    ]
   },
   {
-   "id": "ask-me-in",
-   "title": "Ask Me In",
-   "rank": 11,
+   "id": "last-chair",
+   "title": "Last Chair",
+   "rank": 2,
    "tags": [
-    "Romance",
-    "Supernatural",
-    "Secret identity"
+    "Hidden billionaire",
+    "Winter",
+    "Betrayal"
    ],
-   "hook": "She cooked for three hours. He said \"No garlic.\" The castle knew why.",
-   "logline": "Nora cooked for three hours: garlic pasta, garlic bread, aioli. Adrian pushes the plate away: \"I told you. No garlic.\" He sleeps all day behind blackout curtains and plays a video game all night. Their therapist sends them to an old castle hotel. \"Old castles bring out the truth.\" The butler bows to Adrian: \"Welcome home, my l—\" Before dinner, Adrian is gone. In the portrait gallery hangs a painting from 1794 with his face. Next to it, under a black cloth: a woman who looks exactly like Nora.",
-   "cover": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/61fe250a-3c13-4f50-a27a-a316f6460485.jpg",
-   "loop": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/6b13b378-e47b-4e45-bd8e-7e6925588c58.mp4",
+   "hook": "She said yes to his boss while he shoveled the snow. He owns the mountain.",
+   "logline": "For twelve winters Wes Dalton has driven the snowcat at night on Ravenrock Mountain. When the resort went bankrupt, he quietly bought it through a trust and saved 400 jobs. Nobody knows. At the Christmas party, general manager Chase proposes to Wes's girlfriend Kayla while Wes shovels the terrace, and Wes's own brother films it. Only Hannah, the night cook who brings him coffee at 4 a.m., stays kind. Then the lift Wes warned about breaks down, and Chase needs someone to blame. On New Year's Eve, the owner is coming to the gala.",
+   "cover": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/10a09e25-385c-45b6-8540-fa29709b4f2d.jpg",
+   "loop": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/bd7cf598-cef9-4fab-855f-e8f9a9ae239f.mp4",
    "episodes": [
     {
-     "id": "ask-me-in-1",
+     "id": "last-chair-1",
      "n": 1,
-     "title": "She cooked for 3 hours. He said \"No garlic.\" Then she found out why.",
+     "title": "He shoveled snow while she said yes to his boss. He owns the mountain.",
      "length": "2:00",
-     "date": "2026-12-15",
+     "date": "2026-12-16",
      "isNew": false,
-     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/61fe250a-3c13-4f50-a27a-a316f6460485.jpg",
-     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/3b087774-6b6e-4133-954f-d09d5258f5b2.mp4"
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/10a09e25-385c-45b6-8540-fa29709b4f2d.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/4aa22368-0b8b-4d07-9495-5bd54137a02b.mp4"
     },
     {
-     "id": "ask-me-in-2",
+     "id": "last-chair-2",
      "n": 2,
-     "title": "The butler said \"Welcome home.\" He swore he'd never been there.",
+     "title": "He warned them twice about the lift. They laughed.",
      "length": "2:00",
-     "date": "2026-12-15",
+     "date": "2026-12-16",
      "isNew": false,
-     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/b459d372-ef69-4125-8aab-974ed93910a4.jpg",
-     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/438ce374-c553-4cc4-8c43-b6f311e1fcfa.mp4"
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/5abee0b4-802c-47f6-b58c-81e86779b41f.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/36abb7f8-21b5-4f23-8762-b1a1e03359b1.mp4"
     },
     {
-     "id": "ask-me-in-3",
+     "id": "last-chair-3",
      "n": 3,
-     "title": "A painting from 1794 had her boyfriend's face. The next one had hers.",
+     "title": "He saved everyone on the lift. Then his brother lied to the police.",
      "length": "2:00",
-     "date": "2026-12-15",
+     "date": "2026-12-16",
      "isNew": false,
-     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/b41b997f-877d-4606-a8e1-f827394a93d1.jpg",
-     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/9b73554a-e170-4a00-b91c-890094c837e8.mp4"
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/7a781fce-c043-4b54-9616-02a80d42386f.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/cdee0d58-dd53-4c6e-a0f7-2c4fc779ebd6.mp4"
     },
     {
-     "id": "ask-me-in-4",
+     "id": "last-chair-4",
      "n": 4,
-     "title": "The attic was closed after dark. He was waiting up there.",
+     "title": "His bail was paid at 4 a.m. She was waiting in the snow.",
      "length": "2:00",
-     "date": "2026-12-15",
+     "date": "2026-12-16",
      "isNew": false,
-     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/673cdb8f-451d-4e40-97be-827bc014c2ce.jpg",
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/83550a28-c1c2-45dc-9e0c-f23253898b62.jpg",
      "locked": true
     },
     {
-     "id": "ask-me-in-5",
+     "id": "last-chair-5",
      "n": 5,
-     "title": "\"He cannot come in. Not unless you ask him.\"",
+     "title": "\"Security! It's the plow guy.\" Then the countdown started.",
      "length": "2:00",
-     "date": "2026-12-15",
+     "date": "2026-12-16",
      "isNew": false,
-     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/7aab0b40-1292-4179-b887-8af049c427de.jpg",
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/66bff7c6-cec7-4178-a9c3-d92b4618a9ab.jpg",
      "locked": true
     },
     {
-     "id": "ask-me-in-6",
+     "id": "last-chair-6",
      "n": 6,
-     "title": "\"Ask me in.\" (Finale)",
+     "title": "Last chair or first chair? (Finale)",
      "length": "2:00",
-     "date": "2026-12-15",
+     "date": "2026-12-16",
      "isNew": true,
-     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/4f332566-7923-477d-90a5-fd1ac2590a5d.jpg",
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/4a76e48f-ff96-4178-81b2-e35f270076e0.jpg",
      "locked": true
     }
    ]
   },
   {
-   "id": "the-last-signature",
-   "title": "The Last Signature",
-   "rank": 12,
+   "id": "the-emergency-date",
+   "title": "The Emergency Date",
+   "rank": 3,
    "tags": [
-    "Divorce",
-    "Revenge",
+    "Hidden billionaire",
+    "Romance",
     "Betrayal"
    ],
-   "hook": "He brought his pregnant mistress and five guards to the divorce. She just smiled.",
-   "logline": "On the day of her divorce, Eleanor Vossler sits in her husband's 40th-floor boardroom. Next to Preston: his heavily pregnant mistress Vanessa, and their younger daughter Lily. \"Twenty years, Eleanor. You'll walk out of here with nothing.\" Five guards march in, in case she makes a scene. Eleanor signs first. And smiles. What Preston doesn't know: Vanessa isn't pregnant. Eleanor hired her three years ago.",
-   "cover": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/8ce6efe7-7fcb-4fa8-9273-1ec7115f433e.jpg",
-   "loop": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/07cd8232-5ee5-488d-bc73-e8e8bc444657.mp4",
+   "hook": "She took the homeless man home. He owns the company.",
+   "logline": "The day Grace expects a proposal, she finds out her boyfriend has been cheating on her with her sister for years. Her only ally is the bearded stranger security just threw out of the bank. She brings him to the company ball as her emergency date. Nobody knows he owns the company.",
+   "cover": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/d62348de-9102-4312-802e-18eaada6c739.jpg",
+   "loop": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/aa9e4952-fa85-49ae-b1f4-cc6c7c2bcec7.mp4",
    "episodes": [
     {
-     "id": "the-last-signature-1",
+     "id": "the-emergency-date-1",
      "n": 1,
-     "title": "He brought his pregnant mistress and 5 guards to the divorce. She just smiled.",
-     "length": "2:00",
-     "date": "2026-12-15",
+     "title": "She thought he'd propose today. He brought her sister.",
+     "length": "2:02",
+     "date": "2026-12-12",
      "isNew": false,
-     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/8ce6efe7-7fcb-4fa8-9273-1ec7115f433e.jpg",
-     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/5e4c5863-f7fb-48c8-a8d7-2ce789247e42.mp4"
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/d62348de-9102-4312-802e-18eaada6c739.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/2962ef63-0d09-4051-90fa-36d31ff90453.mp4"
     },
     {
-     "id": "the-last-signature-2",
+     "id": "the-emergency-date-2",
      "n": 2,
-     "title": "His mistress said \"It's a boy.\" Then she took off the belly.",
-     "length": "2:00",
-     "date": "2026-12-15",
+     "title": "She took the homeless man home. After a shave, she couldn't look away.",
+     "length": "2:04",
+     "date": "2026-12-12",
      "isNew": false,
-     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/18f808b6-bffd-4e5b-a0f5-25267c61e58d.jpg",
-     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/c81443a3-deeb-4539-95ad-107edea01ecf.mp4"
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/b726dff5-1347-40b6-b07e-dd8f61d2c537.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/b213b204-015b-4cbe-a1cc-c8c8fcc711ab.mp4"
     },
     {
-     "id": "the-last-signature-3",
+     "id": "the-emergency-date-3",
      "n": 3,
-     "title": "The wife hired his mistress. Three years ago.",
-     "length": "2:00",
-     "date": "2026-12-15",
+     "title": "He handed her the mic to humiliate her. She exposed him instead.",
+     "length": "2:05",
+     "date": "2026-12-13",
      "isNew": false,
-     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/6678fd2a-f75d-499d-88d6-04c5463687d4.jpg",
-     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/3f1a100d-876b-4f1f-89d1-b93c71bd4fdf.mp4"
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/65cfefa6-c743-4105-93cb-be19b7782be1.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/35d0b005-34ff-4832-837e-54448865ad04.mp4"
     },
     {
-     "id": "the-last-signature-4",
+     "id": "the-emergency-date-4",
      "n": 4,
-     "title": "\"If you love me, sign.\" He locked his mistress in with the papers.",
-     "length": "2:00",
-     "date": "2026-12-15",
+     "title": "Her mother called him a beggar. \"If he goes, I go.\"",
+     "length": "2:05",
+     "date": "2026-12-13",
      "isNew": false,
-     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/a9d666c1-ea2d-422c-95fa-e18f53cbff4b.jpg",
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/1d47c491-c9eb-4d8f-8dda-d73a17a83ac0.jpg",
      "locked": true
     },
     {
-     "id": "the-last-signature-5",
+     "id": "the-emergency-date-5",
      "n": 5,
-     "title": "He signed the last page. Then the lawyer read page twelve.",
-     "length": "1:36",
-     "date": "2026-12-15",
+     "title": "They laughed at her \"homeless\" date. Then he took the stage.",
+     "length": "1:52",
+     "date": "2026-12-13",
      "isNew": false,
-     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/4197070c-183e-44ed-a6a4-64709a353d2d.jpg",
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/7a25c012-7c8a-43f1-b6a1-143b43ac38da.jpg",
      "locked": true
     },
     {
-     "id": "the-last-signature-6",
+     "id": "the-emergency-date-6",
      "n": 6,
-     "title": "\"Happy divorce, darling.\" (Finale)",
-     "length": "2:00",
-     "date": "2026-12-15",
+     "title": "She paid back the billionaire. In coins.",
+     "length": "1:54",
+     "date": "2026-12-13",
      "isNew": true,
-     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/4ceab6a4-658c-4ee8-a940-31c054a90864.jpg",
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/745f98d0-8f3c-4621-a6b8-f1b544f11bbf.jpg",
+     "locked": true
+    }
+   ]
+  },
+  {
+   "id": "the-shoe-shine",
+   "title": "The Shoe Shine",
+   "rank": 4,
+   "tags": [
+    "Hidden billionaire",
+    "Cinderella",
+    "Betrayal"
+   ],
+   "hook": "He kicked the shoe shiner's box and told him to lick the polish off. The shoe shiner owns the station.",
+   "logline": "Every January a bearded shoe shiner kneels in the hall of the Linden Grand Terminal, on the spot where he shined shoes as a twelve-year-old boy. Nobody knows that Adrian Kell now owns the station, the tower above it and the company inside. When Lucy's fiancé kicks his box across the marble, she is the only one who kneels down to help. An hour later she loses everything: her fiancé gives her ring to her stepsister, fires her in front of the whole hall, and her stepmother throws her out of her late father's house. Only the shoe shiner stays. A Cinderella story of betrayal, karma and a hidden billionaire.",
+   "cover": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/f846e706-b31c-47ab-9ab5-63e8e188c3ff.jpg",
+   "loop": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/3a728602-6949-4eb3-a0c0-310aed6e534f.mp4",
+   "episodes": [
+    {
+     "id": "the-shoe-shine-1",
+     "n": 1,
+     "title": "He kicked the shoe shiner's box. The shoe shiner owns the station.",
+     "length": "2:00",
+     "date": "2026-12-16",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/f846e706-b31c-47ab-9ab5-63e8e188c3ff.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/75e588df-6c93-480d-95d1-017b03ee828b.mp4"
+    },
+    {
+     "id": "the-shoe-shine-2",
+     "n": 2,
+     "title": "Her stepmother threw her out in the snow. The shoe shiner took her in.",
+     "length": "2:00",
+     "date": "2026-12-16",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/a230ca16-1782-4b0f-b655-f0d66a53c007.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/e4620d84-3848-4899-9d66-2f279db78323.mp4"
+    },
+    {
+     "id": "the-shoe-shine-3",
+     "n": 3,
+     "title": "He made her date shine his shoes. At his own gala.",
+     "length": "2:00",
+     "date": "2026-12-16",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/80b17161-7598-48c0-94c2-883c1fce02a1.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/3a593dd0-614e-460e-a844-f4cb2995b36d.mp4"
+    },
+    {
+     "id": "the-shoe-shine-4",
+     "n": 4,
+     "title": "She lost her shoe at midnight. He brought it back.",
+     "length": "2:00",
+     "date": "2026-12-16",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/d015db4e-8736-4106-a6c3-a2f8facfd2d5.jpg",
+     "locked": true
+    },
+    {
+     "id": "the-shoe-shine-5",
+     "n": 5,
+     "title": "The shoe shiner owns the building. Tonight he shows his face.",
+     "length": "2:00",
+     "date": "2026-12-16",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/14d6630e-d17d-4e47-b003-afe772625615.jpg",
+     "locked": true
+    },
+    {
+     "id": "the-shoe-shine-6",
+     "n": 6,
+     "title": "\"Shine, miss?\" (Finale)",
+     "length": "2:00",
+     "date": "2026-12-16",
+     "isNew": true,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/f0d4a9ce-de91-431a-bc2f-7604de6ce5de.jpg",
+     "locked": true
+    }
+   ]
+  },
+  {
+   "id": "the-homecoming",
+   "title": "The Homecoming",
+   "rank": 5,
+   "tags": [
+    "Hidden billionaire",
+    "Soldier",
+    "Betrayal"
+   ],
+   "hook": "He came home to propose. She was already wearing another man's ring.",
+   "logline": "After four years overseas, Staff Sergeant Cole Harlan lands with a ring in his pocket. At the airport his girlfriend already wears someone else's, from the rich new boyfriend her mother picked. \"Bye, loser.\" What none of them know: everything the new boyfriend shows off belongs to Cole's company.",
+   "cover": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/acde1875-31af-451e-9075-e129ff966935.jpg",
+   "loop": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/55e0e079-d1eb-4061-95c5-82b8670a27a9.mp4",
+   "episodes": [
+    {
+     "id": "the-homecoming-1",
+     "n": 1,
+     "title": "He came home to propose. She was already wearing another man's ring.",
+     "length": "2:04",
+     "date": "2026-12-13",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/acde1875-31af-451e-9075-e129ff966935.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/54868024-86b9-447d-9778-b31ee192d8cc.mp4"
+    },
+    {
+     "id": "the-homecoming-2",
+     "n": 2,
+     "title": "She served him leftovers. He owns her boyfriend's company.",
+     "length": "2:03",
+     "date": "2026-12-13",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/6c8ea937-c3ea-4c04-90d1-1b3dfc654a59.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/f5ad996e-d19b-467f-a7ba-2ac22d9c3dd6.mp4"
+    },
+    {
+     "id": "the-homecoming-3",
+     "n": 3,
+     "title": "He fired a veteran two years before his pension. The new guy owns the company.",
+     "length": "2:04",
+     "date": "2026-12-13",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/22f614db-153b-4674-ac0a-fa13b70999b5.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/1325e5cd-3c06-4203-85c5-70dae9e01f46.mp4"
+    },
+    {
+     "id": "the-homecoming-4",
+     "n": 4,
+     "title": "They made him serve at her engagement party. Then the CEO saluted the waiter.",
+     "length": "2:07",
+     "date": "2026-12-13",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/d65b1e13-76d5-4324-837a-fb0e9aa9d956.jpg",
+     "locked": true
+    },
+    {
+     "id": "the-homecoming-5",
+     "n": 5,
+     "title": "She knelt and begged him to propose. He closed the ring box.",
+     "length": "2:05",
+     "date": "2026-12-13",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/e91cb3ca-1fcd-4012-9add-e37b190c418e.jpg",
+     "locked": true
+    },
+    {
+     "id": "the-homecoming-6",
+     "n": 6,
+     "title": "She showed up in white and cried. \"Bye, Ashley.\" (Finale)",
+     "length": "2:05",
+     "date": "2026-12-13",
+     "isNew": true,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/90976c8a-a53f-418a-962a-2b408e47c693.jpg",
      "locked": true
     }
    ]
@@ -688,7 +386,7 @@
   {
    "id": "the-name-tag",
    "title": "The Name Tag",
-   "rank": 13,
+   "rank": 6,
    "tags": [
     "Undercover boss",
     "Workplace",
@@ -764,7 +462,7 @@
   {
    "id": "the-red-dress",
    "title": "The Red Dress",
-   "rank": 14,
+   "rank": 7,
    "tags": [
     "Mafia",
     "Revenge",
@@ -834,6 +532,308 @@
      "isNew": true,
      "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/0847c54e-d8e6-4fc0-84d7-2d64652610d0.jpg",
      "locked": true
+    }
+   ]
+  },
+  {
+   "id": "the-last-signature",
+   "title": "The Last Signature",
+   "rank": 8,
+   "tags": [
+    "Divorce",
+    "Revenge",
+    "Betrayal"
+   ],
+   "hook": "He brought his pregnant mistress and five guards to the divorce. She just smiled.",
+   "logline": "On the day of her divorce, Eleanor Vossler sits in her husband's 40th-floor boardroom. Next to Preston: his heavily pregnant mistress Vanessa, and their younger daughter Lily. \"Twenty years, Eleanor. You'll walk out of here with nothing.\" Five guards march in, in case she makes a scene. Eleanor signs first. And smiles. What Preston doesn't know: Vanessa isn't pregnant. Eleanor hired her three years ago.",
+   "cover": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/8ce6efe7-7fcb-4fa8-9273-1ec7115f433e.jpg",
+   "loop": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/07cd8232-5ee5-488d-bc73-e8e8bc444657.mp4",
+   "episodes": [
+    {
+     "id": "the-last-signature-1",
+     "n": 1,
+     "title": "He brought his pregnant mistress and 5 guards to the divorce. She just smiled.",
+     "length": "2:00",
+     "date": "2026-12-15",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/8ce6efe7-7fcb-4fa8-9273-1ec7115f433e.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/5e4c5863-f7fb-48c8-a8d7-2ce789247e42.mp4"
+    },
+    {
+     "id": "the-last-signature-2",
+     "n": 2,
+     "title": "His mistress said \"It's a boy.\" Then she took off the belly.",
+     "length": "2:00",
+     "date": "2026-12-15",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/18f808b6-bffd-4e5b-a0f5-25267c61e58d.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/c81443a3-deeb-4539-95ad-107edea01ecf.mp4"
+    },
+    {
+     "id": "the-last-signature-3",
+     "n": 3,
+     "title": "The wife hired his mistress. Three years ago.",
+     "length": "2:00",
+     "date": "2026-12-15",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/6678fd2a-f75d-499d-88d6-04c5463687d4.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/3f1a100d-876b-4f1f-89d1-b93c71bd4fdf.mp4"
+    },
+    {
+     "id": "the-last-signature-4",
+     "n": 4,
+     "title": "\"If you love me, sign.\" He locked his mistress in with the papers.",
+     "length": "2:00",
+     "date": "2026-12-15",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/a9d666c1-ea2d-422c-95fa-e18f53cbff4b.jpg",
+     "locked": true
+    },
+    {
+     "id": "the-last-signature-5",
+     "n": 5,
+     "title": "He signed the last page. Then the lawyer read page twelve.",
+     "length": "1:36",
+     "date": "2026-12-15",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/4197070c-183e-44ed-a6a4-64709a353d2d.jpg",
+     "locked": true
+    },
+    {
+     "id": "the-last-signature-6",
+     "n": 6,
+     "title": "\"Happy divorce, darling.\" (Finale)",
+     "length": "2:00",
+     "date": "2026-12-15",
+     "isNew": true,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/4ceab6a4-658c-4ee8-a940-31c054a90864.jpg",
+     "locked": true
+    }
+   ]
+  },
+  {
+   "id": "ask-me-in",
+   "title": "Ask Me In",
+   "rank": 9,
+   "tags": [
+    "Romance",
+    "Supernatural",
+    "Secret identity"
+   ],
+   "hook": "She cooked for three hours. He said \"No garlic.\" The castle knew why.",
+   "logline": "Nora cooked for three hours: garlic pasta, garlic bread, aioli. Adrian pushes the plate away: \"I told you. No garlic.\" He sleeps all day behind blackout curtains and plays a video game all night. Their therapist sends them to an old castle hotel. \"Old castles bring out the truth.\" The butler bows to Adrian: \"Welcome home, my l—\" Before dinner, Adrian is gone. In the portrait gallery hangs a painting from 1794 with his face. Next to it, under a black cloth: a woman who looks exactly like Nora.",
+   "cover": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/61fe250a-3c13-4f50-a27a-a316f6460485.jpg",
+   "loop": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/6b13b378-e47b-4e45-bd8e-7e6925588c58.mp4",
+   "episodes": [
+    {
+     "id": "ask-me-in-1",
+     "n": 1,
+     "title": "She cooked for 3 hours. He said \"No garlic.\" Then she found out why.",
+     "length": "2:00",
+     "date": "2026-12-15",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/61fe250a-3c13-4f50-a27a-a316f6460485.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/3b087774-6b6e-4133-954f-d09d5258f5b2.mp4"
+    },
+    {
+     "id": "ask-me-in-2",
+     "n": 2,
+     "title": "The butler said \"Welcome home.\" He swore he'd never been there.",
+     "length": "2:00",
+     "date": "2026-12-15",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/b459d372-ef69-4125-8aab-974ed93910a4.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/438ce374-c553-4cc4-8c43-b6f311e1fcfa.mp4"
+    },
+    {
+     "id": "ask-me-in-3",
+     "n": 3,
+     "title": "A painting from 1794 had her boyfriend's face. The next one had hers.",
+     "length": "2:00",
+     "date": "2026-12-15",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/b41b997f-877d-4606-a8e1-f827394a93d1.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/9b73554a-e170-4a00-b91c-890094c837e8.mp4"
+    },
+    {
+     "id": "ask-me-in-4",
+     "n": 4,
+     "title": "The attic was closed after dark. He was waiting up there.",
+     "length": "2:00",
+     "date": "2026-12-15",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/673cdb8f-451d-4e40-97be-827bc014c2ce.jpg",
+     "locked": true
+    },
+    {
+     "id": "ask-me-in-5",
+     "n": 5,
+     "title": "\"He cannot come in. Not unless you ask him.\"",
+     "length": "2:00",
+     "date": "2026-12-15",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/7aab0b40-1292-4179-b887-8af049c427de.jpg",
+     "locked": true
+    },
+    {
+     "id": "ask-me-in-6",
+     "n": 6,
+     "title": "\"Ask me in.\" (Finale)",
+     "length": "2:00",
+     "date": "2026-12-15",
+     "isNew": true,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/4f332566-7923-477d-90a5-fd1ac2590a5d.jpg",
+     "locked": true
+    }
+   ]
+  },
+  {
+   "id": "the-new-cleaner",
+   "title": "The New Cleaner",
+   "rank": 10,
+   "tags": [
+    "Hidden identity",
+    "Revenge",
+    "Office"
+   ],
+   "hook": "They mocked the cleaner. She owns the company.",
+   "logline": "On her first day, the new cleaner gets kicked, mocked and told she's \"done by lunch\" by people who have no idea she just bought the company.",
+   "cover": "/assets/microdramas/cleaner1.jpg",
+   "loop": "/assets/microdramas/loop-cleaner.mp4",
+   "episodes": [
+    {
+     "id": "the-new-cleaner-1",
+     "n": 1,
+     "title": "They humiliated the cleaner. She owns the company.",
+     "length": "2:04",
+     "date": "2026-11-10",
+     "isNew": false,
+     "poster": "/assets/microdramas/cleaner1.jpg",
+     "video": "/media/episodes/the-new-cleaner-1.mp4"
+    },
+    {
+     "id": "the-new-cleaner-2",
+     "n": 2,
+     "title": "She fired him with one sentence: \"You're done by lunch.\"",
+     "length": "1:17",
+     "date": "2026-11-11",
+     "isNew": false,
+     "poster": "/assets/microdramas/cleaner2.jpg",
+     "video": "/media/episodes/the-new-cleaner-2.mp4"
+    },
+    {
+     "id": "the-new-cleaner-3",
+     "n": 3,
+     "title": "He offered half what she paid. She said one word.",
+     "length": "1:15",
+     "date": "2026-11-12",
+     "isNew": false,
+     "poster": "/assets/microdramas/cleaner3.jpg",
+     "video": "/media/episodes/the-new-cleaner-3.mp4"
+    }
+   ]
+  },
+  {
+   "id": "the-anniversary",
+   "title": "The Anniversary",
+   "rank": 11,
+   "tags": [
+    "Betrayal",
+    "Divorce",
+    "Karma"
+   ],
+   "hook": "Divorce papers at dinner. Then his card got declined.",
+   "logline": "On their 15th anniversary he hands his wife divorce papers in front of the whole restaurant. He keeps the house and the accounts. Or so he thinks.",
+   "cover": "/assets/microdramas/anniv1.jpg",
+   "loop": "/assets/microdramas/loop-anniv.mp4",
+   "episodes": [
+    {
+     "id": "the-anniversary-1",
+     "n": 1,
+     "title": "Divorce papers at dinner. Then his card got declined.",
+     "length": "2:05",
+     "date": "2026-11-10",
+     "isNew": false,
+     "poster": "/assets/microdramas/anniv1.jpg",
+     "video": "/media/episodes/the-anniversary-1.mp4"
+    }
+   ]
+  },
+  {
+   "id": "the-worn-jacket",
+   "title": "The Worn Jacket",
+   "rank": 12,
+   "tags": [
+    "Hidden millionaire",
+    "Respect",
+    "Karma"
+   ],
+   "hook": "They mocked his old jacket. He owns the whole dealership.",
+   "logline": "A 71-year-old man in a worn work jacket walks into a luxury car dealership to buy his granddaughter a car. They show him the door. Then the regional director walks in.",
+   "cover": "/assets/microdramas/jacket1.jpg",
+   "loop": "/assets/microdramas/loop-jacket.mp4",
+   "episodes": [
+    {
+     "id": "the-worn-jacket-1",
+     "n": 1,
+     "title": "They mocked his old jacket. He owns the whole dealership.",
+     "length": "1:48",
+     "date": "2026-11-12",
+     "isNew": false,
+     "poster": "/assets/microdramas/jacket1.jpg",
+     "video": "/media/episodes/the-worn-jacket-1.mp4"
+    }
+   ]
+  },
+  {
+   "id": "written-off",
+   "title": "Written Off",
+   "rank": 13,
+   "tags": [
+    "Ageism",
+    "Hidden investor",
+    "Karma"
+   ],
+   "hook": "They shredded his resume. He was the investor.",
+   "logline": "A 67-year-old engineer applies for a job at a young tech startup. They ask if he knows what an app is and feed his resume into the shredder. Then the CEO walks in: \"Mr. Ambler! You're early.\"",
+   "cover": "/assets/microdramas/written1.jpg",
+   "loop": "/assets/microdramas/loop-written.mp4",
+   "episodes": [
+    {
+     "id": "written-off-1",
+     "n": 1,
+     "title": "They shredded his resume. He was the investor.",
+     "length": "1:37",
+     "date": "2026-11-14",
+     "isNew": false,
+     "poster": "/assets/microdramas/written1.jpg",
+     "video": "/media/episodes/written-off-1.mp4"
+    }
+   ]
+  },
+  {
+   "id": "sisters-at-the-stove",
+   "title": "Sisters at the Stove",
+   "rank": 14,
+   "tags": [
+    "Family secrets",
+    "Sisters",
+    "Inheritance"
+   ],
+   "hook": "She stayed 12 years. Her sister got famous on her soup.",
+   "logline": "The night of their mother's funeral, a famous TV chef comes home to South Philly to sell the family restaurant. Her older sister never left the kitchen. Then she hands her a spoon of soup: \"That's my handwriting. I was sixteen.\"",
+   "cover": "/assets/microdramas/sisters1.jpg",
+   "loop": "/assets/microdramas/loop-sisters.mp4",
+   "episodes": [
+    {
+     "id": "sisters-at-the-stove-1",
+     "n": 1,
+     "title": "She stayed 12 years. Her sister got famous on her soup.",
+     "length": "1:53",
+     "date": "2026-11-16",
+     "isNew": false,
+     "poster": "/assets/microdramas/sisters1.jpg",
+     "video": "/media/episodes/sisters-at-the-stove-1.mp4"
     }
    ]
   },
