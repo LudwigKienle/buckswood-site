@@ -365,8 +365,18 @@
      "title": "The shoe shiner owns the building. Tonight he shows his face.",
      "length": "2:00",
      "date": "2026-12-16",
-     "isNew": true,
+     "isNew": false,
      "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/14d6630e-d17d-4e47-b003-afe772625615.jpg",
+     "locked": true
+    },
+    {
+     "id": "the-shoe-shine-6",
+     "n": 6,
+     "title": "\"Shine, miss?\" (Finale)",
+     "length": "2:00",
+     "date": "2026-12-16",
+     "isNew": true,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/f0d4a9ce-de91-431a-bc2f-7604de6ce5de.jpg",
      "locked": true
     }
    ]
