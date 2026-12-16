@@ -208,7 +208,7 @@ window.BW = (function(){
   // the server sends the same events through the Conversions API with the same IDs.
   function purchased(d){
     (d&&d.track||[]).forEach(function(t){
-      meta(t.name,{value:t.value,currency:t.currency,content_ids:t.content_ids,content_type:'product',content_name:t.content_name,num_items:1},t.id);
+      var p={value:t.value,currency:t.currency,content_ids:t.content_ids,content_type:'product',content_name:t.content_name,num_items:1};if(t.predicted_ltv)p.predicted_ltv=t.predicted_ltv;meta(t.name,p,t.id);
     });
   }
   function post(url,msg,label,btn,body){

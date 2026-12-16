@@ -79,11 +79,12 @@ export async function sendBrowserEvent(request, e) {
 export function purchaseEvents(s) {
   const value = Math.round(s.amount_total || 0) / 100;
   const currency = String(s.currency || 'eur').toUpperCase();
+  // Subscribe: predicted_ltv = 6 months; a 0 € start (promo code) still counts at the list price.
   if (s.mode === 'subscription') {
     const base = {value, currency, content_ids: ['premium-monthly'], content_name: 'Buckswood Premium'};
     return [
       {name: 'Purchase', id: s.id, ...base},
-      {name: 'Subscribe', id: s.id + ':sub', predicted_ltv: Math.round(value * 6 * 100) / 100, ...base}
+      {name: 'Subscribe', id: s.id + ':sub', predicted_ltv: Math.round((value > 0 ? value : 4.99) * 6 * 100) / 100, ...base}
     ];
   }
   const coins = s.metadata?.coins || '';
