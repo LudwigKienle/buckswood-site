@@ -306,9 +306,75 @@
    ]
   },
   {
+   "id": "the-shoe-shine",
+   "title": "The Shoe Shine",
+   "rank": 8,
+   "tags": [
+    "Hidden billionaire",
+    "Cinderella",
+    "Betrayal"
+   ],
+   "hook": "He kicked the shoe shiner's box and told him to lick the polish off. The shoe shiner owns the station.",
+   "logline": "Every January a bearded shoe shiner kneels in the hall of the Linden Grand Terminal, on the spot where he shined shoes as a twelve-year-old boy. Nobody knows that Adrian Kell now owns the station, the tower above it and the company inside. When Lucy's fiancé kicks his box across the marble, she is the only one who kneels down to help. An hour later she loses everything: her fiancé gives her ring to her stepsister, fires her in front of the whole hall, and her stepmother throws her out of her late father's house. Only the shoe shiner stays. A Cinderella story of betrayal, karma and a hidden billionaire.",
+   "cover": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/f846e706-b31c-47ab-9ab5-63e8e188c3ff.jpg",
+   "loop": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/3a728602-6949-4eb3-a0c0-310aed6e534f.mp4",
+   "episodes": [
+    {
+     "id": "the-shoe-shine-1",
+     "n": 1,
+     "title": "He kicked the shoe shiner's box. The shoe shiner owns the station.",
+     "length": "2:00",
+     "date": "2026-12-16",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/f846e706-b31c-47ab-9ab5-63e8e188c3ff.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/75e588df-6c93-480d-95d1-017b03ee828b.mp4"
+    },
+    {
+     "id": "the-shoe-shine-2",
+     "n": 2,
+     "title": "Her stepmother threw her out in the snow. The shoe shiner took her in.",
+     "length": "2:00",
+     "date": "2026-12-16",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/a230ca16-1782-4b0f-b655-f0d66a53c007.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/e4620d84-3848-4899-9d66-2f279db78323.mp4"
+    },
+    {
+     "id": "the-shoe-shine-3",
+     "n": 3,
+     "title": "He made her date shine his shoes. At his own gala.",
+     "length": "2:00",
+     "date": "2026-12-16",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/80b17161-7598-48c0-94c2-883c1fce02a1.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/3a593dd0-614e-460e-a844-f4cb2995b36d.mp4"
+    },
+    {
+     "id": "the-shoe-shine-4",
+     "n": 4,
+     "title": "She lost her shoe at midnight. He brought it back.",
+     "length": "2:00",
+     "date": "2026-12-16",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/d015db4e-8736-4106-a6c3-a2f8facfd2d5.jpg",
+     "locked": true
+    },
+    {
+     "id": "the-shoe-shine-5",
+     "n": 5,
+     "title": "The shoe shiner owns the building. Tonight he shows his face.",
+     "length": "2:00",
+     "date": "2026-12-16",
+     "isNew": true,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/14d6630e-d17d-4e47-b003-afe772625615.jpg",
+     "locked": true
+    }
+   ]
+  },
+  {
    "id": "last-chair",
    "title": "Last Chair",
-   "rank": 8,
+   "rank": 9,
    "tags": [
     "Hidden billionaire",
     "Winter",
@@ -384,7 +450,7 @@
   {
    "id": "the-santa-suit",
    "title": "The Santa Suit",
-   "rank": 9,
+   "rank": 10,
    "tags": [
     "Christmas",
     "Hidden billionaire",
@@ -460,7 +526,7 @@
   {
    "id": "ask-me-in",
    "title": "Ask Me In",
-   "rank": 10,
+   "rank": 11,
    "tags": [
     "Romance",
     "Supernatural",
@@ -536,7 +602,7 @@
   {
    "id": "the-last-signature",
    "title": "The Last Signature",
-   "rank": 11,
+   "rank": 12,
    "tags": [
     "Divorce",
     "Revenge",
@@ -612,7 +678,7 @@
   {
    "id": "the-name-tag",
    "title": "The Name Tag",
-   "rank": 12,
+   "rank": 13,
    "tags": [
     "Undercover boss",
     "Workplace",
@@ -688,7 +754,7 @@
   {
    "id": "the-red-dress",
    "title": "The Red Dress",
-   "rank": 13,
+   "rank": 14,
    "tags": [
     "Mafia",
     "Revenge",
@@ -764,7 +830,7 @@
   {
    "id": "the-wedding-bill",
    "title": "The Wedding Bill",
-   "rank": 14,
+   "rank": 15,
    "tags": [
     "Family",
     "Wedding",
@@ -790,7 +856,7 @@
   {
    "id": "the-night-nurse",
    "title": "The Night Nurse",
-   "rank": 15,
+   "rank": 16,
    "tags": [
     "Hidden identity",
     "Hospital",
@@ -816,7 +882,7 @@
   {
    "id": "the-reunion",
    "title": "The Reunion",
-   "rank": 16,
+   "rank": 17,
    "tags": [
     "Hidden identity",
     "Revenge",
