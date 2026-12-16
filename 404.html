@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Page not found – Buckswood Studios</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0C0C0D">
+<link rel="icon" type="image/png" href="/assets/mark.png">
+<script>
+// Instagram (and some other apps) encode the "#" in links like /watch#the-santa-suit-4
+// as %23 or even %2523, so the episode name ends up in the path and the page 404s.
+// Decode the path and send the viewer to the episode they wanted.
+(function(){
+  var p=location.pathname;
+  for(var i=0;i<3;i++){try{var d=decodeURIComponent(p);if(d===p)break;p=d}catch(e){break}}
+  var m=p.match(/^\/watch(?:\.html)?#([a-z0-9-]+)\/?$/i);
+  if(m)location.replace('/watch#'+m[1].toLowerCase());
+})();
+</script>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0C0C0D;color:#F4F1EA;font:16px/1.5 system-ui,-apple-system,sans-serif;text-align:center;padding:24px}
+a{color:#F4F1EA}
+</style>
+</head>
+<body>
+<main>
+  <h1>Page not found</h1>
+  <p><a href="/">Back to all series</a></p>
+</main>
+</body>
+</html>

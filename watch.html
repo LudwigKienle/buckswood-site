@@ -557,7 +557,11 @@ dialog .sub{text-align:center;color:var(--ash);margin:8px auto 22px;max-width:46
       });
     });
   }else BW.membership().then(renderTier);
-  function fromHash(){var i=PLAYLIST.findIndex(function(e){return '#'+e.id===location.hash});return i}
+  // Links from apps that drop the "#" can use /watch?ep=<episode-id> instead.
+  function fromHash(){
+    var want=location.hash.slice(1)||new URLSearchParams(location.search).get('ep')||'';
+    return PLAYLIST.findIndex(function(e){return e.id===want});
+  }
   var start=fromHash();
   load(start<0?0:start,false);
   if(location.hash==='#premium')dlg.showModal();
