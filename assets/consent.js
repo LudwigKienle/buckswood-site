@@ -39,3 +39,13 @@ window.BWConsent = (function(){
   var s=document.createElement('script');s.src='/assets/meta-pixel.js';s.async=true;
   document.head.appendChild(s);
 })();
+
+// Vercel Web Analytics: cookieless page-view counting (no cookies, no
+// cross-site tracking, IP is not stored), loaded on every page without consent.
+// See Datenschutz section 3a.
+(function(){
+  if(window.va||location.hostname==='localhost')return;
+  window.va=function(){(window.vaq=window.vaq||[]).push(arguments)};
+  var s=document.createElement('script');s.src='/_vercel/insights/script.js';s.defer=true;
+  document.head.appendChild(s);
+})();
