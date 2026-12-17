@@ -208,7 +208,7 @@ dialog .sub{text-align:center;color:var(--ash);margin:8px auto 22px;max-width:46
     <div class="eps-head" id="episodes"><h3>Episodes</h3><span class="label" id="s-count"></span></div>
     <div class="epgrid" id="epgrid"></div>
     <div class="ad-slot" data-ad-slot="3007503253" aria-label="Advertisement"></div>
-    <div class="upsell"><p><b>Watch everything without ads.</b> Premium unlocks every episode and removes every ad for €4.99 a month. Cancel any time.</p><button class="btn btn-spot btn-sm" data-plans type="button">See Premium</button></div>
+    <div class="upsell"><p><b>Watch everything without ads.</b> Premium unlocks every episode and removes every ad from €3.33 a month.</p><button class="btn btn-spot btn-sm" data-plans type="button">See Premium</button></div>
     <div class="more"><h3>More series</h3><div class="rail" id="more"></div></div>
     <p class="legal-line"><a href="series/the-new-cleaner">The New Cleaner</a> · <a href="series/the-anniversary">The Anniversary</a> · <a href="series/the-worn-jacket">The Worn Jacket</a> · <a href="series/written-off">Written Off</a> · <a href="series/sisters-at-the-stove">Sisters at the Stove</a> · <a href="about">About</a> · <a href="/agb">AGB</a> · <a href="/widerruf">Widerruf</a> · <a href="/kuendigen">Verträge hier kündigen</a> · <a href="impressum">Impressum</a> · <a href="datenschutz">Datenschutz</a> · <button type="button" class="linkish" data-consent>Cookie settings</button></p>
   </div>
@@ -225,7 +225,7 @@ dialog .sub{text-align:center;color:var(--ash);margin:8px auto 22px;max-width:46
       <button class="btn" data-close type="button">Keep watching free</button>
     </div>
     <div class="plan premium">
-      <span class="label" style="color:var(--bucket)">Premium</span><h3>No ads</h3><span class="price">€4.99 / month · cancel anytime</span>
+      <span class="label" style="color:var(--bucket)">Premium</span><h3>No ads</h3><div class="plan-switch" id="plan-switch" hidden></div><span class="price" id="plan-price"><b class="amount">€4.99</b> <span class="per">/ month</span> · <span class="note">cancel anytime</span></span>
       <ul><li>No ads, ever</li><li>Every episode unlocked, no coins needed</li><li>Supports the next series</li></ul>
       <a class="btn btn-spot" id="buy" href="/premium">Go Premium</a>
     </div>
@@ -276,6 +276,7 @@ dialog .sub{text-align:center;color:var(--ash);margin:8px auto 22px;max-width:46
   buy.addEventListener('click',function(e){
     if(BW.canBuy()){e.preventDefault();BW.checkout(buy,document.getElementById('plan-msg'))}
   });
+  BW.planPicker(document.getElementById('plan-switch'),document.getElementById('plan-price'));
 
   // ---- elements ------------------------------------------------------------
   var stage=document.getElementById('stage'),video=document.getElementById('video'),adEl=document.getElementById('ad'),
@@ -361,7 +362,7 @@ dialog .sub{text-align:center;color:var(--ash);margin:8px auto 22px;max-width:46
     // Premium next to the packs: for anyone who watches a lot, the subscription is cheaper.
     var pm=document.createElement('button');pm.type='button';pm.className='pack prem';
     pm.innerHTML='<span>Premium<small>Every episode of every series, no ads. Cancel anytime.</small></span><span class="p">\u20ac4.99/mo</span>';
-    pm.addEventListener('click',function(){BW.checkout(pm,document.getElementById('coins-msg'))});
+    pm.addEventListener('click',function(){BW.checkout(pm,document.getElementById('coins-msg'),'month')});
     list.appendChild(pm);
     coinsDlg.showModal();
   }

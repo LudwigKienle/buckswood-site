@@ -7,6 +7,12 @@
 // (see api/_wallet.js, which has the same two numbers).
 window.BW = (function(){
   var FREE_EPS=3,EP_COINS=30;
+  // Premium plans. Yearly is shown as a monthly price; keep in step with the Stripe prices
+  // (api/_lib.js) and YEAR_LIST in api/_meta.js.
+  var PLANS={
+    month:{id:'month',label:'Monthly',price:'\u20ac4.99',per:'/ month',note:'cancel anytime',value:4.99},
+    year:{id:'year',label:'Yearly',price:'\u20ac3.33',per:'/ month',note:'\u20ac39.99 billed once a year',value:39.99,save:'Save 33%'}
+  };
   var PACKS=[{id:'c300',coins:300,price:'$2.99'},{id:'c800',coins:800,price:'$6.99',extra:'+15% bonus'},{id:'c1950',coins:1950,price:'$14.99',extra:'+30% bonus',best:true}];
   var series=[
     {id:'the-santa-suit',title:'The Santa Suit',rank:1,
@@ -200,7 +206,8 @@ window.BW = (function(){
   function keep(d){if(d&&typeof d.token==='string')write(SESSION,d.token);return d}
 
   // Premium and coins come from the server (/api/me checks Stripe).
-  var member={premium:false,checkout:false,coins:0,unlocked:[]},pending=null;
+  var pickers=[];function redraw(){pickers.forEach(function(f){f()})}
+  var member={premium:false,checkout:false,yearly:false,coins:0,unlocked:[]},pending=null,plan='year';
   function setWallet(d){if(typeof d.coins==='number')member.coins=d.coins;if(d.unlocked)member.unlocked=d.unlocked;if(d.coins!==undefined||d.member)member.member=member.member||!!d.member||typeof d.coins==='number'&&d.coins>0;announce()}
   // assets/account.js shows the balance in the header and listens for changes.
   function announce(){try{document.dispatchEvent(new CustomEvent('bw:member',{detail:member}))}catch(e){}}
@@ -209,7 +216,7 @@ window.BW = (function(){
       pending=fetch('/api/me',{credentials:'same-origin',headers:auth()})
         .then(function(r){return r.ok?r.json():{}}).then(keep)
         .catch(function(){return {}})
-        .then(function(d){member.premium=!!d.premium;member.checkout=!!d.checkout;member.member=!!d.member;member.email=d.email||'';setWallet(d);announce();return member});
+        .then(function(d){member.premium=!!d.premium;member.checkout=!!d.checkout;member.yearly=!!d.yearly;member.member=!!d.member;member.email=d.email||'';setWallet(d);announce();return member});
     }
     return pending;
   }
@@ -245,9 +252,33 @@ window.BW = (function(){
     membership:membership,
     isPremium:function(){return member.premium},
     canBuy:function(){return member.checkout},
-    checkout:function(btn,msg){
-      meta('InitiateCheckout',{value:4.99,currency:'EUR',content_ids:['premium-monthly'],content_type:'product',content_name:'Buckswood Premium',num_items:1});
-      return post('/api/checkout',msg,'Opening checkout…',btn);
+    // Premium checkout. plan: 'month' or 'year'; without it, the plan picked on the page.
+    checkout:function(btn,msg,which){
+      var p=PLANS[which||(member.yearly?plan:'month')]||PLANS.month;
+      if(p.id==='year'&&!member.yearly)p=PLANS.month;
+      meta('InitiateCheckout',{value:p.value,currency:'EUR',content_ids:['premium-'+p.id+'ly'],content_type:'product',content_name:p.id==='year'?'Buckswood Premium (yearly)':'Buckswood Premium',num_items:1});
+      return post('/api/checkout',msg,'Opening checkout…',btn,{plan:p.id});
+    },
+    plans:PLANS,
+    // Monthly/yearly switch inside a Premium card. el gets the buttons; price shows the
+    // chosen plan's monthly price (an element with .amount, .per and .note children).
+    // Stays hidden while the yearly plan is not on sale.
+    planPicker:function(el,price){
+      function draw(){
+        el.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.plan===plan?'true':'false')});
+        var p=PLANS[member.yearly?plan:'month'];
+        if(price){price.querySelector('.amount').textContent=p.price;price.querySelector('.per').textContent=p.per;price.querySelector('.note').textContent=p.note}
+      }
+      el.innerHTML='';el.className=(el.className.replace(/\s*plan-switch/,'')+' plan-switch').trim();el.setAttribute('role','group');el.setAttribute('aria-label','Billing');
+      ['month','year'].forEach(function(id){
+        var b=document.createElement('button');b.type='button';b.dataset.plan=id;b.textContent=PLANS[id].label;
+        if(PLANS[id].save){var t=document.createElement('span');t.className='save';t.textContent=PLANS[id].save;b.appendChild(t)}
+        b.addEventListener('click',function(){plan=id;redraw()});
+        el.appendChild(b);
+      });
+      pickers.push(draw);
+      el.hidden=true;draw();
+      membership().then(function(m){el.hidden=!m.yearly||m.premium;draw()});
     },
     // Meta Pixel events from the pages (no-op without consent).
     track:meta,

@@ -72,7 +72,7 @@ async function checkoutDone(id) {
   }
 }
 
-// Monthly Premium renewals: report each paid renewal to Meta as a Purchase, with the
+// Premium renewals (monthly or yearly): report each paid renewal to Meta as a Purchase, with the
 // invoice as event ID (Stripe may send an event twice; Meta drops the repeat).
 async function renewal(inv) {
   if (inv.billing_reason !== 'subscription_cycle' || !(inv.amount_paid > 0)) return;
@@ -89,5 +89,5 @@ async function renewal(inv) {
     customer_details: {address: {country: inv.customer_address?.country || first?.customer_details?.address?.country}},
     metadata: first?.metadata || {}
   };
-  await sendPurchase(s, [{name: 'Purchase', id: inv.id, value, currency, content_ids: ['premium-monthly'], content_name: 'Buckswood Premium renewal'}], inv.customer_email || '');
+  await sendPurchase(s, [{name: 'Purchase', id: inv.id, value, currency, content_ids: [first?.metadata?.plan === 'year' ? 'premium-yearly' : 'premium-monthly'], content_name: 'Buckswood Premium renewal'}], inv.customer_email || '');
 }
