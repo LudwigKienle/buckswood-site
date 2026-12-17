@@ -75,16 +75,22 @@ export async function sendBrowserEvent(request, e) {
   }]);
 }
 
+// List price of the yearly plan (keep in step with PLANS in assets/catalog.js).
+export const YEAR_LIST = 39.99;
+
 // What a finished checkout was, for the pixel and the Conversions API.
 export function purchaseEvents(s) {
   const value = Math.round(s.amount_total || 0) / 100;
   const currency = String(s.currency || 'eur').toUpperCase();
-  // Subscribe: predicted_ltv = 6 months; a 0 € start (promo code) still counts at the list price.
+  // Subscribe: predicted_ltv = 6 months (monthly) or 1.5 years (yearly); a 0 € start
+  // (promo code) still counts at the list price.
   if (s.mode === 'subscription') {
-    const base = {value, currency, content_ids: ['premium-monthly'], content_name: 'Buckswood Premium'};
+    const yearly = s.metadata?.plan === 'year';
+    const list = yearly ? YEAR_LIST : 4.99;
+    const base = {value, currency, content_ids: [yearly ? 'premium-yearly' : 'premium-monthly'], content_name: yearly ? 'Buckswood Premium (yearly)' : 'Buckswood Premium'};
     return [
       {name: 'Purchase', id: s.id, ...base},
-      {name: 'Subscribe', id: s.id + ':sub', predicted_ltv: Math.round((value > 0 ? value : 4.99) * 6 * 100) / 100, ...base}
+      {name: 'Subscribe', id: s.id + ':sub', predicted_ltv: Math.round((value > 0 ? value : list) * (yearly ? 1.5 : 6) * 100) / 100, ...base}
     ];
   }
   const coins = s.metadata?.coins || '';

@@ -3,6 +3,8 @@
 //   STRIPE_SECRET_KEY   sk_test_… while testing, sk_live_… for real payments
 //   STRIPE_PRICE_ID     price_… of the "Buckswood Premium" monthly price (test mode)
 //   STRIPE_LIVE_PRICE_ID optional; with an sk_live_ key the live price below is used by default
+//   STRIPE_YEAR_PRICE_ID      price_… of the yearly Premium price (test mode)
+//   STRIPE_LIVE_YEAR_PRICE_ID optional; overrides LIVE_YEAR_PRICE below
 //   SESSION_SECRET      long random string that signs the Premium cookie
 //   STRIPE_AUTOMATIC_TAX=1   optional, only once Stripe Tax is set up
 //   STRIPE_TOS_CONSENT=1     optional, required terms checkbox (needs terms URL in Stripe)
@@ -26,6 +28,16 @@ export function stripeMode() {
 }
 export function priceId() {
   return stripeMode() === 'live' ? (process.env.STRIPE_LIVE_PRICE_ID || LIVE_PRICE) : process.env.STRIPE_PRICE_ID;
+}
+// Yearly Premium (one year up front, shown on the pages as a monthly price). Without a
+// price (test mode with no STRIPE_YEAR_PRICE_ID) the pages show only the monthly plan
+// and /api/checkout refuses "year".
+const LIVE_YEAR_PRICE = 'price_1UndBUKnCkQOoj6czLzM7KOr'; // €39.99/year, created 17.12.2026
+export function yearPriceId() {
+  return stripeMode() === 'live' ? (process.env.STRIPE_LIVE_YEAR_PRICE_ID || LIVE_YEAR_PRICE) : (process.env.STRIPE_YEAR_PRICE_ID || '');
+}
+export function yearlyOn() {
+  return Boolean(yearPriceId());
 }
 
 export function configured() {

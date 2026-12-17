@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="google-adsense-account" content="ca-pub-2272299323344536">
 <title>Premium – Buckswood Studios</title>
-<meta name="description" content="Buckswood Premium: every microdrama episode without ads for €4.99 a month. Cancel anytime.">
+<meta name="description" content="Buckswood Premium: every microdrama episode without ads for €4.99 a month, or €3.33 a month billed yearly.">
 <meta name="theme-color" content="#0C0C0D">
 <link rel="canonical" href="https://www.buckswood.art/premium">
 <link rel="icon" type="image/png" href="/assets/mark.png">
@@ -29,6 +29,8 @@
 .prem h1{font-size:clamp(40px,6vw,64px);font-weight:700;letter-spacing:-.035em;line-height:1.02}
 .prem .lead{font-size:19px;color:var(--ash);margin:14px 0 0;max-width:46ch}
 .price{display:flex;align-items:baseline;gap:8px;margin-top:28px}
+.plan-switch{margin-top:28px}
+.plan-switch+.price{margin-top:14px}
 .price b{font-size:44px;font-weight:700;letter-spacing:-.03em}
 .price span{color:var(--ash)}
 .perks{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px}
@@ -72,11 +74,12 @@
     <span class="label" style="color:var(--bucket)">Premium</span>
     <h1>Every episode. No ads.</h1>
     <p class="lead">Watch every Buckswood microdrama without a single ad. You support the next series, and you can cancel any time.</p>
-    <div class="price"><b>€4.99</b><span>per month · cancel anytime</span></div>
+    <div class="plan-switch" id="plan-switch" hidden></div>
+    <div class="price" id="plan-price"><b class="amount">€4.99</b><span><span class="per">/ month</span> · <span class="note">cancel anytime</span></span></div>
     <ul class="perks">
       <li>No ads before any episode</li>
       <li>Every series, every new episode</li>
-      <li>Monthly, cancel in two clicks</li>
+      <li>Monthly or yearly, cancel online in two clicks</li>
     </ul>
 
     <div class="state" id="state" hidden></div>
@@ -139,6 +142,7 @@
       .then(function(){lb.disabled=false});
   });
   if(location.hash==='#login'){var le=document.getElementById('login-email');document.getElementById('login').scrollIntoView({block:'center'});setTimeout(function(){le.focus()},300)}
+  BW.planPicker(document.getElementById('plan-switch'),document.getElementById('plan-price'));
   var params=new URLSearchParams(location.search),sid=params.get('session_id'),login=params.get('login');
   if(login){
     history.replaceState(null,'','/premium');

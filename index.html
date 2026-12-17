@@ -196,7 +196,7 @@
     <div class="intro">
       <span class="label">Plans</span>
       <h2>Watch free, or watch without ads.</h2>
-      <p>The first three episodes of every series are free with a short ad. Later episodes cost 30 coins each (about $0.30). Premium unlocks every episode and takes the ads away for €4.99 a month, and you can cancel any time.</p>
+      <p>The first three episodes of every series are free with a short ad. Later episodes cost 30 coins each (about $0.30). Premium unlocks every episode and takes the ads away for €4.99 a month, or €3.33 a month when you pay for a year (€39.99).</p>
     </div>
     <div class="tiers">
       <div class="plan">
@@ -209,7 +209,7 @@
       <div class="plan premium">
         <span class="label" style="color:var(--bucket)">Premium</span>
         <h3>No ads</h3>
-        <span class="price">€4.99 / month · cancel anytime</span>
+        <div class="plan-switch" id="plan-switch" hidden></div><span class="price" id="plan-price"><b class="amount">€4.99</b> <span class="per">/ month</span> · <span class="note">cancel anytime</span></span>
         <ul><li>No ads, ever</li><li>Every episode unlocked, no coins needed</li><li>Supports the next series</li></ul>
         <a class="btn btn-spot" href="/premium" id="buy">Go Premium</a>
       </div>
@@ -291,6 +291,7 @@
     if(BW.canBuy()&&!BW.isPremium()){e.preventDefault();BW.checkout(buy,document.getElementById('plan-msg'))}
   });
   BW.membership().then(renderTier);
+  BW.planPicker(document.getElementById('plan-switch'),document.getElementById('plan-price'));
 
   // ---- featured banner
   var cur=0,timer=null,video=document.getElementById('f-video'),picker=document.getElementById('picker');
