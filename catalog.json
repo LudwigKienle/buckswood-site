@@ -156,9 +156,85 @@
    ]
   },
   {
+   "id": "the-coat-check",
+   "title": "The Coat Check",
+   "rank": 4,
+   "tags": [
+    "New Year",
+    "Hidden billionaire",
+    "Second chance romance"
+   ],
+   "hook": "They dumped her purse in front of 300 guests and called her a thief. She owns the theater.",
+   "logline": "Since 1974 Margaret \"Maggie\" Ellery has taken the coats at the Ellery Theatre in Manhattan. The theater carries her name, but nobody in the building knows why: her late husband left it to her, she holds it through a trust and still works the coat check where they met. The new director, Preston Vail, wants to sell the house behind the trust's back to an investor who plans to turn it into a nightclub. At the New Year's Eve gala the investor's diamond bracelet goes missing, and Preston points at the old coat check lady. Only Henry, the pianist in the foyer who brings her tea every night, stands by her. A New Year's story of hidden wealth, a public accusation and karma at midnight.",
+   "cover": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/3e032c57-2bef-48b4-affd-a5fae9838f6a.jpg",
+   "loop": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/50d5f38b-96c8-4d01-b49c-d7e6119b2a07.mp4",
+   "episodes": [
+    {
+     "id": "the-coat-check-1",
+     "n": 1,
+     "title": "They searched the old coat check lady. She owns the theater.",
+     "length": "2:00",
+     "date": "2026-12-17",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/3e032c57-2bef-48b4-affd-a5fae9838f6a.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/a834d6d2-4297-4130-ad91-92c2987740ab.mp4"
+    },
+    {
+     "id": "the-coat-check-2",
+     "n": 2,
+     "title": "\"You're furniture, Margaret.\" He didn't know she owned the theater.",
+     "length": "2:00",
+     "date": "2026-12-17",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/d40b8af8-d7d1-40ca-92cd-1ee39d2ccfb0.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/a0ab9985-2dae-4a8c-aedf-87de042b1c5e.mp4"
+    },
+    {
+     "id": "the-coat-check-3",
+     "n": 3,
+     "title": "They marched her out at 11 PM. Midnight is hers.",
+     "length": "2:00",
+     "date": "2026-12-17",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/3d1a2084-8682-4c32-9525-4123864172c7.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/208e88c4-c029-4cc4-96ba-f4ab4e57bfd8.mp4"
+    },
+    {
+     "id": "the-coat-check-4",
+     "n": 4,
+     "title": "She kept the dress for 52 years.",
+     "length": "2:00",
+     "date": "2026-12-17",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/749f8bc4-13f8-4453-95fd-e28259325a0a.jpg",
+     "locked": true
+    },
+    {
+     "id": "the-coat-check-5",
+     "n": 5,
+     "title": "They laughed at her. Then the clock hit midnight.",
+     "length": "2:00",
+     "date": "2026-12-17",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/ac03c4b7-8cc7-48e0-b18c-7ae2fded0660.jpg",
+     "locked": true
+    },
+    {
+     "id": "the-coat-check-6",
+     "n": 6,
+     "title": "She owned it all along. Tonight she chose love.",
+     "length": "2:00",
+     "date": "2026-12-17",
+     "isNew": true,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/fc003121-8363-4d8b-9723-f86871af33b7.jpg",
+     "locked": true
+    }
+   ]
+  },
+  {
    "id": "the-emergency-date",
    "title": "The Emergency Date",
-   "rank": 4,
+   "rank": 5,
    "tags": [
     "Hidden billionaire",
     "Romance",
@@ -310,7 +386,7 @@
   {
    "id": "the-shoe-shine",
    "title": "The Shoe Shine",
-   "rank": 5,
+   "rank": 6,
    "tags": [
     "Hidden billionaire",
     "Cinderella",
@@ -386,7 +462,7 @@
   {
    "id": "the-homecoming",
    "title": "The Homecoming",
-   "rank": 6,
+   "rank": 7,
    "tags": [
     "Hidden billionaire",
     "Soldier",
@@ -462,7 +538,7 @@
   {
    "id": "the-name-tag",
    "title": "The Name Tag",
-   "rank": 7,
+   "rank": 8,
    "tags": [
     "Undercover boss",
     "Workplace",
@@ -538,7 +614,7 @@
   {
    "id": "the-red-dress",
    "title": "The Red Dress",
-   "rank": 8,
+   "rank": 9,
    "tags": [
     "Mafia",
     "Revenge",
@@ -614,7 +690,7 @@
   {
    "id": "the-last-signature",
    "title": "The Last Signature",
-   "rank": 9,
+   "rank": 10,
    "tags": [
     "Divorce",
     "Revenge",
@@ -690,7 +766,7 @@
   {
    "id": "ask-me-in",
    "title": "Ask Me In",
-   "rank": 10,
+   "rank": 11,
    "tags": [
     "Romance",
     "Supernatural",
@@ -766,7 +842,7 @@
   {
    "id": "the-new-cleaner",
    "title": "The New Cleaner",
-   "rank": 11,
+   "rank": 12,
    "tags": [
     "Hidden identity",
     "Revenge",
@@ -812,7 +888,7 @@
   {
    "id": "the-anniversary",
    "title": "The Anniversary",
-   "rank": 12,
+   "rank": 13,
    "tags": [
     "Betrayal",
     "Divorce",
@@ -838,7 +914,7 @@
   {
    "id": "the-worn-jacket",
    "title": "The Worn Jacket",
-   "rank": 13,
+   "rank": 14,
    "tags": [
     "Hidden millionaire",
     "Respect",
@@ -864,7 +940,7 @@
   {
    "id": "written-off",
    "title": "Written Off",
-   "rank": 14,
+   "rank": 15,
    "tags": [
     "Ageism",
     "Hidden investor",
@@ -890,7 +966,7 @@
   {
    "id": "sisters-at-the-stove",
    "title": "Sisters at the Stove",
-   "rank": 15,
+   "rank": 16,
    "tags": [
     "Family secrets",
     "Sisters",
@@ -916,7 +992,7 @@
   {
    "id": "the-wedding-bill",
    "title": "The Wedding Bill",
-   "rank": 16,
+   "rank": 17,
    "tags": [
     "Family",
     "Wedding",
@@ -942,7 +1018,7 @@
   {
    "id": "the-night-nurse",
    "title": "The Night Nurse",
-   "rank": 17,
+   "rank": 18,
    "tags": [
     "Hidden identity",
     "Hospital",
@@ -968,7 +1044,7 @@
   {
    "id": "the-reunion",
    "title": "The Reunion",
-   "rank": 18,
+   "rank": 19,
    "tags": [
     "Hidden identity",
     "Revenge",
