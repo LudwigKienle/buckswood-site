@@ -281,8 +281,28 @@
      "title": "They missed one tree.",
      "length": "2:00",
      "date": "2026-12-17",
-     "isNew": true,
+     "isNew": false,
      "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/eb78de38-64e9-4346-87f2-14754976984b.jpg",
+     "locked": true
+    },
+    {
+     "id": "the-tree-guy-5",
+     "n": 5,
+     "title": "They called security on the tree guy. He owns the land.",
+     "length": "2:00",
+     "date": "2026-12-17",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/91c3ce89-0a23-48e3-b81c-9cf99db09d8d.jpg",
+     "locked": true
+    },
+    {
+     "id": "the-tree-guy-6",
+     "n": 6,
+     "title": "His son wanted the deed. He got a job on the lot.",
+     "length": "2:00",
+     "date": "2026-12-17",
+     "isNew": true,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/8b9f5b41-e720-45ab-b4d4-0a56ee91d035.jpg",
      "locked": true
     }
    ]
