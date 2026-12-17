@@ -1,7 +1,7 @@
 {
  "freeEpisodes": 3,
  "episodeCoins": 30,
- "updated": "2026-12-16",
+ "updated": "2026-12-17",
  "series": [
   {
    "id": "the-santa-suit",
@@ -158,7 +158,7 @@
   {
    "id": "the-emergency-date",
    "title": "The Emergency Date",
-   "rank": 3,
+   "rank": 4,
    "tags": [
     "Hidden billionaire",
     "Romance",
@@ -232,9 +232,65 @@
    ]
   },
   {
+   "id": "the-tree-guy",
+   "title": "The Tree Guy",
+   "rank": 3,
+   "tags": [
+    "Christmas",
+    "Hidden billionaire",
+    "Family"
+   ],
+   "hook": "His son introduced him as \"the tree guy\" and tipped him twenty dollars. He owns the whole block.",
+   "logline": "Since 1979 Amos Lindgren has sold Christmas trees on the same Manhattan street corner. With the money from those trees he bought the first building, and today a family trust in his name owns the whole block. Nobody knows, not even his son Craig, who is ashamed of his poor old father. Craig works for the developer who needs exactly that corner for a luxury tower. When Amos carries a tree up to his son's penthouse a week before Christmas, with the deed to the building in his coat pocket as a gift, Craig introduces him to his guests as \"the tree guy.\" Only Nell, the night nurse who brings him coffee every morning, sees who he really is. A Christmas story of a hidden billionaire, family betrayal and karma.",
+   "cover": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/131de386-a81d-4ae0-874a-6520370033b9.jpg",
+   "loop": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/a0cf285e-c359-4d16-b41b-b71dc8ca3c26.mp4",
+   "episodes": [
+    {
+     "id": "the-tree-guy-1",
+     "n": 1,
+     "title": "His son called him \"the tree guy.\" He owns the building.",
+     "length": "2:00",
+     "date": "2026-12-17",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/131de386-a81d-4ae0-874a-6520370033b9.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/9c23413c-d36d-4b85-a05d-31c7e68174f8.mp4"
+    },
+    {
+     "id": "the-tree-guy-2",
+     "n": 2,
+     "title": "His son handed him a power of attorney. The night nurse read it.",
+     "length": "2:00",
+     "date": "2026-12-17",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/011dbca8-1228-41c7-929a-707178d6c304.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/aee0b454-95b6-4f66-80dd-fa3de776dffa.mp4"
+    },
+    {
+     "id": "the-tree-guy-3",
+     "n": 3,
+     "title": "They bulldozed his Christmas trees. He owns the land.",
+     "length": "2:00",
+     "date": "2026-12-17",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/20d24be6-0b1a-4576-8b8a-a01fa493f202.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/1a587780-917a-455e-bcdb-11629035997a.mp4"
+    },
+    {
+     "id": "the-tree-guy-4",
+     "n": 4,
+     "title": "They missed one tree.",
+     "length": "2:00",
+     "date": "2026-12-17",
+     "isNew": true,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/eb78de38-64e9-4346-87f2-14754976984b.jpg",
+     "locked": true
+    }
+   ]
+  },
+  {
    "id": "the-shoe-shine",
    "title": "The Shoe Shine",
-   "rank": 4,
+   "rank": 5,
    "tags": [
     "Hidden billionaire",
     "Cinderella",
@@ -310,7 +366,7 @@
   {
    "id": "the-homecoming",
    "title": "The Homecoming",
-   "rank": 5,
+   "rank": 6,
    "tags": [
     "Hidden billionaire",
     "Soldier",
@@ -386,7 +442,7 @@
   {
    "id": "the-name-tag",
    "title": "The Name Tag",
-   "rank": 6,
+   "rank": 7,
    "tags": [
     "Undercover boss",
     "Workplace",
@@ -462,7 +518,7 @@
   {
    "id": "the-red-dress",
    "title": "The Red Dress",
-   "rank": 7,
+   "rank": 8,
    "tags": [
     "Mafia",
     "Revenge",
@@ -538,7 +594,7 @@
   {
    "id": "the-last-signature",
    "title": "The Last Signature",
-   "rank": 8,
+   "rank": 9,
    "tags": [
     "Divorce",
     "Revenge",
@@ -614,7 +670,7 @@
   {
    "id": "ask-me-in",
    "title": "Ask Me In",
-   "rank": 9,
+   "rank": 10,
    "tags": [
     "Romance",
     "Supernatural",
@@ -690,7 +746,7 @@
   {
    "id": "the-new-cleaner",
    "title": "The New Cleaner",
-   "rank": 10,
+   "rank": 11,
    "tags": [
     "Hidden identity",
     "Revenge",
@@ -736,7 +792,7 @@
   {
    "id": "the-anniversary",
    "title": "The Anniversary",
-   "rank": 11,
+   "rank": 12,
    "tags": [
     "Betrayal",
     "Divorce",
@@ -762,7 +818,7 @@
   {
    "id": "the-worn-jacket",
    "title": "The Worn Jacket",
-   "rank": 12,
+   "rank": 13,
    "tags": [
     "Hidden millionaire",
     "Respect",
@@ -788,7 +844,7 @@
   {
    "id": "written-off",
    "title": "Written Off",
-   "rank": 13,
+   "rank": 14,
    "tags": [
     "Ageism",
     "Hidden investor",
@@ -814,7 +870,7 @@
   {
    "id": "sisters-at-the-stove",
    "title": "Sisters at the Stove",
-   "rank": 14,
+   "rank": 15,
    "tags": [
     "Family secrets",
     "Sisters",
@@ -840,7 +896,7 @@
   {
    "id": "the-wedding-bill",
    "title": "The Wedding Bill",
-   "rank": 15,
+   "rank": 16,
    "tags": [
     "Family",
     "Wedding",
@@ -866,7 +922,7 @@
   {
    "id": "the-night-nurse",
    "title": "The Night Nurse",
-   "rank": 16,
+   "rank": 17,
    "tags": [
     "Hidden identity",
     "Hospital",
@@ -892,7 +948,7 @@
   {
    "id": "the-reunion",
    "title": "The Reunion",
-   "rank": 17,
+   "rank": 18,
    "tags": [
     "Hidden identity",
     "Revenge",
