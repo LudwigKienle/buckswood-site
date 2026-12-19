@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="google-adsense-account" content="ca-pub-2272299323344536">
+<title>Apps – Buckswood Studios</title>
+<meta name="description" content="Buckswood on your Mac, iPhone and Android phone. Included with Premium.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0C0C0D">
+<link rel="canonical" href="https://www.buckswood.art/apps">
+<link rel="icon" type="image/png" href="/assets/mark.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Buckswood">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/consent.css">
+<link rel="stylesheet" href="/assets/platform.css">
+<style>
+.apps{max-width:720px;padding-block:64px 24px}
+.apps h1{font-size:clamp(40px,6vw,64px);font-weight:700;letter-spacing:-.035em;line-height:1.02}
+.apps .lead{font-size:19px;color:var(--ash);margin:14px 0 0;max-width:46ch}
+.cards{display:grid;gap:14px;margin-top:32px}
+.card{border:1px solid var(--grain);border-radius:18px;padding:20px 22px;background:var(--film)}
+.card h2{font-size:22px;font-weight:700;letter-spacing:-.02em;margin:0}
+.card p{margin:8px 0 0;color:var(--ash)}
+.card ol{margin:12px 0 0;padding-left:20px;display:grid;gap:6px;color:var(--paper)}
+.card .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.state{margin-top:28px;border-radius:18px;padding:20px 22px;background:var(--film);border:1px solid var(--bucket)}
+.state h2{font-size:22px;font-weight:700;letter-spacing:-.02em;margin:0}
+.state p{margin:8px 0 0;color:var(--ash)}
+.state .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.note{color:var(--bucket);margin-top:14px;min-height:1.4em}
+.small{font-size:14px;color:var(--ash);margin-top:28px;max-width:60ch}
+.small a{color:var(--paper)}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="shell">
+    <a class="brand" href="/"><img src="/assets/mark.png" alt=""><span>BUCKSWOOD</span></a>
+    <nav class="tabs" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/#all">Series</a>
+      <a href="/#plans">Plans</a>
+      <a href="/about">About</a>
+      <a href="/account">Account</a>
+    </nav>
+    <div class="end"><a class="btn btn-spot btn-sm" href="/watch">Watch now</a></div>
+  </div>
+</header>
+
+<main class="shell">
+  <section class="apps">
+    <span class="label" style="color:var(--bucket)">Premium</span>
+    <h1>Buckswood apps</h1>
+    <p class="lead">Watch every series on your Mac, iPhone, iPad or Android phone. The apps are included with Premium.</p>
+    <p class="note" id="note" role="status"></p>
+
+    <div class="state" id="locked" hidden>
+      <h2>Included with Premium</h2>
+      <p>Go Premium to get the Mac app and the phone app. Already a member? Sign in with the email you paid with.</p>
+      <div class="acts"><a class="btn btn-spot" href="/premium">Go Premium</a><a class="btn" href="/account">Sign in</a></div>
+    </div>
+
+    <div class="cards" id="cards" hidden>
+      <article class="card" id="mac">
+        <h2>Mac</h2>
+        <p>The Buckswood app for macOS. Download it, open the file and drag Buckswood into your Applications folder.</p>
+        <div class="acts"><a class="btn btn-spot" href="/api/mac-download" id="mac-btn">Download for Mac</a></div>
+        <p style="font-size:14px">For Macs with Apple silicon or Intel, macOS 12 or later. Signed and checked by Apple.</p>
+      </article>
+      <article class="card" id="ios">
+        <h2>iPhone and iPad</h2>
+        <p>Add Buckswood to your Home Screen. It opens full screen like an app and keeps you signed in.</p>
+        <ol>
+          <li>Open <b>buckswood.art</b> in Safari.</li>
+          <li>Tap the Share button (the square with the arrow).</li>
+          <li>Tap <b>Add to Home Screen</b>, then <b>Add</b>.</li>
+          <li>Open Buckswood from your Home Screen and sign in once with your email.</li>
+        </ol>
+      </article>
+      <article class="card" id="android">
+        <h2>Android</h2>
+        <p>Install Buckswood from Chrome. It opens full screen like an app and keeps you signed in.</p>
+        <div class="acts"><button class="btn btn-spot" type="button" id="install-btn" hidden>Install Buckswood</button></div>
+        <ol>
+          <li>Open <b>buckswood.art</b> in Chrome.</li>
+          <li>Tap the menu (three dots) and choose <b>Install app</b> or <b>Add to Home screen</b>.</li>
+          <li>Open Buckswood from your Home screen and sign in once with your email.</li>
+        </ol>
+      </article>
+    </div>
+    <p class="small">The installed app signs in separately from your browser. Enter the email you paid with and we send you a 6-character code. Questions? <a href="mailto:support@buckswood.art">support@buckswood.art</a></p>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="shell">
+    <div>
+      <a class="brand" href="/"><img src="/assets/mark.png" alt=""><span>BUCKSWOOD</span></a>
+      <p>Original microdramas made with AI by Buckswood Studios. All characters and stories are fictional.</p>
+    </div>
+    <nav aria-label="Legal">
+      <a href="/premium">Premium</a>
+      <a href="/agb">AGB</a>
+      <a href="/widerruf">Widerruf</a>
+      <a href="/kuendigen">Verträge hier kündigen</a>
+      <a href="/impressum">Impressum</a>
+      <a href="/datenschutz">Datenschutz</a>
+      <button type="button" class="linkish" data-consent>Cookie settings</button>
+    </nav>
+  </div>
+</footer>
+<script src="/assets/consent.js"></script>
+<script src="/assets/catalog.js"></script>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var q=new URLSearchParams(location.search);
+  if(q.get('soon')==='mac')$('note').textContent='The Mac app is almost ready. Please check back in a few days.';
+  if(q.get('locked')||q.get('soon'))history.replaceState(null,'','/apps');
+  var deferred=null;
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;$('install-btn').hidden=false});
+  $('install-btn').addEventListener('click',function(){
+    if(!deferred)return;deferred.prompt();
+    deferred.userChoice.then(function(){deferred=null;$('install-btn').hidden=true});
+  });
+  BW.membership(true).then(function(m){
+    if(m.premium){$('cards').hidden=false;return}
+    $('locked').hidden=false;
+  },function(){$('locked').hidden=false});
+})();
+</script>
+</body>
+</html>
