@@ -10,6 +10,12 @@
 <meta name="theme-color" content="#0C0C0D">
 <link rel="canonical" href="https://www.buckswood.art/account">
 <link rel="icon" type="image/png" href="/assets/mark.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Buckswood">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/consent.css">
 <link rel="stylesheet" href="/assets/platform.css">
@@ -92,6 +98,7 @@ h2.sec{font-size:20px;font-weight:700;letter-spacing:-.02em;margin:36px 0 0}
       </div>
       <div class="acts">
         <a class="btn btn-spot" href="/watch" id="watch">Keep watching</a>
+        <a class="btn" href="/apps" id="apps" hidden>Get the apps</a>
         <button class="btn" type="button" id="manage" hidden>Manage subscription</button>
         <a class="btn" href="/premium" id="go-premium">Go Premium</a>
       </div>
@@ -109,6 +116,7 @@ h2.sec{font-size:20px;font-weight:700;letter-spacing:-.02em;margin:36px 0 0}
       <p>Enter the email you paid with. We send you a link that brings your coins, episodes and Premium to this browser. No password needed.</p>
       <form id="login-form"><input type="email" id="login-email" name="email" autocomplete="email" placeholder="you@example.com" required aria-label="Email"><button class="btn" type="submit" id="login-btn">Send sign-in link</button></form>
       <p class="msg" id="login-msg" role="status"></p>
+      <form id="code-form" hidden><input type="text" id="login-code" inputmode="text" autocapitalize="characters" autocomplete="one-time-code" maxlength="7" placeholder="6-character code" aria-label="Code" required><button class="btn" type="submit" id="code-btn">Sign in</button></form>
     </section>
   </section>
 </main>
@@ -138,6 +146,31 @@ h2.sec{font-size:20px;font-weight:700;letter-spacing:-.02em;margin:36px 0 0}
   var $=function(id){return document.getElementById(id)};
   function show(title,text){var s=$('state');s.hidden=false;s.className='state';s.innerHTML='<h2></h2><p></p>';s.querySelector('h2').textContent=title;s.querySelector('p').textContent=text}
   var lf=$('login-form'),lm=$('login-msg'),lb=$('login-btn');
+  // Installed on the Home Screen (iPhone/Android): a link in the email would open the
+  // browser, not this app. Sign in with a code instead (same flow as the phone apps).
+  var standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+  if(standalone){
+    var challenge='';
+    document.querySelector('#login p').textContent='Enter the email you paid with. We send you a 6-character code. No password needed.';
+    lb.textContent='Send code';
+    lf.addEventListener('submit',function(e){
+      e.preventDefault();e.stopImmediatePropagation();lb.disabled=true;lm.textContent='Sending…';
+      fetch('/api/app-login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:$('login-email').value})})
+        .then(function(r){return r.json()}).then(function(d){
+          lm.textContent=d.message||d.error||'Please try again.';
+          if(d.challenge){challenge=d.challenge;$('code-form').hidden=false;$('login-code').focus()}
+        }).catch(function(){lm.textContent='Could not send the code. Please try again.'})
+        .then(function(){lb.disabled=false});
+    },true);
+    $('code-form').addEventListener('submit',function(e){
+      e.preventDefault();var b=$('code-btn');b.disabled=true;
+      fetch('/api/app-login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({challenge:challenge,code:$('login-code').value})})
+        .then(function(r){return r.json()}).then(function(d){
+          if(d.token){location.href='/account?login=ok#s='+encodeURIComponent(d.token);return}
+          lm.textContent=d.error||'Please try again.';b.disabled=false;
+        }).catch(function(){lm.textContent='That did not work. Please try again.';b.disabled=false});
+    });
+  }
   lf.addEventListener('submit',function(e){
     e.preventDefault();lb.disabled=true;lm.textContent='Sending…';
     BW.track('Lead',{content_name:'Sign-in link'});
@@ -158,7 +191,7 @@ h2.sec{font-size:20px;font-weight:700;letter-spacing:-.02em;margin:36px 0 0}
     if(m.email)$('who').textContent='Signed in as '+m.email;
     $('coins').textContent=m.coins;
     $('plan').textContent=m.premium?'Premium':'Free';
-    if(m.premium){$('manage').hidden=false;$('go-premium').hidden=true}
+    if(m.premium){$('manage').hidden=false;$('apps').hidden=false;$('go-premium').hidden=true}
     $('manage').addEventListener('click',function(){BW.portal($('msg'))});
     var list=$('eps');
     m.unlocked.forEach(function(id){
