@@ -530,10 +530,25 @@ dialog .sub{text-align:center;color:var(--ash);margin:8px auto 22px;max-width:46
     if(Math.abs(dy)>70)load(cur+(dy<0?1:-1),started);
   },{passive:true});
 
-  // share: copy this episode's link
+  // share: the system share sheet where there is one (Safari on Mac/iPhone, Android),
+  // otherwise copy the link. Links use ?ep= because Instagram and others break "#".
+  function copyLink(url){
+    function fallback(){
+      var t=document.createElement('textarea');t.value=url;t.setAttribute('readonly','');
+      t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();
+      var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+      t.remove();toast(ok?'Link copied':url);
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(function(){toast('Link copied')},fallback);
+    else fallback();
+  }
   document.getElementById('share').addEventListener('click',function(){
-    var url=location.href.split('#')[0]+'#'+PLAYLIST[cur].id;
-    try{navigator.clipboard.writeText(url).then(function(){toast('Link copied')},function(){toast(url)})}catch(e){toast(url)}
+    var e=PLAYLIST[cur],url=location.origin+'/watch?ep='+encodeURIComponent(e.id);
+    var data={title:e.series.title+' – Episode '+e.n,text:e.series.hook||e.series.title,url:url};
+    if(navigator.share&&(!navigator.canShare||navigator.canShare(data))){
+      if(!video.paused)video.pause();
+      navigator.share(data).catch(function(err){if(!err||err.name!=='AbortError')copyLink(url)});
+    }else copyLink(url);
   });
 
   // ---- plans dialog ----------------------------------------------------------
