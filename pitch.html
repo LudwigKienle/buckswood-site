@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buckswood Studios · Pitch</title>
+<meta name="description" content="Buckswood Studios: an AI-driven entertainment studio for original microdramas. Story, traction, business model and vision.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0C0C0D">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.buckswood.art/pitch">
+<meta property="og:title" content="Buckswood Studios · Pitch">
+<meta property="og:description" content="From zero to 471k followers in under three weeks. Original microdramas, made with AI.">
+<meta property="og:image" content="https://www.buckswood.art/assets/microdramas/banner.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/mark.png">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<style>
+:root{
+  --void:#0C0C0D; --surface:#151517; --raise:#1C1C1F; --line:#26262A;
+  --body:#D9D6D0; --bright:#EDEAE4; --muted:#8E8B86; --gold:#F2BE22; --gold-2:#C99A12;
+  --sans:-apple-system,"SF Pro Text",BlinkMacSystemFont,"Inter","Helvetica Neue",Arial,sans-serif;
+  --display:-apple-system,"SF Pro Display",BlinkMacSystemFont,"Inter","Helvetica Neue",Arial,sans-serif;
+  --mark:"Cormorant Garamond",Georgia,serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-snap-type:y proximity;scroll-behavior:smooth}
+body{margin:0;background:var(--void);color:var(--body);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img,video{display:block;max-width:100%}
+h1,h2,h3{font-family:var(--display);color:var(--bright);font-weight:700;letter-spacing:-.03em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,64px)}
+h3{font-size:22px;letter-spacing:-.01em;line-height:1.2}
+p{margin:0}
+.wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 28px}
+
+/* top bar */
+.bar{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;justify-content:space-between;height:60px;padding:0 24px;background:linear-gradient(180deg,rgba(12,12,13,.92),rgba(12,12,13,0))}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{height:30px;width:auto}
+.brand span{font-family:var(--mark);font-weight:600;font-size:19px;letter-spacing:.2em;color:var(--bright)}
+.bar .chap{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+.bar .chap b{color:var(--gold);font-weight:500;margin-right:8px}
+.progress{position:fixed;top:0;left:0;height:2px;background:var(--gold);z-index:31;width:0;transition:width .2s}
+
+/* side dots */
+.dots{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:30;display:flex;flex-direction:column;gap:12px}
+.dots a{width:9px;height:9px;border-radius:50%;background:var(--line);display:block;position:relative;transition:background .2s,transform .2s}
+.dots a.on{background:var(--gold);transform:scale(1.3)}
+.dots a span{position:absolute;right:20px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:12px;color:var(--bright);background:var(--raise);border:1px solid var(--line);padding:4px 10px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .15s}
+.dots a:hover span{opacity:1}
+
+/* slides */
+.slide{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:96px 0 72px;scroll-snap-align:start;position:relative;border-bottom:1px solid var(--line)}
+.slide.alt{background:var(--surface)}
+.eyebrow{font-size:12.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:18px}
+.eyebrow i{font-style:normal;color:var(--muted);margin-right:12px}
+.lead{font-size:clamp(18px,1.8vw,22px);color:var(--body);max-width:760px;margin-top:22px}
+.muted{color:var(--muted)}
+.asof{margin-top:26px;font-size:13px;color:var(--muted)}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:24px 22px}
+.slide.alt .card{background:var(--void)}
+.card h3{margin-bottom:8px}
+.card p{color:var(--muted);font-size:15.5px}
+.card .tag{display:inline-block;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(242,190,34,.35);border-radius:999px;padding:3px 10px;margin-bottom:14px}
+.card .tag.next{color:var(--muted);border-color:var(--line)}
+.mt{margin-top:48px}
+
+/* cover */
+.cover{padding:0;overflow:hidden;border-bottom:1px solid var(--line)}
+.cover .strips{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,1fr);gap:3px;background:#000}
+.cover .strips img,.cover .strips video{width:100%;height:100%;object-fit:cover;filter:saturate(.8)}
+.cover::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(12,12,13,.55) 0%,rgba(12,12,13,.84) 62%,rgba(12,12,13,.96) 100%)}
+.cover .wrap{position:relative;z-index:1;text-align:center;padding:120px 28px}
+.cover h1{font-family:var(--mark);font-weight:500;font-size:clamp(46px,9vw,118px);letter-spacing:.08em}
+.cover .rule{width:min(420px,60vw);height:2px;background:var(--gold);margin:22px auto 18px}
+.cover .claim{letter-spacing:.42em;color:var(--gold);font-weight:500;font-size:clamp(12px,1.5vw,18px)}
+.cover .lead{margin:28px auto 0;text-align:center}
+.links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:34px}
+.btn{display:inline-flex;align-items:center;gap:9px;border-radius:999px;padding:12px 22px;font:inherit;font-size:15px;font-weight:500;text-decoration:none;border:1.5px solid var(--gold);color:var(--gold);background:none;cursor:pointer;transition:background .15s,color .15s}
+.btn:hover,.btn.primary{background:var(--gold);color:var(--void)}
+.btn.primary:hover{background:#FFD24A}
+.btn svg{width:17px;height:17px}
+.scrollhint{margin-top:56px;font-size:13px;color:var(--muted);letter-spacing:.2em;text-transform:uppercase}
+
+/* team */
+.person{display:flex;flex-direction:column}
+.person .role{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:4px 0 12px}
+
+/* posters */
+.posters{display:flex;gap:12px;overflow-x:auto;padding:4px 0 14px;margin-top:40px;scrollbar-width:thin}
+.posters a{flex:0 0 132px;text-decoration:none}
+.posters img{width:132px;aspect-ratio:9/16;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:#000}
+.posters span{display:block;font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.3}
+
+/* timeline */
+.tl{position:relative;margin-top:48px;display:grid;gap:0}
+.tl::before{content:"";position:absolute;left:118px;top:8px;bottom:8px;width:1px;background:var(--line)}
+.tl .row{display:grid;grid-template-columns:100px 1fr;gap:38px;padding:14px 0;position:relative}
+.tl .row::before{content:"";position:absolute;left:113px;top:22px;width:11px;height:11px;border-radius:50%;background:var(--void);border:2px solid var(--gold)}
+.tl .row:last-child::before{background:var(--gold)}
+.tl .date{font-size:14px;color:var(--gold);font-weight:500;padding-top:2px;text-align:right}
+.tl h3{font-size:20px;margin-bottom:4px}
+.tl p{color:var(--muted);font-size:15.5px;max-width:720px}
+
+/* kpis */
+.kpi b{display:block;font-family:var(--display);font-weight:700;font-size:clamp(40px,5vw,66px);letter-spacing:-.04em;color:var(--gold);line-height:1}
+.kpi span{display:block;margin-top:10px;color:var(--bright);font-size:16px}
+.kpi small{display:block;margin-top:4px;color:var(--muted);font-size:13.5px}
+.kpi.rev b{font-size:clamp(32px,3.6vw,48px)}
+.kpi.rev b+b{margin-top:6px}
+.kpi.sm b{font-size:clamp(30px,3.4vw,44px)}
+.bars{display:grid;gap:14px;margin-top:18px}
+.bars .b{display:grid;grid-template-columns:110px 1fr 46px;gap:14px;align-items:center;font-size:15px}
+.bars .t{height:10px;border-radius:6px;background:var(--line);overflow:hidden}
+.bars .t i{display:block;height:100%;background:var(--gold);border-radius:6px}
+.bars .n{text-align:right;color:var(--bright);font-variant-numeric:tabular-nums}
+
+/* funnel */
+.funnel{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:22px;counter-reset:f}
+.funnel div{padding:20px 22px;border:1px solid var(--line);border-right:0;background:var(--raise)}
+.funnel div:first-child{border-radius:14px 0 0 14px}
+.funnel div:last-child{border-right:1px solid var(--line);border-radius:0 14px 14px 0}
+.funnel div::before{counter-increment:f;content:"0" counter(f);display:block;color:var(--gold);font-family:var(--display);font-size:22px;font-weight:700;margin-bottom:6px}
+.funnel h3{font-size:18px;margin-bottom:4px}
+.funnel p{color:var(--muted);font-size:14.5px}
+
+/* milestones */
+.ms{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.ms li{padding:14px 18px 14px 46px;border:1px solid var(--line);border-radius:12px;position:relative;background:var(--raise)}
+.ms li::before{content:"";position:absolute;left:18px;top:50%;width:12px;height:12px;margin-top:-6px;border:2px solid var(--gold);border-radius:3px}
+
+/* vision */
+.vision-lead{font-size:clamp(28px,3.6vw,46px);font-family:var(--display);font-weight:700;letter-spacing:-.03em;color:var(--bright);line-height:1.12;max-width:980px}
+.vision-lead em{font-style:normal;color:var(--gold)}
+
+/* private */
+.lock{max-width:520px;margin:40px 0 0;display:flex;gap:10px;flex-wrap:wrap}
+.lock input{flex:1;min-width:220px;background:var(--void);border:1.5px solid var(--line);border-radius:999px;padding:12px 20px;color:var(--bright);font:inherit;font-size:15px}
+.lock input:focus{outline:none;border-color:var(--gold)}
+.lock .err{width:100%;color:#F08A7A;font-size:14px;min-height:20px}
+.priv h3.sec{font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-weight:500;margin:46px 0 16px}
+.table{width:100%;border-collapse:collapse;font-size:15px}
+.table th{text-align:left;font-weight:500;color:var(--muted);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;padding:0 12px 10px 0;border-bottom:1px solid var(--line)}
+.table td{padding:14px 12px 14px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.table td:first-child{color:var(--bright)}
+.days{display:flex;align-items:flex-end;gap:8px;height:140px;margin-top:10px}
+.days div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:12px;color:var(--muted)}
+.days i{display:block;width:100%;max-width:46px;background:var(--gold);border-radius:6px 6px 2px 2px;min-height:2px}
+.days b{color:var(--bright);font-weight:500;margin-bottom:6px}
+.days span{margin-top:8px}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.live::before{content:"";width:8px;height:8px;border-radius:50%;background:#5BD08A;box-shadow:0 0 0 4px rgba(91,208,138,.15)}
+.live.off::before{background:var(--muted);box-shadow:none}
+
+/* closing */
+.closing{text-align:center}
+.closing h2{max-width:900px;margin:0 auto}
+.closing .lead{margin:22px auto 0}
+.asks{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:36px}
+.asks span{border:1px solid var(--line);background:var(--raise);border-radius:999px;padding:10px 18px;font-size:15px;color:var(--bright)}
+footer{padding:44px 0 56px;text-align:center;color:var(--muted);font-size:13.5px}
+footer img{height:54px;width:auto;margin:0 auto 12px}
+
+@media (max-width:980px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr 1fr}.funnel{grid-template-columns:1fr 1fr}.funnel div{border-right:1px solid var(--line);border-radius:0!important}.dots{display:none}}
+@media (max-width:640px){
+  html{scroll-snap-type:none}
+  .wrap{padding:0 18px}
+  .g2,.g3,.g4{grid-template-columns:1fr}
+  .g4.kpis{grid-template-columns:1fr 1fr}
+  .funnel{grid-template-columns:1fr}
+  .slide{padding:84px 0 56px;min-height:auto}
+  .cover{min-height:100svh}
+  .cover .strips{grid-template-columns:repeat(3,1fr)}
+  .bar .chap{display:none}
+  .tl::before{left:6px}.tl .row{grid-template-columns:1fr;gap:4px;padding-left:28px}.tl .row::before{left:1px}.tl .date{text-align:left}
+  .bars .b{grid-template-columns:90px 1fr 40px}
+  .table{font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.bar,.dots,.progress,.lock{display:none}.slide{min-height:auto;page-break-after:always;break-after:page}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header class="bar">
+  <a class="brand" href="/"><img src="/assets/mark.png" alt=""><span>BUCKSWOOD</span></a>
+  <div class="chap" id="chap"></div>
+</header>
+<nav class="dots" id="dots" aria-label="Chapters"></nav>
+
+<main id="deck">
+
+<section class="slide cover" id="start" data-chap="Buckswood Studios">
+  <div class="strips" id="strips" aria-hidden="true"></div>
+  <div class="wrap">
+    <h1>BUCKSWOOD STUDIOS</h1>
+    <div class="rule"></div>
+    <div class="claim">AI ENTERTAINMENT STUDIO</div>
+    <p class="lead">Original microdramas about betrayal, revenge and second chances. Made with AI, watched by millions, paid for by fans.</p>
+    <div class="links" id="links"></div>
+    <div class="scrollhint">Scroll or press → to begin</div>
+  </div>
+</section>
+
+<section class="slide" id="who" data-chap="01 · Who we are">
+  <div class="wrap">
+    <div class="eyebrow"><i>01</i>Who we are</div>
+    <h2>A small studio that tells stories at the speed of the feed.</h2>
+    <p class="lead">Buckswood Studios writes, directs and releases original short-form series. Every actor and every set is created with AI; every story is written by people.</p>
+    <div class="grid g3 mt" id="dna"></div>
+  </div>
+</section>
+
+<section class="slide alt" id="team" data-chap="01 · Who we are">
+  <div class="wrap">
+    <div class="eyebrow"><i>01</i>Team &amp; DNA</div>
+    <h2>Story people, tool builders and dealmakers.</h2>
+    <div class="grid g3 mt" id="teamgrid"></div>
+    <div class="posters" id="posters" aria-label="Our series"></div>
+  </div>
+</section>
+
+<section class="slide" id="story" data-chap="02 · The story so far">
+  <div class="wrap">
+    <div class="eyebrow"><i>02</i>The story so far</div>
+    <h2>Six weeks. From first episode to 471k followers.</h2>
+    <div class="tl" id="timeline"></div>
+  </div>
+</section>
+
+<section class="slide alt" id="traction" data-chap="03 · Traction & numbers">
+  <div class="wrap">
+    <div class="eyebrow"><i>03</i>Traction &amp; numbers</div>
+    <h2>An audience that grows by the day.</h2>
+    <div class="grid g4 kpis mt" id="kpis"></div>
+    <div class="grid g4 kpis mt" id="eng"></div>
+    <p class="asof" id="asof1"></p>
+  </div>
+</section>
+
+<section class="slide" id="audience" data-chap="03 · Traction & numbers">
+  <div class="wrap">
+    <div class="grid g2" style="gap:56px;align-items:center">
+      <div>
+        <div class="eyebrow"><i>03</i>Audience</div>
+        <h2>The viewers TV lost.</h2>
+        <p class="lead" id="demotext"></p>
+      </div>
+      <div class="card">
+        <h3>Who watches</h3>
+        <div class="bars" id="demo"></div>
+        <p class="asof" id="demonote" style="margin-top:18px"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide alt priv" id="numbers" data-chap="03 · Detailed numbers">
+  <div class="wrap">
+    <div class="eyebrow"><i>03</i>Detailed numbers · confidential</div>
+    <h2 id="privh">Revenue, subscribers and pipeline.</h2>
+    <div id="lockbox">
+      <p class="lead">Live numbers from our payment system, deal pipeline and pricing. Enter the password you received with this link.</p>
+      <form class="lock" id="lock" autocomplete="off">
+        <input type="password" id="pw" placeholder="Password" aria-label="Password" required>
+        <button class="btn primary" type="submit">Unlock</button>
+        <div class="err" id="err" role="alert"></div>
+      </form>
+    </div>
+    <div id="private" hidden></div>
+  </div>
+</section>
+
+<section class="slide" id="model" data-chap="04 · Business model">
+  <div class="wrap">
+    <div class="eyebrow"><i>04</i>Business model</div>
+    <h2>Six ways to earn from one story.</h2>
+    <div class="grid g3 mt" id="revenue"></div>
+  </div>
+</section>
+
+<section class="slide alt" id="funnel" data-chap="04 · Business model">
+  <div class="wrap">
+    <div class="eyebrow"><i>04</i>How fans become customers</div>
+    <h2>Free reach. Paid finale.</h2>
+    <div class="funnel mt" id="funnelrow"></div>
+    <h3 class="mt" style="font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-weight:500">Production models</h3>
+    <div class="grid g4" style="margin-top:16px" id="models"></div>
+  </div>
+</section>
+
+<section class="slide" id="growth" data-chap="05 · Growth potential">
+  <div class="wrap">
+    <div class="grid g2" style="gap:56px">
+      <div>
+        <div class="eyebrow"><i>05</i>Growth potential</div>
+        <h2>Every new series is a new door into the funnel.</h2>
+        <div class="grid" style="margin-top:36px" id="levers"></div>
+      </div>
+      <div>
+        <h3 style="font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-top:8px">Next milestones</h3>
+        <ul class="ms" id="milestones"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide alt" id="vision" data-chap="06 · Vision & future">
+  <div class="wrap">
+    <div class="eyebrow"><i>06</i>Vision &amp; future</div>
+    <p class="vision-lead" id="visionlead"></p>
+    <div class="grid g4 mt" id="pillars"></div>
+    <p class="lead" id="network" style="margin-top:36px"></p>
+  </div>
+</section>
+
+<section class="slide closing" id="closing" data-chap="07 · Closing">
+  <div class="wrap">
+    <div class="eyebrow"><i>07</i>Closing</div>
+    <h2 id="closeh"></h2>
+    <p class="lead" id="closep"></p>
+    <div class="asks" id="asks"></div>
+    <div class="links" id="contact"></div>
+  </div>
+</section>
+
+</main>
+<footer>
+  <img src="/assets/mark.png" alt="">
+  <div>Buckswood Studios · <a href="/">buckswood.art</a> · This deck updates itself: the link always shows the current version.</div>
+</footer>
+
+<script src="/assets/catalog.js"></script>
+<script src="/assets/pitch-data.js"></script>
+<script>
+(function(){
+  var P = window.PITCH, $ = function(id){return document.getElementById(id)};
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function safeUrl(u){return /^https:\/\//.test(u||'')?u:'#'}
+  var ICON = {
+    web:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></svg>',
+    ig:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
+    yt:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg>',
+    tt:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.4 2.2 1.8 3.7 4 3.9v3.2a7.4 7.4 0 0 1-4-1.2v6.3A6.2 6.2 0 1 1 10.4 9v3.3a3 3 0 1 0 3 3V3z"/></svg>',
+    mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+    wa:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>'
+  };
+  var L = P.links;
+  function linkBtns(withContact){
+    var h = '<a class="btn primary" href="'+safeUrl(L.website)+'">'+ICON.web+'buckswood.art</a>'+
+      '<a class="btn" href="'+safeUrl(L.instagram)+'" target="_blank" rel="noopener">'+ICON.ig+'Instagram</a>'+
+      '<a class="btn" href="'+safeUrl(L.youtube)+'" target="_blank" rel="noopener">'+ICON.yt+'YouTube</a>'+
+      '<a class="btn" href="'+safeUrl(L.tiktok)+'" target="_blank" rel="noopener">'+ICON.tt+'TikTok</a>';
+    if(withContact) h = '<a class="btn primary" href="mailto:'+esc(L.email)+'?subject=Buckswood%20Studios">'+ICON.mail+'Get in touch</a>'+
+      '<a class="btn" href="https://wa.me/'+esc(L.whatsapp)+'" target="_blank" rel="noopener">'+ICON.wa+'WhatsApp</a>'+
+      h.replace(' primary','');
+    return h;
+  }
+  $('links').innerHTML = linkBtns(false);
+  $('contact').innerHTML = linkBtns(true);
+  $('contact').style.marginTop = '40px';
+
+  function cards(list, extra){return list.map(function(c){return '<div class="card">'+(extra?extra(c):'')+'<h3>'+esc(c.h)+'</h3><p>'+esc(c.p)+'</p></div>'}).join('')}
+  $('dna').innerHTML = cards(P.dna);
+  $('teamgrid').innerHTML = P.team.map(function(t){return '<div class="card person"><h3>'+esc(t.name)+'</h3><div class="role">'+esc(t.role)+'</div><p>'+esc(t.text)+'</p></div>'}).join('');
+  $('timeline').innerHTML = P.timeline.map(function(t){return '<div class="row"><div class="date">'+esc(t.date)+'</div><div><h3>'+esc(t.h)+'</h3><p>'+esc(t.p)+'</p></div></div>'}).join('');
+  $('kpis').innerHTML = P.kpis.map(function(k){return '<div class="kpi"><b>'+esc(k.v)+'</b><span>'+esc(k.l)+'</span><small>'+esc(k.s)+'</small></div>'}).join('');
+  $('eng').innerHTML = P.engagement.map(function(k){return '<div class="kpi sm"><b>'+esc(k.v)+'</b><span>'+esc(k.l)+'</span></div>'}).join('');
+  $('asof1').textContent = 'Public counts on Instagram (@buckswoodstudios) and YouTube as of '+P.asOf+'.';
+  $('demotext').textContent = P.demographics.text;
+  $('demonote').textContent = 'Source: '+P.demographics.note+'.';
+  $('demo').innerHTML = P.demographics.rows.map(function(r){return '<div class="b"><span>'+esc(r.l)+'</span><div class="t"><i style="width:'+Math.max(0,Math.min(100,+r.v))+'%"></i></div><span class="n">'+esc(r.v)+'%</span></div>'}).join('');
+  $('revenue').innerHTML = cards(P.revenue, function(c){return '<span class="tag'+(c.now==='Next'?' next':'')+'">'+esc(c.now)+'</span>'});
+  $('funnelrow').innerHTML = P.funnel.map(function(f){return '<div><h3>'+esc(f.h)+'</h3><p>'+esc(f.p)+'</p></div>'}).join('');
+  $('models').innerHTML = cards(P.models);
+  $('levers').innerHTML = cards(P.levers);
+  $('milestones').innerHTML = P.milestones.map(function(m){return '<li>'+esc(m)+'</li>'}).join('');
+  $('visionlead').innerHTML = esc(P.vision.lead).replace('AI-driven entertainment studio','<em>AI-driven entertainment studio</em>');
+  $('pillars').innerHTML = cards(P.vision.pillars);
+  $('network').textContent = P.vision.network;
+  $('closeh').textContent = P.closing.h;
+  $('closep').textContent = P.closing.p;
+  $('asks').innerHTML = P.closing.asks.map(function(a){return '<span>'+esc(a)+'</span>'}).join('');
+
+  // Series posters and cover strips come straight from the site catalog, so new series show up here too.
+  var B = window.BW, series = (B && B.series ? B.series.slice() : []).sort(function(a,b){return (a.rank||99)-(b.rank||99)});
+  $('posters').innerHTML = series.map(function(s){
+    var p = s.cover || (s.eps[0] && s.eps[0].poster);
+    return p ? '<a href="/series/'+encodeURIComponent(s.id)+'"><img loading="lazy" src="'+esc(B.img(p))+'" alt=""><span>'+esc(s.title)+' · '+s.eps.length+' ep.</span></a>' : '';
+  }).join('');
+  $('strips').innerHTML = series.slice(0,5).map(function(s){var p=s.cover||(s.eps[0]&&s.eps[0].poster);return p?'<img src="'+esc(B.img(p))+'" alt="">':''}).join('');
+  var nEps = series.reduce(function(n,s){return n+s.eps.length},0);
+  var cover = document.querySelector('.cover .lead');
+  if(series.length) cover.textContent += ' '+series.length+' original series, '+nEps+' episodes so far.';
+
+  // Chapter dots, keyboard navigation, progress bar.
+  var slides = [].slice.call(document.querySelectorAll('.slide')), seen = {};
+  $('dots').innerHTML = slides.map(function(s){
+    var c = s.getAttribute('data-chap'), first = !seen[c]; seen[c] = 1;
+    return first ? '<a href="#'+s.id+'" data-for="'+s.id+'"><span>'+esc(c)+'</span></a>' : '';
+  }).join('');
+  function current(){var y=window.scrollY+window.innerHeight*0.4,i=0;slides.forEach(function(s,k){if(s.offsetTop<=y)i=k});return i}
+  function update(){
+    var i = current(), s = slides[i], c = s.getAttribute('data-chap');
+    $('chap').innerHTML = i ? '<b>'+(i+1)+'/'+slides.length+'</b>'+esc(c) : '';
+    [].forEach.call($('dots').children,function(d){d.classList.toggle('on', slides.filter(function(x){return x.getAttribute('data-chap')===c})[0].id===d.getAttribute('data-for'))});
+    var h = document.documentElement.scrollHeight-window.innerHeight;
+    $('progress').style.width = (h>0?window.scrollY/h*100:0)+'%';
+  }
+  window.addEventListener('scroll', update, {passive:true}); update();
+  document.addEventListener('keydown', function(e){
+    if(e.target.tagName==='INPUT')return;
+    var i = current(), go = null;
+    if(['ArrowRight','ArrowDown','PageDown',' '].indexOf(e.key)>=0) go = Math.min(slides.length-1,i+1);
+    if(['ArrowLeft','ArrowUp','PageUp'].indexOf(e.key)>=0) go = Math.max(0,i-1);
+    if(go!==null){e.preventDefault();slides[go].scrollIntoView({behavior:'smooth'})}
+  });
+
+  // Confidential numbers: the password goes to the server, which answers with the data.
+  function money(c,cur){return new Intl.NumberFormat('en',{style:'currency',currency:cur.toUpperCase(),maximumFractionDigits:0}).format(c/100)}
+  function moneyList(o){return Object.keys(o||{}).filter(function(k){return o[k]}).map(function(k){return money(o[k],k)}).join(' + ')||'–'}
+  function render(d){
+    var s = d.stats||{}, net = {};
+    Object.keys(s.gross||{}).forEach(function(k){net[k]=(s.gross[k]||0)-((s.refunded||{})[k]||0)});
+    var max = Math.max.apply(null,(s.days||[]).map(function(x){return x.n}).concat([1]));
+    var h = '<p class="'+(s.live?'live':'live off')+'">'+(s.live?'Live from Stripe · '+esc(new Date(s.at).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'})):'Stripe snapshot · '+esc(d.asOf))+'</p>'+
+      '<div class="grid g4 kpis" style="margin-top:26px">'+
+        '<div class="kpi rev">'+Object.keys(net).map(function(k){return '<b>'+esc(money(net[k],k))+'</b>'}).join('')+'<span>revenue since launch</span><small>since '+esc(s.since)+', after refunds, before fees</small></div>'+
+        '<div class="kpi"><b>'+esc(s.activeSubscriptions)+'</b><span>active Premium subscriptions</span><small>'+(s.plans?esc(s.plans.month)+' monthly · '+esc(s.plans.year)+' yearly':'')+'</small></div>'+
+        '<div class="kpi"><b>'+esc(s.payments)+'</b><span>successful payments</span><small>subscriptions and coin packs</small></div>'+
+        (s.payingCustomers?'<div class="kpi"><b>'+esc(s.payingCustomers)+'</b><span>paying customers</span><small>'+(s.lastWeek?'last 7 days: '+esc(moneyList(s.lastWeek)):'')+'</small></div>':'')+
+      '</div>';
+    if(s.days && s.days.length) h += '<h3 class="sec">Payments per day</h3><div class="days">'+s.days.map(function(x){return '<div><b>'+x.n+'</b><i style="height:'+Math.round(x.n/max*100)+'%"></i><span>'+esc(x.d.slice(8,10)+'.'+x.d.slice(5,7))+'</span></div>'}).join('')+'</div>';
+    h += '<h3 class="sec">Deal pipeline</h3><table class="table"><tr><th>Partner</th><th>What</th><th>Value</th><th>Stage</th></tr>'+
+      d.pipeline.map(function(p){return '<tr><td>'+esc(p.who)+'</td><td>'+esc(p.what)+'</td><td>'+esc(p.value)+'</td><td>'+esc(p.state)+'</td></tr>'}).join('')+'</table>';
+    h += '<div class="grid g2" style="gap:40px"><div><h3 class="sec">Commissioned series · pricing</h3><table class="table">'+d.pricing.map(function(p){return '<tr><td>'+esc(p.h)+'<br><span class="muted" style="font-size:13.5px">'+esc(p.p)+'</span></td><td style="white-space:nowrap;color:var(--gold)">'+esc(p.v)+'</td></tr>'}).join('')+'</table></div>'+
+      '<div><h3 class="sec">Consumer pricing</h3><table class="table">'+d.consumer.map(function(p){return '<tr><td>'+esc(p.h)+'</td><td>'+esc(p.v)+'</td></tr>'}).join('')+'</table></div></div>';
+    h += '<h3 class="sec">Team</h3><table class="table">'+d.team.map(function(t){return '<tr><td>'+esc(t.name)+'</td><td>'+esc(t.role)+'</td></tr>'}).join('')+'</table>';
+    h += '<h3 class="sec">Network</h3><div class="grid g3">'+d.network.map(function(n){return '<div class="card"><h3>'+esc(n.h)+'</h3><p>'+esc(n.p)+'</p></div>'}).join('')+'</div>';
+    $('private').innerHTML = h; $('private').hidden = false; $('lockbox').hidden = true;
+  }
+  function unlock(pw){
+    $('err').textContent = '';
+    return fetch('/api/pitch',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:pw})})
+      .then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error||'Could not unlock');return d})})
+      .then(function(d){try{sessionStorage.setItem('bw-pitch',pw)}catch(e){}render(d)})
+      .catch(function(e){$('err').textContent=e.message||'Could not unlock';try{sessionStorage.removeItem('bw-pitch')}catch(x){}});
+  }
+  $('lock').addEventListener('submit',function(e){e.preventDefault();unlock($('pw').value)});
+  try{var saved=sessionStorage.getItem('bw-pitch');if(saved)unlock(saved)}catch(e){}
+})();
+</script>
+</body>
+</html>
