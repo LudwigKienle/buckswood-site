@@ -160,7 +160,7 @@ dialog .sub{text-align:center;color:var(--ash);margin:8px auto 22px;max-width:46
       <a href="about">About</a>
     </nav>
     <div class="end">
-      <span class="tier" id="tier">Free · with ads</span>
+      <span class="tier" id="tier"></span>
       <button class="btn btn-spot btn-sm" id="go-premium" data-plans type="button">Go ad-free</button>
     </div>
   </div>
@@ -171,7 +171,7 @@ dialog .sub{text-align:center;color:var(--ash);margin:8px auto 22px;max-width:46
     <div class="stage" id="stage">
       <video id="video" playsinline preload="metadata"></video>
       <div id="ad"></div>
-      <div class="adbar"><span><b class="badge">Ad</b>Your episode starts after this ad</span><button class="btn btn-sm" data-plans type="button">Go ad-free</button></div>
+      <div class="adbar"><span><b class="badge">Ad</b>Your episode starts after this ad</span></div>
       <button class="cover" id="cover" type="button" aria-label="Play episode"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></button>
       <div class="lock" id="lock" hidden>
         <span class="label" id="l-ep"></span>
@@ -195,8 +195,7 @@ dialog .sub{text-align:center;color:var(--ash);margin:8px auto 22px;max-width:46
       <button class="act" id="next" type="button"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span>Next</button>
       <a class="act" href="#episodes" id="to-eps"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg></span>Episodes</a>
       <button class="act" id="share" type="button"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v7a1 1 0 001 1h14a1 1 0 001-1v-7M16 6l-4-4-4 4M12 2v14"/></svg></span>Share</button>
-      <button class="act spot" data-plans type="button" id="act-premium"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l16 16M9 5h9a2 2 0 012 2v9M17 19H6a2 2 0 01-2-2V8"/></svg></span>No ads</button>
-    </div>
+          </div>
   </div>
 
   <div class="side">
@@ -221,7 +220,7 @@ dialog .sub{text-align:center;color:var(--ash);margin:8px auto 22px;max-width:46
   <div class="tiers">
     <div class="plan">
       <span class="label">Free</span><h3>With ads</h3><span class="price">€0</span>
-      <ul><li>Episodes 1–3 of every series</li><li>A short ad before each episode</li><li>Later episodes: 30 coins each (about $0.30)</li></ul>
+      <ul><li>Episodes 1–3 of every series</li><li>Short video ads between episodes</li><li>Later episodes: 30 coins each (about $0.30)</li></ul>
       <button class="btn" data-close type="button">Keep watching free</button>
     </div>
     <div class="plan premium">
@@ -255,8 +254,10 @@ dialog .sub{text-align:center;color:var(--ash);margin:8px auto 22px;max-width:46
   // "correlator="; description_url is added per request. Consent reaches the IMA SDK
   // through Google's consent message (TCF), so no consent parameters are needed here.
   var AD_TAG='https://pubads.g.doubleclick.net/gampad/ads?iu=/23410586336/buckswood-preroll&sz=640x480&gdfp_req=1&output=vast&unviewed_position_start=1&env=vp&impl=s&plcmt=1&correlator=';
-  // One pre-roll before every Nth episode for free viewers.
-  var AD_EVERY=1;
+  // Video ads run between episodes, never before the first episode of a visit and never
+  // before an episode the viewer paid for with coins. AD_EVERY: at most one ad per N
+  // episodes (2 = an ad before episodes 2, 4, 6 … of a visit). Counted per browser tab.
+  var AD_EVERY=2;
 
   var BW=window.BW,PLAYLIST=BW.playlist;
 
@@ -266,9 +267,8 @@ dialog .sub{text-align:center;color:var(--ash);margin:8px auto 22px;max-width:46
   function renderTier(){
     var p=BW.isPremium();
     document.body.classList.toggle('is-premium',p);
-    var t=document.getElementById('tier'),c=BW.coins();t.textContent=p?'Premium · no ads':(c?c+' coins':'Free · with ads');t.classList.toggle('premium',p);
+    var t=document.getElementById('tier'),c=BW.coins();t.textContent=p?'Premium · no ads':(c?c+' coins':'');t.classList.toggle('premium',p);
     document.getElementById('go-premium').hidden=p;
-    document.getElementById('act-premium').hidden=p;
     buy.textContent=BW.canBuy()?'Go Premium':'Premium opens soon';
     renderLock();
     if(PLAYLIST[cur])renderSide(PLAYLIST[cur]);
@@ -282,7 +282,7 @@ dialog .sub{text-align:center;color:var(--ash);margin:8px auto 22px;max-width:46
   var stage=document.getElementById('stage'),video=document.getElementById('video'),adEl=document.getElementById('ad'),
       cover=document.getElementById('cover'),upnext=document.getElementById('upnext'),dlg=document.getElementById('plans');
   var lock=document.getElementById('lock'),coinsDlg=document.getElementById('coins');
-  var cur=0,started=false,played=0,countdown=null,shownSeries=null,fresh=true,srcFor=null;
+  var cur=0,started=false,countdown=null,shownSeries=null,fresh=true,srcFor=null;
 
   function load(i,autoplay){
     cur=Math.max(0,Math.min(PLAYLIST.length-1,i));
@@ -422,10 +422,15 @@ dialog .sub{text-align:center;color:var(--ash);margin:8px auto 22px;max-width:46
     fresh=false;
     // Ads load only after the viewer accepted them in the consent banner.
     var consent=window.BWConsent&&BWConsent.ads()===true;
-    var needsAd=!!AD_TAG&&consent&&!BW.isPremium()&&(played%AD_EVERY===0);
-    played++;
+    var e=PLAYLIST[cur],st=adState();
+    var needsAd=!!AD_TAG&&consent&&!BW.isPremium()&&!e.locked&&st.n>0&&(st.last<0||st.n-st.last>=AD_EVERY);
+    if(needsAd)st.last=st.n;
+    st.n++;saveAdState(st);
     if(needsAd)playAd(startContent);else startContent();
   }
+  // Episodes started in this tab and the one that last had an ad (-1 = none yet).
+  function adState(){try{var o=JSON.parse(sessionStorage.getItem('bw-ads'));if(o&&typeof o.n==='number')return o}catch(x){}return {n:0,last:-1}}
+  function saveAdState(o){try{sessionStorage.setItem('bw-ads',JSON.stringify(o))}catch(x){}}
   function startContent(){
     stage.classList.remove('ad');
     video.setAttribute('controls','');
