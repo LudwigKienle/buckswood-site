@@ -1,6 +1,6 @@
 // POST /api/unlock {ep} – spends EP_COINS coins on a paid episode (Premium members pay nothing).
 import {configured, readSession, json, fail} from './_lib.js';
-import {EP_COINS, isLocked, episodeNumber, readWallet, writeWallet, publicWallet} from './_wallet.js';
+import {EP_COINS, isLocked, episodeNumber, readWallet, writeWallet, publicWallet, lockedUrl} from './_wallet.js';
 
 export async function POST(request) {
   if (!configured()) return json({error: 'Coins are not on sale yet.'}, 503);
@@ -14,6 +14,8 @@ export async function POST(request) {
   try {
     const w = await readWallet(session.c);
     if (w.unlocked.includes(ep)) return json({ok: true, ...publicWallet(w)});
+    // Never take coins for an episode whose video is not online yet.
+    if (!(await lockedUrl(ep))) return json({error: 'This episode is not online yet.', ...publicWallet(w)}, 404);
     if (w.coins < EP_COINS) return json({error: 'Not enough coins.', need: EP_COINS, ...publicWallet(w)}, 402);
     w.coins -= EP_COINS;
     w.unlocked.push(ep);
