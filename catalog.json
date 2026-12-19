@@ -1,7 +1,7 @@
 {
  "freeEpisodes": 3,
  "episodeCoins": 30,
- "updated": "2026-12-17",
+ "updated": "2026-12-19",
  "series": [
   {
    "id": "the-santa-suit",
@@ -156,9 +156,85 @@
    ]
   },
   {
+   "id": "the-ladder",
+   "title": "The Ladder",
+   "rank": 3,
+   "tags": [
+    "Christmas",
+    "Hidden billionaire",
+    "Betrayal"
+   ],
+   "hook": "She laughed at the fireman with the ring. His father invented the ladder.",
+   "logline": "Firefighter Luke Kessler climbs the ladder to rescue a kitten from the Christmas tree and calls down: \"Saved a cat. Now I'm gonna propose to my future wife.\" Below him waits the cat's owner, a young homeless woman named Hannah. Then his girlfriend arrives with her mother, and before he can show his ring she shows hers: from Chase, a manager at Kessler Fire Industries, who pulls up in a red flame-painted Lamborghini. Nobody knows that Luke's father invented the aerial ladder he was just standing on. Luke owns the company, and Chase is about to be named its CEO. A winter story of a hidden billionaire, a betrayal in the snow and a love that started in a fire.",
+   "cover": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/d4caac6c-d336-455d-835c-14173a173e08.jpg",
+   "loop": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/77eb5969-66a5-44dc-b0d0-5234020efc4d.mp4",
+   "episodes": [
+    {
+     "id": "the-ladder-1",
+     "n": 1,
+     "title": "He proposed in the snow. She showed him her new ring.",
+     "length": "2:00",
+     "date": "2026-12-19",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/d4caac6c-d336-455d-835c-14173a173e08.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/ed82e7df-084b-4d21-aa0c-e0edb1c46df7.mp4"
+    },
+    {
+     "id": "the-ladder-2",
+     "n": 2,
+     "title": "She was homeless. Then she recognized his voice.",
+     "length": "2:00",
+     "date": "2026-12-19",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/a927a845-4954-41b4-ad46-9ea73ae03bc0.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/d9748d84-ebfd-4f5c-b398-8db822d79ab9.mp4"
+    },
+    {
+     "id": "the-ladder-3",
+     "n": 3,
+     "title": "\"He brought the beggar.\" Then the chairwoman took the mic.",
+     "length": "2:00",
+     "date": "2026-12-19",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/193f1fa7-67c0-4b3a-9715-4ef2698d50c4.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/91ca5c7d-28b3-4418-840f-e51b886a00c3.mp4"
+    },
+    {
+     "id": "the-ladder-4",
+     "n": 4,
+     "title": "His father invented the ladder.",
+     "length": "2:00",
+     "date": "2026-12-19",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/f681ee82-74f0-4b00-8a2e-8846fe08a346.jpg",
+     "locked": true
+    },
+    {
+     "id": "the-ladder-5",
+     "n": 5,
+     "title": "They planted a ring on her. The cat saw everything.",
+     "length": "2:00",
+     "date": "2026-12-19",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/6f765219-4191-4405-a10b-dbd2328d18b2.jpg",
+     "locked": true
+    },
+    {
+     "id": "the-ladder-6",
+     "n": 6,
+     "title": "\"I was talking to the wrong woman.\"",
+     "length": "2:00",
+     "date": "2026-12-19",
+     "isNew": true,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/c1cb7bd5-8dbc-49cf-b8a8-2a0591cafce4.jpg",
+     "locked": true
+    }
+   ]
+  },
+  {
    "id": "the-coat-check",
    "title": "The Coat Check",
-   "rank": 4,
+   "rank": 5,
    "tags": [
     "New Year",
     "Hidden billionaire",
@@ -234,7 +310,7 @@
   {
    "id": "the-emergency-date",
    "title": "The Emergency Date",
-   "rank": 5,
+   "rank": 6,
    "tags": [
     "Hidden billionaire",
     "Romance",
@@ -310,7 +386,7 @@
   {
    "id": "the-tree-guy",
    "title": "The Tree Guy",
-   "rank": 3,
+   "rank": 4,
    "tags": [
     "Christmas",
     "Hidden billionaire",
@@ -386,7 +462,7 @@
   {
    "id": "the-shoe-shine",
    "title": "The Shoe Shine",
-   "rank": 6,
+   "rank": 7,
    "tags": [
     "Hidden billionaire",
     "Cinderella",
@@ -462,7 +538,7 @@
   {
    "id": "the-homecoming",
    "title": "The Homecoming",
-   "rank": 7,
+   "rank": 8,
    "tags": [
     "Hidden billionaire",
     "Soldier",
@@ -538,7 +614,7 @@
   {
    "id": "the-name-tag",
    "title": "The Name Tag",
-   "rank": 8,
+   "rank": 9,
    "tags": [
     "Undercover boss",
     "Workplace",
@@ -614,7 +690,7 @@
   {
    "id": "the-red-dress",
    "title": "The Red Dress",
-   "rank": 9,
+   "rank": 10,
    "tags": [
     "Mafia",
     "Revenge",
@@ -690,7 +766,7 @@
   {
    "id": "the-last-signature",
    "title": "The Last Signature",
-   "rank": 10,
+   "rank": 11,
    "tags": [
     "Divorce",
     "Revenge",
@@ -766,7 +842,7 @@
   {
    "id": "ask-me-in",
    "title": "Ask Me In",
-   "rank": 11,
+   "rank": 12,
    "tags": [
     "Romance",
     "Supernatural",
@@ -842,7 +918,7 @@
   {
    "id": "the-new-cleaner",
    "title": "The New Cleaner",
-   "rank": 12,
+   "rank": 13,
    "tags": [
     "Hidden identity",
     "Revenge",
@@ -888,7 +964,7 @@
   {
    "id": "the-anniversary",
    "title": "The Anniversary",
-   "rank": 13,
+   "rank": 14,
    "tags": [
     "Betrayal",
     "Divorce",
@@ -914,7 +990,7 @@
   {
    "id": "the-worn-jacket",
    "title": "The Worn Jacket",
-   "rank": 14,
+   "rank": 15,
    "tags": [
     "Hidden millionaire",
     "Respect",
@@ -940,7 +1016,7 @@
   {
    "id": "written-off",
    "title": "Written Off",
-   "rank": 15,
+   "rank": 16,
    "tags": [
     "Ageism",
     "Hidden investor",
@@ -966,7 +1042,7 @@
   {
    "id": "sisters-at-the-stove",
    "title": "Sisters at the Stove",
-   "rank": 16,
+   "rank": 17,
    "tags": [
     "Family secrets",
     "Sisters",
@@ -992,7 +1068,7 @@
   {
    "id": "the-wedding-bill",
    "title": "The Wedding Bill",
-   "rank": 17,
+   "rank": 18,
    "tags": [
     "Family",
     "Wedding",
@@ -1018,7 +1094,7 @@
   {
    "id": "the-night-nurse",
    "title": "The Night Nurse",
-   "rank": 18,
+   "rank": 19,
    "tags": [
     "Hidden identity",
     "Hospital",
@@ -1044,7 +1120,7 @@
   {
    "id": "the-reunion",
    "title": "The Reunion",
-   "rank": 19,
+   "rank": 20,
    "tags": [
     "Hidden identity",
     "Revenge",
