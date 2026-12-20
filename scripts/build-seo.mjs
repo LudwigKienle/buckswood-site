@@ -200,6 +200,8 @@ ${s.eps.map(e => `      <li><a href="/watch#${e.id}"><span class="th"><img src="
     </ol>
   </section>
 
+  <div class="ad-slot" data-ad-slot="3007503253" aria-label="Advertisement"></div>
+
   ${faqHtml(seriesFaq(s), 'faq')}
 
   <section class="row" aria-labelledby="more">
@@ -314,6 +316,8 @@ ${g.intro.map(p => `    <p>${esc(p)}</p>`).join('\n')}
 ${list.map(s => `      <li><a href="/series/${s.id}"><span class="th"><img src="${rel(BWX.img(s.cover))}" alt="${esc(s.title)}" loading="lazy" width="540" height="960"></span><div><h3>${esc(s.title)}</h3><p class="hk">${esc(s.hook)}</p><p class="lg">${esc(s.log)}</p><small>${plural(s.eps.length)} · ${esc(s.tags.join(' · '))}</small></div></a></li>`).join('\n')}
     </ol>
   </section>
+
+  <div class="ad-slot" data-ad-slot="3007503253" aria-label="Advertisement"></div>
 
   ${faqHtml(g.faq, 'faq')}
 
