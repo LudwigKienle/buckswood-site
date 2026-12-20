@@ -1,12 +1,88 @@
 {
  "freeEpisodes": 3,
  "episodeCoins": 30,
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "series": [
+  {
+   "id": "the-engraving",
+   "title": "The Engraving",
+   "rank": 1,
+   "tags": [
+    "Christmas",
+    "Hidden billionaire",
+    "Betrayal"
+   ],
+   "hook": "His girlfriend got engaged to his best friend with the ring he made for her.",
+   "logline": "For twelve years Owen Carrick has worked the repair counter at Ardmoor & Sons on Fifth Avenue, and for two years he has spent his nights making a ring for his girlfriend Savannah. On December 23rd she walks into the store holding the hand of his best friend Jace, the sales chief Owen got hired, and asks Owen to polish the engagement ring Jace claims he designed. It is Owen's own ring, engraved \"Always, O.\" Nobody knows that the founder, Abraham Ardmoor, was Owen's grandfather, or that his will was read that morning. All eleven stores now belong to the man behind the repair bench, and on Christmas Eve the new owner will be named at the company gala. A Christmas story of a hidden heir, a betrayal by the two people closest to him and a quiet love that starts at the engraving bench.",
+   "cover": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/151c9401-0876-4078-82f5-b70d7cacb947.jpg",
+   "loop": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/9b201900-f465-4803-8722-2f2a2ef830f8.mp4",
+   "episodes": [
+    {
+     "id": "the-engraving-1",
+     "n": 1,
+     "title": "She bought an engagement ring with his best friend. At his counter.",
+     "length": "2:00",
+     "date": "2026-12-20",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/151c9401-0876-4078-82f5-b70d7cacb947.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/cfdf2735-bdc4-4b30-9637-f1274b5a12aa.mp4"
+    },
+    {
+     "id": "the-engraving-2",
+     "n": 2,
+     "title": "Fired on Christmas Eve. \"O for Ours.\"",
+     "length": "2:00",
+     "date": "2026-12-20",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/73aee928-043a-488e-a06a-fe434e525ff2.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/e09bb487-dcb4-4942-8521-e536212de21c.mp4"
+    },
+    {
+     "id": "the-engraving-3",
+     "n": 3,
+     "title": "\"The new owner is in this room.\"",
+     "length": "1:36",
+     "date": "2026-12-20",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/f592c156-da37-4734-aafa-d9bb71e2f17f.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/e7b731d4-2ea2-4f44-9149-3425bd28f5fd.mp4"
+    },
+    {
+     "id": "the-engraving-4",
+     "n": 4,
+     "title": "He read the engraving out loud.",
+     "length": "2:00",
+     "date": "2026-12-20",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/f469a13b-6883-4a64-add7-6b36d7ac8f6c.jpg",
+     "locked": true
+    },
+    {
+     "id": "the-engraving-5",
+     "n": 5,
+     "title": "They called the police on Christmas morning.",
+     "length": "2:00",
+     "date": "2026-12-20",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/f25b0360-e1cd-4793-a87c-a815c11732c1.jpg",
+     "locked": true
+    },
+    {
+     "id": "the-engraving-6",
+     "n": 6,
+     "title": "\"Someone who fixes things.\"",
+     "length": "2:00",
+     "date": "2026-12-20",
+     "isNew": true,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/53773dd7-a5b3-474d-99c6-a834393de407.jpg",
+     "locked": true
+    }
+   ]
+  },
   {
    "id": "the-santa-suit",
    "title": "The Santa Suit",
-   "rank": 1,
+   "rank": 2,
    "tags": [
     "Christmas",
     "Hidden billionaire",
@@ -82,7 +158,7 @@
   {
    "id": "last-chair",
    "title": "Last Chair",
-   "rank": 2,
+   "rank": 3,
    "tags": [
     "Hidden billionaire",
     "Winter",
@@ -158,7 +234,7 @@
   {
    "id": "the-ladder",
    "title": "The Ladder",
-   "rank": 3,
+   "rank": 4,
    "tags": [
     "Christmas",
     "Hidden billionaire",
@@ -234,7 +310,7 @@
   {
    "id": "the-coat-check",
    "title": "The Coat Check",
-   "rank": 5,
+   "rank": 6,
    "tags": [
     "New Year",
     "Hidden billionaire",
@@ -310,7 +386,7 @@
   {
    "id": "the-emergency-date",
    "title": "The Emergency Date",
-   "rank": 6,
+   "rank": 7,
    "tags": [
     "Hidden billionaire",
     "Romance",
@@ -386,7 +462,7 @@
   {
    "id": "the-tree-guy",
    "title": "The Tree Guy",
-   "rank": 4,
+   "rank": 5,
    "tags": [
     "Christmas",
     "Hidden billionaire",
@@ -462,7 +538,7 @@
   {
    "id": "the-shoe-shine",
    "title": "The Shoe Shine",
-   "rank": 7,
+   "rank": 8,
    "tags": [
     "Hidden billionaire",
     "Cinderella",
@@ -538,7 +614,7 @@
   {
    "id": "the-homecoming",
    "title": "The Homecoming",
-   "rank": 8,
+   "rank": 9,
    "tags": [
     "Hidden billionaire",
     "Soldier",
@@ -614,7 +690,7 @@
   {
    "id": "the-name-tag",
    "title": "The Name Tag",
-   "rank": 9,
+   "rank": 10,
    "tags": [
     "Undercover boss",
     "Workplace",
@@ -690,7 +766,7 @@
   {
    "id": "the-red-dress",
    "title": "The Red Dress",
-   "rank": 10,
+   "rank": 11,
    "tags": [
     "Mafia",
     "Revenge",
@@ -766,7 +842,7 @@
   {
    "id": "the-last-signature",
    "title": "The Last Signature",
-   "rank": 11,
+   "rank": 12,
    "tags": [
     "Divorce",
     "Revenge",
@@ -842,7 +918,7 @@
   {
    "id": "ask-me-in",
    "title": "Ask Me In",
-   "rank": 12,
+   "rank": 13,
    "tags": [
     "Romance",
     "Supernatural",
@@ -918,7 +994,7 @@
   {
    "id": "the-new-cleaner",
    "title": "The New Cleaner",
-   "rank": 13,
+   "rank": 14,
    "tags": [
     "Hidden identity",
     "Revenge",
@@ -964,7 +1040,7 @@
   {
    "id": "the-anniversary",
    "title": "The Anniversary",
-   "rank": 14,
+   "rank": 15,
    "tags": [
     "Betrayal",
     "Divorce",
@@ -990,7 +1066,7 @@
   {
    "id": "the-worn-jacket",
    "title": "The Worn Jacket",
-   "rank": 15,
+   "rank": 16,
    "tags": [
     "Hidden millionaire",
     "Respect",
@@ -1016,7 +1092,7 @@
   {
    "id": "written-off",
    "title": "Written Off",
-   "rank": 16,
+   "rank": 17,
    "tags": [
     "Ageism",
     "Hidden investor",
@@ -1042,7 +1118,7 @@
   {
    "id": "sisters-at-the-stove",
    "title": "Sisters at the Stove",
-   "rank": 17,
+   "rank": 18,
    "tags": [
     "Family secrets",
     "Sisters",
@@ -1068,7 +1144,7 @@
   {
    "id": "the-wedding-bill",
    "title": "The Wedding Bill",
-   "rank": 18,
+   "rank": 19,
    "tags": [
     "Family",
     "Wedding",
@@ -1094,7 +1170,7 @@
   {
    "id": "the-night-nurse",
    "title": "The Night Nurse",
-   "rank": 19,
+   "rank": 20,
    "tags": [
     "Hidden identity",
     "Hospital",
@@ -1120,7 +1196,7 @@
   {
    "id": "the-reunion",
    "title": "The Reunion",
-   "rank": 20,
+   "rank": 21,
    "tags": [
     "Hidden identity",
     "Revenge",
