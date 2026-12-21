@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Story Chat – Buckswood Studios</title>
+<meta name="description" content="The story goes on after the season finale: chat with the characters, hear their voice memos and decide what happens next, up to episode 30.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0C0C0D">
+<link rel="icon" type="image/png" href="/assets/mark.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Buckswood">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/consent.css">
+<link rel="stylesheet" href="/assets/platform.css">
+<style>
+/* Story Chat: a phone-sized messenger in the middle of the dark stage. */
+body{min-height:100svh}
+.chat{max-width:560px;margin:0 auto;min-height:calc(100svh - 64px);display:flex;flex-direction:column;border-left:1px solid var(--grain);border-right:1px solid var(--grain);background:#0F0F11}
+.chead{position:sticky;top:calc(64px + env(safe-area-inset-top,0px));z-index:5;display:flex;align-items:center;gap:12px;padding:10px 14px;background:rgba(15,15,17,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--grain)}
+.chead .back{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;text-decoration:none;color:var(--paper);flex:none}
+.chead .back:hover{background:var(--film)}
+.chead .back svg{width:20px;height:20px}
+.chead .who{min-width:0;flex:1}
+.chead .who b{display:block;font-size:16px;font-weight:600;letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chead .who small{display:block;font-size:12.5px;color:var(--ash)}
+.chead .bal{font-size:13px;color:var(--ash);white-space:nowrap}
+.chead .bal.premium{color:var(--bucket);font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:11.5px}
+.chead .menu{border:0;background:var(--film);border-radius:999px;padding:7px 13px;font-size:13px;cursor:pointer}
+.chead .menu:hover{background:var(--grain)}
+.coin{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--bucket);box-shadow:inset 0 0 0 2px #c99a10;vertical-align:-1px;margin-right:6px}
+
+.feed{flex:1;padding:18px 14px 30px;display:flex;flex-direction:column;gap:6px}
+.sys{align-self:center;text-align:center;font-size:12px;color:var(--ash);padding:4px 12px;border-radius:999px;background:var(--film);margin:10px 0 4px;max-width:90%}
+.divider{align-self:stretch;text-align:center;margin:26px 0 10px}
+.divider .label{color:var(--bucket)}
+.divider h3{font-size:22px;font-weight:700;letter-spacing:-.03em;margin-top:4px}
+.divider small{display:block;color:var(--ash);font-size:13px;margin-top:2px}
+.intro{border:1px solid var(--grain);border-radius:16px;padding:16px 18px;background:var(--film);font-size:15px;color:var(--paper);margin-bottom:6px}
+.intro b{color:var(--bucket)}
+
+.row{display:flex;gap:8px;align-items:flex-end;max-width:86%}
+.row.me{align-self:flex-end;flex-direction:row-reverse}
+.row .av{width:30px;height:30px;border-radius:50%;flex:none;background:#333 center/cover no-repeat;display:grid;place-items:center;font-size:13px;font-weight:700;color:#111}
+.row.cont .av{visibility:hidden}
+.row .col{display:flex;flex-direction:column;gap:3px;min-width:0}
+.row .name{font-size:12px;color:var(--ash);margin-left:12px}
+.row.cont .name{display:none}
+.bub{padding:9px 13px;border-radius:18px;background:#232327;font-size:16px;line-height:1.38;white-space:pre-wrap;overflow-wrap:anywhere}
+.row.me .bub{background:var(--bucket);color:var(--bucket-ink)}
+.bub.pic{padding:4px;background:#232327;cursor:zoom-in;border:0}
+.bub.pic img{border-radius:14px;width:100%;max-width:300px;aspect-ratio:3/4;object-fit:cover;background:#1a1a1d}
+.bub.pic span{display:block;padding:6px 8px 4px;font-size:14px;text-align:left;color:var(--paper)}
+
+/* voice memo */
+.vm{display:flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;min-width:230px}
+.vm .pl{width:38px;height:38px;border-radius:50%;border:0;background:var(--paper);color:#111;display:grid;place-items:center;cursor:pointer;flex:none}
+.vm .pl svg{width:16px;height:16px}
+.vm .bars{display:flex;align-items:center;gap:2px;height:30px;flex:1}
+.vm .bars i{display:block;width:3px;border-radius:2px;background:rgba(237,234,228,.35)}
+.vm .bars i.on{background:var(--paper)}
+.vm .d{font-size:12px;color:var(--ash);font-variant-numeric:tabular-nums;min-width:32px;text-align:right}
+.tr{font-size:12.5px;color:var(--ash);background:none;border:0;padding:0 0 0 12px;cursor:pointer;text-align:left}
+.tr:hover{color:var(--paper)}
+.trtext{font-size:14px;color:var(--ash);padding:0 12px;font-style:italic;white-space:pre-wrap}
+
+.typing{display:flex;gap:4px;padding:13px 14px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--ash);animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.pop{animation:pop .22s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* choices */
+.choice{align-self:stretch;margin:14px 0 4px;border-radius:18px;background:var(--film);padding:14px;display:grid;gap:8px}
+.choice .q{font-size:13px;color:var(--ash);text-align:center;margin-bottom:2px}
+.choice button{border:1px solid var(--grain);background:#1d1d20;border-radius:14px;padding:12px 14px;text-align:left;font-size:15.5px;cursor:pointer;line-height:1.35}
+.choice button:hover{border-color:var(--bucket)}
+
+/* end of an episode */
+.endcard{align-self:stretch;margin:22px 0 6px;border-radius:20px;padding:22px 18px;text-align:center;background:linear-gradient(180deg,#1b1b1e,#121214);border:1px solid var(--grain);display:grid;gap:10px;justify-items:center}
+.endcard h3{font-size:21px;font-weight:700;letter-spacing:-.025em}
+.endcard p{margin:0;color:var(--ash);font-size:15px;max-width:38ch}
+.endcard .row2{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.endcard .msg{font-size:13px;color:var(--ash);min-height:1em}
+.endcard.final h3{font-size:28px;color:var(--bucket)}
+
+.skip{position:fixed;right:max(16px,calc(50% - 280px + 16px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:6;border:0;border-radius:999px;background:rgba(35,35,39,.92);backdrop-filter:blur(10px);padding:9px 15px;font-size:13px;cursor:pointer;display:none}
+.skip.show{display:block}
+
+/* gate: the season is not finished yet */
+.gate{max-width:560px;margin:0 auto;padding:40px var(--gut-r) 60px var(--gut);text-align:center;display:grid;gap:16px;justify-items:center}
+.gate img.cv{width:180px;aspect-ratio:9/16;object-fit:cover;border-radius:14px}
+.gate h1{font-size:clamp(30px,6vw,42px);font-weight:700;letter-spacing:-.035em}
+.gate p{margin:0;color:var(--ash);max-width:42ch}
+.gate .cast{display:flex;gap:-6px;justify-content:center}
+.gate .cast span{width:44px;height:44px;border-radius:50%;background:#333 center/cover no-repeat;border:2px solid var(--ink);margin-left:-8px}
+.gate .row2{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+
+dialog{background:var(--film);color:var(--paper);border:1px solid var(--grain);border-radius:20px;padding:24px;max-width:min(440px,calc(100vw - 32px));width:100%}
+dialog::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(4px)}
+dialog h2{font-size:24px;font-weight:700;letter-spacing:-.03em}
+dialog .sub{color:var(--ash);font-size:15px;margin:8px 0 16px}
+dialog .x{position:absolute;right:12px;top:10px;border:0;background:none;font-size:26px;cursor:pointer;color:var(--ash)}
+dialog{position:fixed}
+.eplist{display:grid;gap:6px;max-height:60vh;overflow:auto}
+.eplist button{display:flex;gap:12px;align-items:center;border:0;background:#1d1d20;border-radius:12px;padding:10px 12px;text-align:left;font-size:14.5px;cursor:pointer}
+.eplist button:disabled{cursor:default;opacity:.55}
+.eplist b{font-variant-numeric:tabular-nums;min-width:22px}
+.eplist small{margin-left:auto;color:var(--ash);font-size:12px;white-space:nowrap}
+.packs{display:grid;gap:8px}
+.pack{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--grain);background:#1d1d20;border-radius:14px;padding:12px 14px;cursor:pointer;text-align:left;position:relative}
+.pack:hover{border-color:var(--bucket)}
+.pack small{display:block;color:var(--ash);font-size:12.5px}
+.pack .p{font-weight:600}
+.pack .tag{position:absolute;top:-9px;right:12px;background:var(--bucket);color:var(--bucket-ink);font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px}
+.namein{width:100%;font:inherit;font-size:17px;padding:12px 14px;border-radius:12px;border:1px solid var(--grain);background:#1d1d20;color:var(--paper);margin-bottom:12px}
+.lightbox{padding:0;background:none;border:0;max-width:min(92vw,520px)}
+.lightbox img{width:100%;border-radius:14px}
+.small{font-size:13px;color:var(--ash)}
+@media (max-width:600px){.chat{border:0}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="shell">
+    <a class="brand" href="/"><img src="/assets/mark.png" alt=""><span>BUCKSWOOD</span></a>
+    <nav class="tabs" aria-label="Main"><a href="/">Home</a><a href="/#all">Series</a></nav>
+  </div>
+</header>
+
+<div id="gate" class="gate" hidden></div>
+
+<main class="chat" id="chat" hidden>
+  <div class="chead">
+    <a class="back" id="back" href="/" aria-label="Back to the series"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></a>
+    <div class="who"><b id="c-title"></b><small id="c-sub"></small></div>
+    <span class="bal" id="c-bal"></span>
+    <button class="menu" id="c-menu" type="button">Episodes</button>
+  </div>
+  <div class="feed" id="feed" aria-live="polite"></div>
+</main>
+<button class="skip" id="skip" type="button">Tap to skip ›</button>
+
+<dialog id="eps" aria-label="Episodes">
+  <button class="x" type="button" aria-label="Close">×</button>
+  <h2>Episodes</h2>
+  <p class="sub" id="eps-sub"></p>
+  <div class="eplist" id="eplist"></div>
+  <p class="small" style="margin-top:14px"><button class="linkish" id="restart" type="button" style="background:none;border:0;color:var(--ash);text-decoration:underline;cursor:pointer;padding:0;font-size:13px">Start the chat over</button> (your unlocked episodes stay unlocked)</p>
+</dialog>
+
+<dialog id="coins" aria-label="Coins">
+  <button class="x" type="button" aria-label="Close">×</button>
+  <h2>Get coins</h2>
+  <p class="sub" id="coins-sub"></p>
+  <div class="packs" id="packs"></div>
+  <p class="small" id="coins-msg" role="status" style="margin-top:12px">Payment through Stripe · <a href="/agb">Terms</a> · <a href="/widerruf">Withdrawal</a></p>
+</dialog>
+
+<dialog id="name" aria-label="Your name">
+  <h2 id="name-h">Before we start</h2>
+  <p class="sub" id="name-sub">What should they call you?</p>
+  <form id="name-form" method="dialog">
+    <input class="namein" id="name-in" maxlength="20" autocomplete="given-name" placeholder="Your first name">
+    <button class="btn btn-spot" type="submit" style="width:100%">Start the chat</button>
+  </form>
+</dialog>
+
+<dialog id="lightbox" class="lightbox"><img id="lb-img" alt=""></dialog>
+<audio id="player" preload="none"></audio>
+
+<script src="/assets/consent.js"></script>
+<script src="/assets/catalog.js"></script>
+<script src="/assets/account.js" defer></script>
+<script>
+(function(){
+  var BW=window.BW,$=function(id){return document.getElementById(id)};
+  var params=new URLSearchParams(location.search),SID=(params.get('s')||'').replace(/[^a-z0-9-]/g,'');
+  var KEY='bw-story-'+SID,data=null,state=load(),flags={},anim=null,fast=false;
+  var feed=$('feed'),player=$('player'),playing=null;
+  var series=BW.series.filter(function(s){return s.id===SID})[0];
+
+  function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+  state.picks=state.picks||{};state.seen=state.seen||{};
+
+  function api(method,body){
+    return fetch('/api/story'+(method==='GET'?'?s='+encodeURIComponent(SID):''),{
+      method:method,credentials:'same-origin',
+      headers:BW.auth(method==='GET'?{}:{'Content-Type':'application/json'}),
+      body:method==='GET'?undefined:JSON.stringify(body)
+    }).then(function(r){return r.json().then(function(d){d._status=r.status;return d})}).catch(function(){return {error:'No connection. Please try again.',_status:0}});
+  }
+
+  // ---- conditions and flags ----------------------------------------------------
+  // "love>=3&&!told": numbers compare, a bare name means "more than 0".
+  function test(cond){
+    if(!cond)return true;
+    return String(cond).split('&&').every(function(c){
+      c=c.trim();var neg=c[0]==='!';if(neg)c=c.slice(1);
+      var m=/^([a-z_]+)(>=|<=|==|>|<)?(-?\d+)?$/.exec(c);if(!m)return false;
+      var v=flags[m[1]]||0,n=Number(m[3]||0),r;
+      switch(m[2]){case '>=':r=v>=n;break;case '<=':r=v<=n;break;case '==':r=v===n;break;case '>':r=v>n;break;case '<':r=v<n;break;default:r=v>0}
+      return neg?!r:r;
+    });
+  }
+  function apply(set){Object.keys(set||{}).forEach(function(k){flags[k]=(flags[k]||0)+Number(set[k]||0)})}
+  function you(t){return String(t||'').replace(/\{name\}/g,state.name||'you')}
+
+  // One chapter as a flat list of things to show, given the picks so far.
+  // Flags change at the pick, so later conditions see the choice.
+  function items(ch){
+    var out=[];
+    out.push({divider:ch});
+    (ch.msgs||[]).forEach(function(m){if(test(m.if)){out.push(m);apply(m.set)}});
+    if(ch.choice){
+      var pick=state.picks[ch.n];
+      out.push({choice:ch,pick:pick});
+      if(pick!==undefined){
+        var o=ch.choice.opts[pick];
+        if(o){
+          out.push({f:'you',t:o.say||o.t});
+          apply(o.set);
+          (o.msgs||[]).forEach(function(m){if(test(m.if)){out.push(m);apply(m.set)}});
+        }
+      }
+    }
+    if(!ch.choice||state.picks[ch.n]!==undefined){
+      (ch.after||[]).forEach(function(m){if(test(m.if)){out.push(m);apply(m.set)}});
+      out.push({end:ch});
+    }
+    return out;
+  }
+
+  // ---- rendering ------------------------------------------------------------------
+  var lastFrom=null;
+  function avatar(el,who){
+    var c=data.cast[who]||{};
+    if(c.avatar)el.style.backgroundImage='url('+c.avatar+')';
+    else{el.textContent=(c.short||c.name||'?')[0];el.style.background=c.color||'#888'}
+  }
+  function bars(seed,n){
+    var out=[],h=0;for(var i=0;i<seed.length;i++)h=(h*31+seed.charCodeAt(i))>>>0;
+    for(var j=0;j<n;j++){h=(h*1103515245+12345)>>>0;out.push(6+(h>>>16)%22)}
+    return out;
+  }
+  function fmt(s){s=Math.max(0,Math.round(s||0));return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
+  function render(it,animate){
+    var el;
+    if(it.divider){
+      lastFrom=null;
+      el=document.createElement('div');el.className='divider';
+      el.innerHTML='<span class="label"></span><h3></h3><small></small>';
+      el.querySelector('.label').textContent='Episode '+it.divider.n;
+      el.querySelector('h3').textContent=it.divider.title;
+      el.querySelector('small').textContent=it.divider.date||'';
+    }else if(it.sys){
+      lastFrom=null;el=document.createElement('div');el.className='sys';el.textContent=you(it.sys);
+    }else if(it.choice){
+      lastFrom=null;
+      if(it.pick!==undefined)return null;
+      el=document.createElement('div');el.className='choice';
+      var q=document.createElement('div');q.className='q';q.textContent=it.choice.choice.q||'What do you answer?';el.appendChild(q);
+      it.choice.choice.opts.forEach(function(o,i){
+        var b=document.createElement('button');b.type='button';b.textContent=you(o.t);
+        b.addEventListener('click',function(){
+          state.picks[it.choice.n]=i;save();
+          rebuild(true);
+        });
+        el.appendChild(b);
+      });
+    }else if(it.end){
+      lastFrom=null;el=endCard(it.end);
+    }else{
+      var me=it.f==='you',c=data.cast[it.f]||{};
+      el=document.createElement('div');el.className='row'+(me?' me':'')+(lastFrom===it.f?' cont':'');
+      lastFrom=it.f;
+      if(!me){var av=document.createElement('span');av.className='av';avatar(av,it.f);el.appendChild(av)}
+      var col=document.createElement('div');col.className='col';el.appendChild(col);
+      if(!me){var nm=document.createElement('span');nm.className='name';nm.textContent=c.short||c.name||it.f;col.appendChild(nm)}
+      if(it.img){
+        var pb=document.createElement('button');pb.type='button';pb.className='bub pic';
+        var im=document.createElement('img');im.alt=it.alt||it.t||'Photo';im.loading='lazy';im.src=it.img;pb.appendChild(im);
+        if(it.t){var cap=document.createElement('span');cap.textContent=you(it.t);pb.appendChild(cap)}
+        pb.addEventListener('click',function(){$('lb-img').src=it.img;$('lightbox').showModal()});
+        col.appendChild(pb);
+      }else if(it.audio){
+        var vm=document.createElement('div');vm.className='bub vm';
+        vm.innerHTML='<button class="pl" type="button" aria-label="Play voice memo"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button><span class="bars"></span><span class="d"></span>';
+        var bs=vm.querySelector('.bars');bars(it.audio,28).forEach(function(h){var i=document.createElement('i');i.style.height=h+'px';bs.appendChild(i)});
+        vm.querySelector('.d').textContent=fmt(it.d);
+        vm.querySelector('.pl').addEventListener('click',function(){toggle(vm,it)});
+        col.appendChild(vm);
+        if(it.t){
+          var tb=document.createElement('button');tb.type='button';tb.className='tr';tb.textContent='Show text';
+          var tt=document.createElement('div');tt.className='trtext';tt.hidden=true;tt.textContent=you(it.t);
+          tb.addEventListener('click',function(){tt.hidden=!tt.hidden;tb.textContent=tt.hidden?'Show text':'Hide text'});
+          col.appendChild(tb);col.appendChild(tt);
+        }
+      }else{
+        var b2=document.createElement('div');b2.className='bub';b2.textContent=you(it.t);col.appendChild(b2);
+      }
+    }
+    if(animate)el.classList.add('pop');
+    feed.appendChild(el);
+    return el;
+  }
+
+  // ---- voice memos ----------------------------------------------------------------
+  var PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',PAUSE='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
+  function toggle(vm,it){
+    if(playing&&playing.vm===vm){if(player.paused)player.play();else player.pause();return}
+    if(playing){playing.vm.querySelector('.pl').innerHTML=PLAY;paint(playing.vm,0)}
+    playing={vm:vm,it:it};player.src=it.audio;player.play().catch(function(){});
+  }
+  function paint(vm,frac){var b=vm.querySelectorAll('.bars i'),k=Math.round(frac*b.length);b.forEach(function(x,i){x.classList.toggle('on',i<k)})}
+  player.addEventListener('play',function(){if(playing)playing.vm.querySelector('.pl').innerHTML=PAUSE});
+  player.addEventListener('pause',function(){if(playing)playing.vm.querySelector('.pl').innerHTML=PLAY});
+  player.addEventListener('timeupdate',function(){if(playing&&player.duration){paint(playing.vm,player.currentTime/player.duration);playing.vm.querySelector('.d').textContent=fmt(player.duration-player.currentTime)}});
+  player.addEventListener('ended',function(){if(playing){paint(playing.vm,0);playing.vm.querySelector('.d').textContent=fmt(playing.it.d||player.duration);playing.vm.querySelector('.pl').innerHTML=PLAY}});
+
+  // ---- the end of an episode ------------------------------------------------------
+  function info(n){return data.chapters.filter(function(c){return c.n===n})[0]}
+  function endCard(ch){
+    var el=document.createElement('div');el.className='endcard';
+    var next=info(ch.n+1),m;
+    if(ch.ending||ch.n>=data.last||!next){
+      var ending=(ch.endings||[]).filter(function(e){return test(e.if)})[0];
+      if(ch.n>=data.last||ch.ending){
+        el.classList.add('final');
+        el.innerHTML='<span class="label">The end</span><h3></h3><p></p><div class="row2"></div>';
+        el.querySelector('h3').textContent=ending?ending.title:'The End';
+        el.querySelector('p').textContent=ending?you(ending.text):'Thank you for playing.';
+        var again=document.createElement('button');again.className='btn';again.type='button';again.textContent='Play again, choose differently';
+        again.addEventListener('click',restart);el.querySelector('.row2').appendChild(again);
+        var more=document.createElement('a');more.className='btn btn-spot';more.href='/#all';more.textContent='More series';el.querySelector('.row2').appendChild(more);
+        return el;
+      }
+    }
+    el.innerHTML='<span class="label"></span><h3></h3><p></p><div class="row2"></div><span class="msg" role="status"></span>';
+    el.querySelector('.label').textContent='Episode '+ch.n+' complete';
+    var row=el.querySelector('.row2');m=el.querySelector('.msg');
+    if(!next||next.soon){
+      el.querySelector('h3').textContent='Episode '+(ch.n+1)+' is coming soon';
+      el.querySelector('p').textContent='New episodes of the chat come out every few days. Your choices are saved on this device.';
+      return el;
+    }
+    el.querySelector('h3').textContent='Episode '+next.n+': '+next.title;
+    var b=document.createElement('button');b.type='button';b.className='btn btn-spot';row.appendChild(b);
+    if(next.open){
+      el.querySelector('p').textContent='The story continues.';
+      b.textContent='Continue';
+      b.addEventListener('click',function(){go(next.n)});
+    }else if(data.coins>=data.price){
+      el.querySelector('p').textContent='Unlock it for '+data.price+' coins and keep it for good. You have '+data.coins+' coins.';
+      b.textContent='Unlock for '+data.price+' coins';
+      b.addEventListener('click',function(){unlock(next.n,b,m)});
+    }else{
+      el.querySelector('p').textContent='Each new episode of the chat costs '+data.price+' coins (about $0.10). Premium includes every episode.';
+      b.textContent='Get coins';
+      b.addEventListener('click',openCoins);
+    }
+    if(!next.open&&!data.premium){
+      var p=document.createElement('a');p.className='btn';p.href='/premium';p.textContent='Premium: all included';row.appendChild(p);
+    }
+    return el;
+  }
+  function unlock(n,b,m){
+    b.disabled=true;m.textContent='';
+    api('POST',{s:SID,ch:n}).then(function(d){
+      if(d.ok){take(d);if(!d.premium)BW.track('UnlockContent',{content_ids:[SID+'-chat-'+n],content_name:data.title+' – Story Chat '+n,content_type:'product',coins:data.price});go(n)}
+      else{if(d.chapters)take(d);b.disabled=false;m.textContent=d.error||'That did not work.';if(d.need)openCoins()}
+    });
+  }
+
+  // ---- building the feed ----------------------------------------------------------
+  // state.cur is the episode being played. Earlier episodes appear at once (without their
+  // end cards); in the current one everything already seen appears at once, and new
+  // messages arrive one by one.
+  function rebuild(animate){
+    clearTimeout(anim);fast=false;$('skip').classList.remove('show');
+    feed.textContent='';flags={};lastFrom=null;
+    var intro=document.createElement('div');intro.className='intro';
+    intro.innerHTML='<b>Story Chat.</b> ';intro.appendChild(document.createTextNode(you(data.you||'')));
+    feed.appendChild(intro);
+    var have=data.content.map(function(c){return c.n});
+    if(!have.length)return;
+    state.cur=Math.max(have[0],Math.min(state.cur||have[0],have[have.length-1]));
+    var queue=[];
+    data.content.forEach(function(ch){
+      if(ch.n>state.cur)return;
+      var list=items(ch);
+      if(ch.n<state.cur){list.forEach(function(it){if(!it.end)render(it,false)});return}
+      var seen=state.seen[ch.n]||0;
+      list.forEach(function(it,k){k<seen?render(it,false):queue.push({it:it,ch:ch.n,k:k})});
+    });
+    $('c-sub').textContent=subline();
+    play(queue,animate);
+  }
+  function subline(){return 'Story Chat · Episode '+(state.cur||data.first)+' of '+data.last}
+  function delay(it){
+    if(fast||it.divider||it.end||it.choice||it.f==='you')return it.divider?350:150;
+    if(it.sys)return 500;
+    if(it.img)return 1300;if(it.audio)return 1500;
+    return Math.min(2400,600+String(it.t||'').length*28);
+  }
+  function play(queue,animate){
+    if(!queue.length){scrollEnd(false);return}
+    if(!animate){queue.forEach(function(q){render(q.it,false);mark(q)});scrollEnd(false);return}
+    $('skip').classList.add('show');
+    var typing=null;
+    (function step(){
+      var q=queue.shift();
+      if(!q){$('skip').classList.remove('show');return}
+      var showTyping=!fast&&q.it.f&&q.it.f!=='you';
+      if(showTyping){typing=typingRow(q.it.f);scrollEnd(true)}
+      anim=setTimeout(function(){
+        if(typing){typing.remove();typing=null}
+        render(q.it,true);mark(q);scrollEnd(true);
+        $('c-sub').textContent=subline();
+        if(q.it.choice&&q.it.pick===undefined){$('skip').classList.remove('show');return}
+        step();
+      },delay(q.it));
+    })();
+  }
+  // Open the next episode: only the new messages animate, the rest stays where it is.
+  function go(n){
+    state.cur=n;save();
+    var cards=feed.querySelectorAll('.endcard');if(cards.length)cards[cards.length-1].remove();
+    var ch=data.content.filter(function(c){return c.n===n})[0];if(!ch){rebuild(true);return}
+    lastFrom=null;
+    var list=items(ch),seen=state.seen[n]||0,queue=[];
+    list.forEach(function(it,k){k<seen?render(it,false):queue.push({it:it,ch:n,k:k})});
+    $('c-sub').textContent=subline();
+    play(queue,true);
+  }
+  function mark(q){if((state.seen[q.ch]||0)<q.k+1){state.seen[q.ch]=q.k+1;save()}}
+  function typingRow(who){
+    var el=document.createElement('div');el.className='row'+(lastFrom===who?' cont':'');
+    var av=document.createElement('span');av.className='av';avatar(av,who);el.appendChild(av);
+    var b=document.createElement('div');b.className='bub typing';b.innerHTML='<i></i><i></i><i></i>';el.appendChild(b);
+    feed.appendChild(el);return el;
+  }
+  function scrollEnd(smooth){requestAnimationFrame(function(){scrollTo({top:document.body.scrollHeight,behavior:smooth?'smooth':'auto'})})}
+  $('skip').addEventListener('click',function(){fast=true});
+  feed.addEventListener('click',function(e){if(!e.target.closest('button,a'))fast=true});
+
+  function restart(){
+    state.picks={};state.seen={};state.cur=0;save();
+    $('eps').open&&$('eps').close();
+    rebuild(true);scrollTo({top:0});
+  }
+  $('restart').addEventListener('click',restart);
+
+  // ---- episodes list, coins -------------------------------------------------------
+  $('c-menu').addEventListener('click',function(){
+    var l=$('eplist');l.textContent='';
+    $('eps-sub').textContent=data.premium?'Premium: every episode is included.':'Episode '+data.free+' is free. Every later episode costs '+data.price+' coins.';
+    data.chapters.forEach(function(c){
+      var b=document.createElement('button');b.type='button';
+      b.innerHTML='<b></b><span></span><small></small>';
+      b.querySelector('b').textContent=c.n;
+      b.querySelector('span').textContent=c.soon?'Coming soon':c.title;
+      var seen=(state.seen[c.n]||0)>0;
+      b.querySelector('small').textContent=c.soon?'':c.open?(seen?'Played':'Unlocked'):(c.free?'Free':data.price+' coins');
+      b.disabled=!seen||c.n>(state.cur||0);
+      b.addEventListener('click',function(){$('eps').close();var d=feed.querySelectorAll('.divider')[data.content.findIndex(function(x){return x.n===c.n})];if(d)d.scrollIntoView({behavior:'smooth'})});
+      l.appendChild(b);
+    });
+    $('eps').showModal();
+  });
+  function openCoins(){
+    var list=$('packs');list.textContent='';
+    $('coins-sub').textContent='One chat episode costs '+data.price+' coins. Coins never expire and work for video episodes too.';
+    BW.packs.forEach(function(p){
+      var b=document.createElement('button');b.type='button';b.className='pack';
+      b.innerHTML='<span><span class="coin"></span><b class="n"></b> <small></small></span><span class="p"></span>';
+      b.querySelector('.n').textContent=p.coins+' coins'+(p.extra?' · '+p.extra:'');
+      b.querySelector('small').textContent=Math.floor(p.coins/data.price)+' chat episodes';
+      b.querySelector('.p').textContent=p.price;
+      if(p.best)b.insertAdjacentHTML('beforeend','<span class="tag">Best value</span>');
+      b.addEventListener('click',function(){BW.buyCoins(p.id,SID,null,$('coins-msg'),'story')});
+      list.appendChild(b);
+    });
+    $('coins').showModal();
+  }
+  document.querySelectorAll('dialog .x').forEach(function(x){x.addEventListener('click',function(){x.closest('dialog').close()})});
+  document.querySelectorAll('dialog').forEach(function(d){d.addEventListener('click',function(e){if(e.target===d)d.close()})});
+
+  function take(d){
+    data=Object.assign(data||{},d);
+    var bal=$('c-bal');
+    bal.className='bal'+(data.premium?' premium':'');
+    if(data.premium)bal.textContent='Premium';
+    else{bal.innerHTML='<span class="coin"></span>';bal.appendChild(document.createTextNode(data.coins))}
+  }
+
+  // ---- gate: the season is not finished ------------------------------------------
+  function gate(d,msg){
+    var g=$('gate');g.hidden=false;g.textContent='';
+    if(series){var im=document.createElement('img');im.className='cv';im.alt='';im.src=BW.img(series.cover);g.appendChild(im)}
+    var h=document.createElement('h1');g.appendChild(h);var p=document.createElement('p');g.appendChild(p);
+    var row=document.createElement('div');row.className='row2';g.appendChild(row);
+    if(msg){h.textContent=series?series.title:'Story Chat';p.textContent=msg;row.innerHTML='<a class="btn" href="/">Back to all series</a>';return}
+    h.textContent='The season is over. The story isn\u2019t.';
+    p.textContent='After the finale of '+d.title+' the story goes on as a chat: the characters text you, send photos and voice memos, and your answers decide what happens next, up to episode '+d.last+'. It opens once you have all episodes of the season.';
+    var cast=document.createElement('div');cast.className='cast';
+    Object.keys(d.cast||{}).forEach(function(k){var c=d.cast[k];if(!c.avatar)return;var s=document.createElement('span');s.style.backgroundImage='url('+c.avatar+')';s.title=c.name;cast.appendChild(s)});
+    g.insertBefore(cast,row);
+    var a=document.createElement('a');a.className='btn btn-spot';a.href='/watch?ep='+SID+'-4';a.textContent='Watch episodes 4–6';row.appendChild(a);
+    var b=document.createElement('a');b.className='btn';b.href='/premium';b.textContent='Everything with Premium';row.appendChild(b);
+  }
+
+  // ---- start ------------------------------------------------------------------------
+  function start(){
+    api('GET').then(function(d){
+      if(d.error&&!d.chapters){gate(null,d.error);return}
+      take(d);
+      if(!d.season){gate(d);return}
+      $('chat').hidden=false;
+      $('c-title').textContent=d.title;
+      $('back').href='/watch?ep='+SID+'-6';
+      document.title=d.title+' – Story Chat | Buckswood Studios';
+      if(!state.name){
+        $('name-h').textContent=d.title+': Story Chat';
+        $('name-sub').textContent=you(d.you||'')+' What should they call you?';
+        $('name').showModal();
+        $('name-form').addEventListener('submit',function(){
+          state.name=($('name-in').value||'').trim().replace(/[<>]/g,'').slice(0,20)||'Alex';save();
+          BW.track('StoryChatStart',{content_ids:[SID+'-chat'],content_name:d.title+' – Story Chat'});
+          rebuild(true);
+        },{once:true});
+        return;
+      }
+      rebuild(true);
+    });
+  }
+  // Back from buying coins: credit the pack, then reload what is open.
+  var paid=params.get('paid');
+  if(paid){
+    history.replaceState(null,'','/story?s='+SID);
+    BW.activate(paid).then(start);
+  }else start();
+})();
+</script>
+</body>
+</html>

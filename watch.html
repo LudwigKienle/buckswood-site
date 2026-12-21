@@ -75,6 +75,13 @@ main.watch{max-width:1320px;margin:0 auto;padding:20px var(--gut-r) 0 var(--gut)
 .more{margin-top:34px}
 .more h3{font-size:19px;font-weight:600;margin-bottom:12px}
 .more .rail{grid-auto-columns:118px}
+.storycard{margin-top:16px;max-width:420px;display:flex;gap:14px;align-items:center;border-radius:16px;background:linear-gradient(135deg,#2a230c,#151517 60%);border:1px solid rgba(242,190,34,.35);padding:14px 16px;text-decoration:none}
+.storycard:hover{border-color:var(--bucket)}
+.storycard .ico{width:42px;height:42px;border-radius:50%;background:var(--bucket);color:var(--bucket-ink);display:grid;place-items:center;flex:none}
+.storycard .ico svg{width:20px;height:20px}
+.storycard b{display:block;font-size:15.5px;font-weight:600;letter-spacing:-.015em}
+.storycard small{display:block;color:var(--ash);font-size:13px;line-height:1.35;margin-top:2px}
+.next p{margin:0 0 12px;font-size:14px;color:var(--ash);line-height:1.4}
 .upsell{margin-top:30px;border-radius:18px;background:var(--film);padding:20px 22px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
 .upsell p{margin:0;max-width:34ch;font-size:15px}
 body.is-premium .upsell{display:none}
@@ -195,6 +202,12 @@ dialog .sub{text-align:center;color:var(--ash);margin:8px auto 22px;max-width:46
         <h4 id="next-title"></h4>
         <div class="row2"><button class="btn btn-spot btn-sm" id="next-now" type="button">Play now</button><button class="btn btn-sm" id="next-cancel" type="button">Cancel</button></div>
       </div>
+      <div class="next" id="storynext">
+        <span class="label" style="color:var(--bucket)">Season finale</span>
+        <h4>The story continues in chat</h4>
+        <p>Text with the characters, hear their voice memos and decide what happens next, up to episode 30.</p>
+        <div class="row2"><a class="btn btn-spot btn-sm" id="story-go" href="/">Open the chat</a><button class="btn btn-sm" id="story-later" type="button">Not now</button></div>
+      </div>
     </div>
     <div class="actions">
       <button class="act" id="prev" type="button"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 15l6-6 6 6"/></svg></span>Previous</button>
@@ -212,6 +225,7 @@ dialog .sub{text-align:center;color:var(--ash);margin:8px auto 22px;max-width:46
     <div class="tags" id="s-tags"></div>
     <div class="eps-head" id="episodes"><h3>Episodes</h3><span class="label" id="s-count"></span></div>
     <div class="epgrid" id="epgrid"></div>
+    <a class="storycard" id="storycard" href="/" hidden><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg></span><span><b>Story Chat: episodes 7–30</b><small id="storycard-text"></small></span></a>
     <div class="ad-slot" data-ad-slot="3007503253" aria-label="Advertisement"></div>
     <div class="upsell"><p><b>Watch everything without ads.</b> Premium unlocks every episode and removes every ad from €3.33 a month.</p><button class="btn btn-spot btn-sm" data-plans type="button">See Premium</button></div>
     <div class="more"><h3>More series</h3><div class="rail" id="more"></div></div>
@@ -394,7 +408,14 @@ dialog .sub{text-align:center;color:var(--ash);margin:8px auto 22px;max-width:46
       b.addEventListener('click',function(){go(PLAYLIST.indexOf(ep))});
       grid.appendChild(b);
     });
-    var soon=document.createElement('div');soon.className='soon';soon.textContent='Next ep. soon';grid.appendChild(soon);
+    if(!s.story){var soon=document.createElement('div');soon.className='soon';soon.textContent='Next ep. soon';grid.appendChild(soon)}
+    // Story Chat after the finale (see story.html): open once every episode can be watched.
+    var sc=document.getElementById('storycard');sc.hidden=!s.story;
+    if(s.story){
+      sc.href='/story?s='+encodeURIComponent(s.id);
+      var all=s.eps.every(function(x){return BW.canWatch(x)});
+      document.getElementById('storycard-text').textContent=all?'The season is yours. Chat with the characters and decide how the story goes on.':'After episode '+s.eps.length+' the story goes on as a chat with the characters. Opens with all episodes.';
+    }
     if(shownSeries!==s){
       shownSeries=s;
       var more=document.getElementById('more');more.textContent='';
@@ -500,12 +521,20 @@ dialog .sub{text-align:center;color:var(--ash);margin:8px auto 22px;max-width:46
   addEventListener('resize',function(){if(mgr){var s=size();mgr.resize(s.w,s.h,google.ima.ViewMode.NORMAL)}});
 
   // ---- up next ---------------------------------------------------------------
-  function clearCountdown(){clearInterval(countdown);countdown=null;upnext.classList.remove('show')}
+  function clearCountdown(){clearInterval(countdown);countdown=null;upnext.classList.remove('show');document.getElementById('storynext').classList.remove('show')}
+  document.getElementById('story-later').addEventListener('click',clearCountdown);
   video.addEventListener('ended',function(){
     if(!stage.classList.contains('ad')){var de=PLAYLIST[cur];if(de)BW.track('EpisodeCompleted',{content_ids:[de.id],content_name:de.series.title+' – Episode '+de.n,content_category:de.series.title,episode:de.n})}
     if(stage.classList.contains('ad'))return;
     if(loader)loader.contentComplete();
     BW.saveProgress(PLAYLIST[cur].id,video.duration,video.duration);
+    var fin=PLAYLIST[cur];
+    if(fin.series.story&&fin.n===fin.series.eps.length){
+      document.getElementById('story-go').href='/story?s='+encodeURIComponent(fin.series.id);
+      document.getElementById('storynext').classList.add('show');
+      BW.track('StoryChatOffer',{content_ids:[fin.series.id+'-chat'],content_name:fin.series.title+' – Story Chat'});
+      return;
+    }
     if(cur>=PLAYLIST.length-1)return;
     var n=PLAYLIST[cur+1],left=5;
     document.getElementById('next-title').textContent=n.series.title+' · Episode '+n.n;
