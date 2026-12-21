@@ -66,5 +66,11 @@ app. So on **iOS** Premium is sold only through Apple:
   Privacy Policy and "Restore purchases"; "Manage subscription" opens Apple's page.
 - Members from buckswood.art can still sign in (multiplatform service, 3.1.3(b)).
 
-**Android** has no Google Play Billing yet, so it sells nothing and shows no prices
-(members sign in). Coins are web-only.
+**Android (from 1.1):** Premium is the Google Play subscription
+`art.buckswood.premium.monthly` with base plan `monthly` (Play Console → Monetize →
+Subscriptions). The app buys it through Google Play Billing (same plugin, which
+acknowledges the purchase) and sends the purchase token to `POST /api/google`. The server
+asks the Android Publisher API (`purchases.subscriptionsv2`) and returns a session token
+with the expiry, like `/api/apple`. Needs env `GOOGLE_PLAY_SERVICE_ACCOUNT` (JSON key of
+a service account invited in Play Console → Users and permissions with "View financial
+data"). Members from buckswood.art can still sign in. Coins are web-only.
