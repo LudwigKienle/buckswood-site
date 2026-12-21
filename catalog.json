@@ -1,12 +1,88 @@
 {
  "freeEpisodes": 3,
  "episodeCoins": 30,
- "updated": "2026-12-20",
+ "updated": "2026-12-21",
  "series": [
+  {
+   "id": "just-a-cook",
+   "title": "Just a Cook",
+   "rank": 1,
+   "tags": [
+    "Hidden billionaire",
+    "Soldier",
+    "Betrayal"
+   ],
+   "hook": "She called him \"just a cook.\" He owns the whole town.",
+   "logline": "For twelve years Jack Reardon cooked for soldiers, and that is all his wife Megan thinks he is. On Christmas Eve he comes home early and finds his best friend Rhett carving the turkey at the head of his table, wearing Jack's grandfather's watch, while Megan slides the divorce papers across. What nobody in town knows: Reardon is his mother's maiden name. Jack is the only son of Walter Ashcombe, founder of Ashcombe Industries, the plant the whole town works for, and on January first all of it becomes his. Rhett is counting on the Ashcombe Foundation to back him at its New Year's Eve gala, where the new chairman will be revealed. A story of a hidden heir, a wife and a best friend who betrayed him, a soldier's widow and the best pancakes in the Army.",
+   "cover": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/b1dd7c8f-47ad-439b-9f04-1a1d19e9a7c7.jpg",
+   "loop": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/49c17cf3-9190-47cd-88c5-0e7c92f9d4c1.mp4",
+   "episodes": [
+    {
+     "id": "just-a-cook-1",
+     "n": 1,
+     "title": "He came home for Christmas. His best friend was carving his turkey.",
+     "length": "2:00",
+     "date": "2026-12-21",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/b1dd7c8f-47ad-439b-9f04-1a1d19e9a7c7.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/8fabfb11-1506-4374-9fd9-5dd5fc6167b5.mp4"
+    },
+    {
+     "id": "just-a-cook-2",
+     "n": 2,
+     "title": "He made him wash trucks. One phone call later.",
+     "length": "2:00",
+     "date": "2026-12-21",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/76286bfa-1645-4532-ab42-fb78b8da0928.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/53e88a06-c673-423d-ae11-035184d92f0d.mp4"
+    },
+    {
+     "id": "just-a-cook-3",
+     "n": 3,
+     "title": "\"The new chairman is in this room.\"",
+     "length": "2:00",
+     "date": "2026-12-21",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/409c45d4-d97b-47fc-9a49-27e70386bd0a.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/3a60dab3-6f05-4386-af73-a218b2e4deb8.mp4"
+    },
+    {
+     "id": "just-a-cook-4",
+     "n": 4,
+     "title": "The cook walked out. The room stood up.",
+     "length": "2:00",
+     "date": "2026-12-21",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/e53cbe9f-ea38-44de-9dff-05f9ca5b9f21.jpg",
+     "locked": true
+    },
+    {
+     "id": "just-a-cook-5",
+     "n": 5,
+     "title": "\"I want half.\" She signed this twelve years ago.",
+     "length": "2:00",
+     "date": "2026-12-21",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/cad4f042-f233-4d70-b19f-ef9614876b84.jpg",
+     "locked": true
+    },
+    {
+     "id": "just-a-cook-6",
+     "n": 6,
+     "title": "\"My dad makes the best pancakes in the Army.\"",
+     "length": "2:00",
+     "date": "2026-12-21",
+     "isNew": true,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/081cdf5d-faeb-468f-a9a2-bf82885f36ec.jpg",
+     "locked": true
+    }
+   ]
+  },
   {
    "id": "the-engraving",
    "title": "The Engraving",
-   "rank": 1,
+   "rank": 2,
    "tags": [
     "Christmas",
     "Hidden billionaire",
@@ -82,7 +158,7 @@
   {
    "id": "the-santa-suit",
    "title": "The Santa Suit",
-   "rank": 2,
+   "rank": 3,
    "tags": [
     "Christmas",
     "Hidden billionaire",
@@ -158,7 +234,7 @@
   {
    "id": "last-chair",
    "title": "Last Chair",
-   "rank": 3,
+   "rank": 4,
    "tags": [
     "Hidden billionaire",
     "Winter",
@@ -234,7 +310,7 @@
   {
    "id": "the-ladder",
    "title": "The Ladder",
-   "rank": 4,
+   "rank": 5,
    "tags": [
     "Christmas",
     "Hidden billionaire",
@@ -310,7 +386,7 @@
   {
    "id": "the-coat-check",
    "title": "The Coat Check",
-   "rank": 6,
+   "rank": 7,
    "tags": [
     "New Year",
     "Hidden billionaire",
@@ -386,7 +462,7 @@
   {
    "id": "the-emergency-date",
    "title": "The Emergency Date",
-   "rank": 7,
+   "rank": 8,
    "tags": [
     "Hidden billionaire",
     "Romance",
@@ -462,7 +538,7 @@
   {
    "id": "the-tree-guy",
    "title": "The Tree Guy",
-   "rank": 5,
+   "rank": 6,
    "tags": [
     "Christmas",
     "Hidden billionaire",
@@ -538,7 +614,7 @@
   {
    "id": "the-shoe-shine",
    "title": "The Shoe Shine",
-   "rank": 8,
+   "rank": 9,
    "tags": [
     "Hidden billionaire",
     "Cinderella",
@@ -614,7 +690,7 @@
   {
    "id": "the-homecoming",
    "title": "The Homecoming",
-   "rank": 9,
+   "rank": 10,
    "tags": [
     "Hidden billionaire",
     "Soldier",
@@ -690,7 +766,7 @@
   {
    "id": "the-name-tag",
    "title": "The Name Tag",
-   "rank": 10,
+   "rank": 11,
    "tags": [
     "Undercover boss",
     "Workplace",
@@ -766,7 +842,7 @@
   {
    "id": "the-red-dress",
    "title": "The Red Dress",
-   "rank": 11,
+   "rank": 12,
    "tags": [
     "Mafia",
     "Revenge",
@@ -842,7 +918,7 @@
   {
    "id": "the-last-signature",
    "title": "The Last Signature",
-   "rank": 12,
+   "rank": 13,
    "tags": [
     "Divorce",
     "Revenge",
@@ -918,7 +994,7 @@
   {
    "id": "ask-me-in",
    "title": "Ask Me In",
-   "rank": 13,
+   "rank": 14,
    "tags": [
     "Romance",
     "Supernatural",
@@ -994,7 +1070,7 @@
   {
    "id": "the-new-cleaner",
    "title": "The New Cleaner",
-   "rank": 14,
+   "rank": 15,
    "tags": [
     "Hidden identity",
     "Revenge",
@@ -1040,7 +1116,7 @@
   {
    "id": "the-anniversary",
    "title": "The Anniversary",
-   "rank": 15,
+   "rank": 16,
    "tags": [
     "Betrayal",
     "Divorce",
@@ -1066,7 +1142,7 @@
   {
    "id": "the-worn-jacket",
    "title": "The Worn Jacket",
-   "rank": 16,
+   "rank": 17,
    "tags": [
     "Hidden millionaire",
     "Respect",
@@ -1092,7 +1168,7 @@
   {
    "id": "written-off",
    "title": "Written Off",
-   "rank": 17,
+   "rank": 18,
    "tags": [
     "Ageism",
     "Hidden investor",
@@ -1118,7 +1194,7 @@
   {
    "id": "sisters-at-the-stove",
    "title": "Sisters at the Stove",
-   "rank": 18,
+   "rank": 19,
    "tags": [
     "Family secrets",
     "Sisters",
@@ -1144,7 +1220,7 @@
   {
    "id": "the-wedding-bill",
    "title": "The Wedding Bill",
-   "rank": 19,
+   "rank": 20,
    "tags": [
     "Family",
     "Wedding",
@@ -1170,7 +1246,7 @@
   {
    "id": "the-night-nurse",
    "title": "The Night Nurse",
-   "rank": 20,
+   "rank": 21,
    "tags": [
     "Hidden identity",
     "Hospital",
@@ -1196,7 +1272,7 @@
   {
    "id": "the-reunion",
    "title": "The Reunion",
-   "rank": 21,
+   "rank": 22,
    "tags": [
     "Hidden identity",
     "Revenge",
