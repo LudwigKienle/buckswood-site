@@ -3,18 +3,18 @@
 // POST /api/pitch after the right password. Revenue and subscriber numbers are added
 // live from Stripe by api/pitch.js; everything else is edited here.
 export const PRIVATE = {
-  asOf: '19 December 2026',
+  asOf: '21 December 2026',
 
   team: [
-    {name: 'Ludwig Kienle', role: 'Founder · Story, AI pipeline, VFX and backend'},
+    {name: 'Ludwig Kienle', role: 'Founder · Writer, director, VFX and AI pipeline'},
     {name: 'Adrian Topol', role: 'Managing partner · Sales and representation, finance'},
-    {name: 'Erdi Gülac', role: 'Managing partner · Scale and Meta marketing'},
+    {name: 'Erdi Gülac', role: 'Managing partner · Scale and growth'},
     {name: 'Li Wolfgang Schiffer', role: 'Business development · Sales and talent'},
-    {name: 'Neel Ghodke', role: 'Production and backend · Microdramas'}
+    {name: 'Neel Ghodke', role: 'Production lead · Daily microdrama releases'}
   ],
 
   network: [
-    {h: 'Sister studio Badaboom', p: 'Same model in German: 224k Instagram and 264k Facebook followers (18 Dec). Joining forces in one company, with shared payments and tooling.'},
+    {h: 'Sister studio Badaboom', p: 'Same model in German: 224k Instagram and 264k Facebook followers (18 Dec). Shared tooling and production know-how.'},
     {h: 'AI tool partners', p: 'Creator and affiliate programs with Higgsfield and ElevenLabs; introduction to the Higgsfield Creators team.'},
     {h: 'CapCut (ByteDance)', p: 'Brand partnerships team confirmed a place in the CapCut Creative Partner Program (17 Dec).'}
   ],

@@ -3,7 +3,7 @@
 // Sensitive numbers do NOT go here (this file is public): they live in
 // api/_pitch-private.js and are only sent after the password (see api/pitch.js).
 window.PITCH = {
-  asOf: '19 December 2026',
+  asOf: '21 December 2026',
 
   links: {
     website: 'https://www.buckswood.art',
@@ -16,14 +16,14 @@ window.PITCH = {
 
   // 1 · Who we are
   team: [
-    {name: 'Ludwig Kienle', role: 'Founder · Writer & Director', text: 'Writes and directs every series and built the AI production pipeline behind it.'},
-    {name: 'Li Schiffer', role: 'Business Development & Talent', text: 'Brand partnerships, platforms and the creative network around the studio.'},
-    {name: 'Partners', role: 'Production · Growth · Sales', text: 'Managing partners for sales and representation, paid social growth, and a production and backend lead.'}
+    {name: 'Ludwig Kienle', role: 'Founder · Writer, Director & VFX', text: 'Writes and directs every series, supervises the visual effects and built the AI production pipeline behind it.'},
+    {name: 'Li Wolfgang Schiffer', role: 'Business Development & Talent', text: 'Brand partnerships, platforms, talent and the creative network around the studio.'},
+    {name: 'Studio partners', role: 'Sales · Finance · Production', text: 'Two managing partners for sales, representation and finance, and a production lead who runs the daily releases.'}
   ],
   dna: [
     {h: 'Stories people finish', p: 'Two-minute episodes built around one feeling: the moment the room finds out who someone really is. Every episode ends on a cliffhanger.'},
-    {h: 'Studio speed', p: 'Script, cast, sets, edit and subtitles in one AI pipeline. A complete six-episode series goes from idea to release in about a day.'},
-    {h: 'Cinema, not slop', p: 'Close-ups, acting direction and real continuity of faces and sets. Every episode is labelled as AI-made, and audiences still ask for Part 4.'}
+    {h: 'Directed, not generated', p: 'We work like a film crew: script, casting, acting direction, camera language, VFX and the final cut. Close-ups and real continuity of faces and sets. AI replaces the camera and the set, not the filmmaker.'},
+    {h: 'Studio speed', p: 'Script, cast, sets, edit and subtitles in one pipeline we built ourselves. A complete six-episode series goes from idea to release in about a day.'}
   ],
 
   // 2 · The story so far (oldest first)
@@ -34,13 +34,13 @@ window.PITCH = {
     {date: '14 Dec', h: '11.8M views', p: 'A single episode reaches 5.4M views on Instagram. 238k followers. TikTok and the iOS/Android app are started.'},
     {date: '15–17 Dec', h: 'Five series in three days', p: 'The Santa Suit, Last Chair, The Shoe Shine, The Tree Guy and The Coat Check: 30 episodes produced and released.'},
     {date: '16–17 Dec', h: 'Industry knocks', p: 'Talks with CapCut (ByteDance) and a US brand-integration agency. Buckswood is offered a place in the CapCut Creative Partner Program.'},
-    {date: '19 Dec', h: '471k followers', p: 'Instagram grows from 7k to 471k followers in under three weeks. YouTube from 3.2k to 37k subscribers.'}
+    {date: '21 Dec', h: '500K+ followers', p: 'Instagram grows from 7k to 524k followers in three weeks. YouTube from 3.2k to 40k subscribers.'}
   ],
 
   // 3 · Traction & numbers (public)
   kpis: [
-    {v: '471k', l: 'Instagram followers', s: 'from ~7k on 30 Nov'},
-    {v: '37.2k', l: 'YouTube subscribers', s: 'from 3.2k on 30 Nov'},
+    {v: '524k', l: 'Instagram followers', s: 'from ~7k on 30 Nov'},
+    {v: '40.2k', l: 'YouTube subscribers', s: 'from 3.2k on 30 Nov'},
     {v: '10.7M', l: 'views on our last 12 Reels', s: '16–18 Dec, in three days'},
     {v: '5.4M', l: 'views on a single episode', s: 'Instagram Reel'}
   ],
@@ -50,19 +50,21 @@ window.PITCH = {
     {v: '2.1M', l: 'views on one Reel within three days'},
     {v: '4', l: 'platforms: Instagram, YouTube, TikTok, Facebook'}
   ],
+  // Instagram is our main audience; age and gender are only available from YouTube Studio so far.
   demographics: {
-    note: 'YouTube Studio, 28 days to 2 Dec 2026',
+    note: 'US share from Instagram Insights (@buckswoodstudios); age and gender from YouTube Studio, 28 days to 2 Dec 2026',
     rows: [
-      {l: 'Age 65+', v: 61}, {l: 'Age 55–64', v: 20}, {l: 'Male', v: 56}, {l: 'From the US', v: 34}
+      {l: 'US (Instagram)', v: 70, t: '70%+'},
+      {l: 'Male (YouTube)', v: 56}, {l: 'Age 55+ (YouTube)', v: 81}, {l: 'Age 65+ (YouTube)', v: 61}
     ],
-    text: 'An audience that advertisers find hard to reach on social video: older, US-heavy, and willing to pay to see how the story ends.'
+    text: 'Mostly American, male-leaning and older: an audience that advertisers find hard to reach on social video, and one that pays to see how the story ends.'
   },
 
   // 4 · Business model
   revenue: [
     {h: 'Brand partnerships', now: 'In talks', p: 'Products written into the story instead of pre-roll ads: the brand becomes part of the scene the audience waits for.'},
     {h: 'Subscriptions', now: 'Live', p: 'Buckswood Premium: €4.99/month or €39.99/year. Every episode of every story, no ads.'},
-    {h: 'Pay per episode', now: 'Live', p: 'Coins from $2.99 unlock single finale episodes. One tap from the Reel to Part 4.'},
+    {h: 'Pay per episode', now: 'Live', p: 'Episodes 1–3 are free. Every further episode costs 30 coins (about $0.30): $2.99 buys 300 coins, enough for 10 episodes. One tap from the Reel to Part 4.'},
     {h: 'Advertising', now: 'Live', p: 'Display and pre-roll video ads for free viewers on buckswood.art; platform revenue programs on YouTube and Facebook.'},
     {h: 'Commissioned series', now: 'Live', p: 'Microdramas made for companies and agencies, delivered in 9:16 and 16:9 with commercial rights.'},
     {h: 'Distribution & licensing', now: 'Next', p: 'iOS and Android app, non-exclusive licensing of the back catalogue, localised versions for new markets.'}
@@ -70,8 +72,15 @@ window.PITCH = {
   funnel: [
     {h: 'Free on social', p: 'Parts 1–3 on Instagram, YouTube, TikTok and Facebook.'},
     {h: 'Tap “Part 4”', p: 'Link in the Reel and bio leads straight to the next episode.'},
-    {h: 'Pay to finish', p: 'Coins for one episode or Premium for everything.'},
+    {h: 'Pay to finish', p: '30 coins per episode, or Premium for everything.'},
     {h: 'Stay for the next story', p: 'A new series every few days keeps subscribers.'}
+  ],
+  // Coin packs as sold on buckswood.art (assets/catalog.js: PACKS, EP_COINS = 30)
+  coins: [
+    {price: '$2.99', coins: '300 coins', eps: '10 episodes'},
+    {price: '$6.99', coins: '800 coins (+15%)', eps: '26 episodes'},
+    {price: '$14.99', coins: '1,950 coins (+30%)', eps: '65 episodes'},
+    {price: '€4.99 / month', coins: 'Premium', eps: 'every episode, no ads'}
   ],
   models: [
     {h: 'Originals', p: 'Our own series, our own IP, monetised on every platform.'},
@@ -107,9 +116,17 @@ window.PITCH = {
     network: 'The creative and production network behind this is already in place: writers, directors, editors, a sister studio and partnerships with the AI tools we use.'
   },
 
+  // Partners we are looking for (slide before the closing)
+  partners: [
+    {h: 'AI studios', p: 'Production partners who add capacity on our pipeline and formats, so we can release more series in more languages.'},
+    {h: 'Agents & sales partners', p: 'Representation and business development in new markets, above all the US, where most of our audience lives.'},
+    {h: 'Sales & distribution', p: 'International sales and distribution partners for apps, platforms, streaming and licensing of the catalogue.'}
+  ],
+
   // 7 · Closing
   closing: {
-    h: 'From zero to 471k in under three weeks.',
+    h: 'From zero to 500K+ followers in under three weeks.',
+    cta: 'See the content for yourself: watch our series on Instagram and YouTube.',
     p: 'We have the audience, the pipeline and paying customers. Next is scale: more stories, more platforms, and partners who want to be part of them.',
     asks: ['Brand partnerships and product integrations', 'Distribution and platform partnerships', 'Commissioned series for companies and agencies', 'Strategic investment to scale production']
   }
