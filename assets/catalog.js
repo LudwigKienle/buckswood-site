@@ -308,6 +308,23 @@ window.BW = (function(){
     tags:series.reduce(function(a,s){s.tags.forEach(function(t){if(a.indexOf(t)<0)a.push(t)});return a},[]),
     find:function(id){return playlist.filter(function(e){return e.id===id})[0]},
     progress:function(){return read('bw-progress')||{}},
+    // Where "Keep watching" picks up: the last episode watched, or the next one of the same
+    // series once it was watched to the end. unlocked (optional, from BW.membership) is the
+    // fallback when this browser kept no progress, e.g. after Instagram's in-app browser.
+    resume:function(unlocked){
+      var p=read('bw-progress')||{},id=p._last,i=-1;
+      if(id)i=playlist.findIndex(function(e){return e.id===id});
+      if(i>=0){
+        var e=playlist[i],q=p[id],nx=playlist[i+1];
+        if(q&&q.d&&q.t>=q.d-3&&nx&&nx.series===e.series)return nx;
+        return e;
+      }
+      if(unlocked&&unlocked.length){
+        var last=unlocked[unlocked.length-1],k=playlist.findIndex(function(e){return e.id===last});
+        if(k>=0)return playlist[k];
+      }
+      return null;
+    },
     saveProgress:function(id,t,dur){var p=read('bw-progress')||{};p[id]={t:Math.floor(t),d:Math.floor(dur)};p._last=id;write('bw-progress',p)},
     membership:membership,
     isPremium:function(){return member.premium},
