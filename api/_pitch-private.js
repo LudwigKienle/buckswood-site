@@ -7,7 +7,7 @@ export const PRIVATE = {
 
   team: [
     {name: 'Ludwig Kienle', role: 'Founder · Writer, director, VFX and AI pipeline'},
-    {name: 'Adrian Topol', role: 'Managing partner · Sales and representation, finance'},
+    {name: 'Adrian Topol', role: 'Managing partner · Sales and representation'},
     {name: 'Erdi Gülac', role: 'Managing partner · Scale and growth'},
     {name: 'Li Wolfgang Schiffer', role: 'Business development · Sales and talent'},
     {name: 'Neel Ghodke', role: 'Production lead · Daily microdrama releases'}

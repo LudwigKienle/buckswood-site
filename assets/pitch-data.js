@@ -18,7 +18,7 @@ window.PITCH = {
   team: [
     {name: 'Ludwig Kienle', role: 'Founder · Writer, Director & VFX', text: 'Writes and directs every series, supervises the visual effects and built the AI production pipeline behind it.'},
     {name: 'Li Wolfgang Schiffer', role: 'Business Development & Talent', text: 'Brand partnerships, platforms, talent and the creative network around the studio.'},
-    {name: 'Studio partners', role: 'Sales · Finance · Production', text: 'Two managing partners for sales, representation and finance, and a production lead who runs the daily releases.'}
+    {name: 'Studio partners', role: 'Sales · Production · Postproduction', text: 'Managing partners for sales and representation, and a production team for production and postproduction that runs the daily releases.'}
   ],
   dna: [
     {h: 'Stories people finish', p: 'Two-minute episodes built around one feeling: the moment the room finds out who someone really is. Every episode ends on a cliffhanger.'},
