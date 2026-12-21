@@ -15,7 +15,7 @@ window.BW = (function(){
   };
   var PACKS=[{id:'c300',coins:300,price:'$2.99'},{id:'c800',coins:800,price:'$6.99',extra:'+15% bonus'},{id:'c1950',coins:1950,price:'$14.99',extra:'+30% bonus',best:true}];
   var series=[
-    {id:'the-engraving',title:'The Engraving',rank:1,
+    {id:'the-engraving',title:'The Engraving',rank:1,story:true,
      tags:['Christmas','Hidden billionaire','Betrayal'],
      hook:'His girlfriend got engaged to his best friend with the ring he made for her.',
      log:'For twelve years Owen Carrick has worked the repair counter at Ardmoor & Sons on Fifth Avenue, and for two years he has spent his nights making a ring for his girlfriend Savannah. On December 23rd she walks into the store holding the hand of his best friend Jace, the sales chief Owen got hired, and asks Owen to polish the engagement ring Jace claims he designed. It is Owen\'s own ring, engraved "Always, O." Nobody knows that the founder, Abraham Ardmoor, was Owen\'s grandfather, or that his will was read that morning. All eleven stores now belong to the man behind the repair bench, and on Christmas Eve the new owner will be named at the company gala. A Christmas story of a hidden heir, a betrayal by the two people closest to him and a quiet love that starts at the engraving bench.',
@@ -335,10 +335,10 @@ window.BW = (function(){
     FREE_EPS:FREE_EPS,EP_COINS:EP_COINS,packs:PACKS,
     coins:function(){return member.coins},
     canWatch:function(e){return !e.locked||member.premium||member.unlocked.indexOf(e.id)>=0},
-    buyCoins:function(pack,back,btn,msg){
+    buyCoins:function(pack,back,btn,msg,to){
       var p=PACKS.filter(function(x){return x.id===pack})[0];
       if(p)meta('InitiateCheckout',{value:parseFloat(p.price.replace(/[^0-9.]/g,'')),currency:'USD',content_ids:[pack],content_type:'product',content_name:p.coins+' Buckswood Coins',num_items:1});
-      return post('/api/coins',msg,'Opening checkout…',btn,{pack:pack,back:back});
+      return post('/api/coins',msg,'Opening checkout…',btn,{pack:pack,back:back,to:to});
     },
     // Spend coins on an episode. Resolves with the server's answer ({ok} or {error,coins}).
     purchased:purchased,
