@@ -619,6 +619,8 @@ dialog .sub{text-align:center;color:var(--ash);margin:8px auto 22px;max-width:46
     return PLAYLIST.findIndex(function(e){return e.id===want});
   }
   var start=fromHash();
+  // No episode in the link (e.g. "Keep watching"): continue where this browser stopped.
+  if(start<0&&!location.hash){var r=BW.resume();if(r)start=PLAYLIST.indexOf(r)}
   load(start<0?0:start,false);
   if(location.hash==='#premium')dlg.showModal();
 })();

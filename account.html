@@ -201,6 +201,7 @@ h2.sec{font-size:20px;font-weight:700;letter-spacing:-.02em;margin:36px 0 0}
       li.appendChild(a);list.appendChild(li);
     });
     $('eps-none').hidden=list.children.length>0;
+    var r=BW.resume(m.unlocked);if(r)$('watch').href='/watch?ep='+encodeURIComponent(r.id);
     if(m.premium)$('eps-none').textContent='With Premium every episode is unlocked.';
   });
   $('signout-btn').addEventListener('click',function(){
