@@ -118,9 +118,9 @@ window.PITCH = {
 
   // Partners we are looking for (slide before the closing)
   partners: [
-    {h: 'AI studios', p: 'Production partners who add capacity on our pipeline and formats, so we can release more series in more languages.'},
-    {h: 'Agents & sales partners', p: 'Representation and business development in new markets, above all the US, where most of our audience lives.'},
-    {h: 'Sales & distribution', p: 'International sales and distribution partners for apps, platforms, streaming and licensing of the catalogue.'}
+    {h: 'Sales partners for new markets', p: 'Additional sales and representation partners who take our series and brand formats into markets beyond our current reach.'},
+    {h: 'Legacy entertainment studios', p: 'Established studios and networks who want to bring their stories, IP and audiences into short-form series with us.'},
+    {h: 'Production & post-production', p: 'Production and post-production partners, including VFX, who add capacity and craft as we release more series in more formats.'}
   ],
 
   // 7 · Closing
