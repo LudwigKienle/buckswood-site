@@ -19,7 +19,8 @@ const PLATFORM = native && window.Capacitor.getPlatform ? window.Capacitor.getPl
 const ANDROID = PLATFORM === 'android';
 const IAP = (PLATFORM === 'ios' || ANDROID) && Boolean(P.NativePurchases);
 const PRODUCT = 'art.buckswood.premium.monthly';
-const PLAN = 'monthly'; // Google Play base plan of the Premium subscription
+// Google Play base plans of the Premium subscription. iOS sells the monthly plan only.
+const PLANS = [{id: 'monthly', per: 'month', label: 'Monthly'}, {id: 'yearly', per: 'year', label: 'Yearly'}];
 const STORE = ANDROID ? 'Google Play' : 'the App Store';
 const ACCOUNT = ANDROID ? 'Google account' : 'Apple ID';
 const EULA = 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/';
@@ -66,7 +67,7 @@ const state = {
   last: null,          // {series, ep} last watched
   apple: {token: null, premium: false} // Premium bought in the app (Apple or Google Play)
 };
-let product = null;     // the App Store product (price in the viewer's currency)
+let products = {};      // store products by plan id (price in the viewer's currency)
 
 async function api(path, opts = {}) {
   const headers = {'Accept': 'application/json', ...(opts.body ? {'Content-Type': 'application/json'} : {}), ...(authToken() ? {Authorization: 'Bearer ' + authToken()} : {})};
@@ -110,7 +111,12 @@ async function refreshMember() {
 // ---------- in-app purchase (iOS) ----------
 async function loadProduct() {
   if (!IAP) return;
-  try { const {products} = await P.NativePurchases.getProducts({productIdentifiers: [PRODUCT], productType: 'subs'}); product = (products && products[0]) || null; } catch { product = null; }
+  try {
+    const {products: list} = await P.NativePurchases.getProducts({productIdentifiers: [PRODUCT], productType: 'subs'});
+    products = {};
+    // Android lists one entry per base plan (identifier = base plan id); iOS one product.
+    for (const p of list || []) products[ANDROID ? p.identifier : 'monthly'] = p;
+  } catch { products = {}; }
 }
 // iOS sends the signed StoreKit transaction, Android the Google Play purchase token.
 async function sendApple(proof) {
@@ -133,10 +139,11 @@ async function refreshApple() {
   } catch { /* offline: keep what we had */ }
 }
 async function buyPremium(btn) {
-  if (!product) { await loadProduct(); if (!product) { toast(`${STORE[0].toUpperCase() + STORE.slice(1)} is not reachable right now.`); return; } }
+  const plan = (btn && btn.dataset.plan) || 'monthly';
+  if (!products[plan]) { await loadProduct(); if (!products[plan]) { toast(`${STORE[0].toUpperCase() + STORE.slice(1)} is not reachable right now.`); return; } }
   if (btn) { btn.disabled = true; btn.textContent = `Opening ${STORE}…`; }
   try {
-    const r = await P.NativePurchases.purchaseProduct({productIdentifier: PRODUCT, productType: 'subs', quantity: 1, ...(ANDROID ? {planIdentifier: PLAN} : {})});
+    const r = await P.NativePurchases.purchaseProduct({productIdentifier: PRODUCT, productType: 'subs', quantity: 1, ...(ANDROID ? {planIdentifier: plan} : {})});
     if (proofOf(r)) await sendApple(proofOf(r)); else await refreshApple();
     await refreshMember();
     toast(state.premium ? 'Welcome to Buckswood Premium!' : 'Your purchase is pending.');
@@ -159,9 +166,12 @@ function rerender() {
 // The offer as the stores want it: price, length, auto-renewal, terms, privacy, restore.
 function offerHtml() {
   if (!IAP || state.premium) return '';
-  const price = product ? product.priceString : '';
-  return `<div class="offer"><button class="btn btn-spot btn-wide" data-act="buy">Get Premium${price ? ' · ' + esc(price) + ' / month' : ''}</button>
-    <p class="legal">Buckswood Premium unlocks every episode of every series. Monthly subscription${price ? ' for ' + esc(price) + ' a month' : ''}, renews automatically until you cancel. ${ANDROID
+  const plans = ANDROID ? PLANS.filter(p => products[p.id] || !Object.keys(products).length) : PLANS.slice(0, 1);
+  const priceOf = p => (products[p.id] ? products[p.id].priceString : '');
+  const buttons = plans.map((p, i) => `<button class="btn ${i ? '' : 'btn-spot '}btn-wide" data-act="buy" data-plan="${p.id}">${ANDROID ? p.label : 'Get Premium'}${priceOf(p) ? ' · ' + esc(priceOf(p)) + ' / ' + p.per : ''}</button>`).join('');
+  const terms = plans.map(p => `${p.label.toLowerCase()} subscription${priceOf(p) ? ' for ' + esc(priceOf(p)) + ' a ' + p.per : ''}`).join(' or ');
+  return `<div class="offer">${buttons}
+    <p class="legal">Buckswood Premium unlocks every episode of every series. ${terms[0].toUpperCase() + terms.slice(1)}, renews automatically until you cancel. ${ANDROID
       ? 'Payment is charged to your Google account. Cancel anytime in Google Play under Payments &amp; subscriptions. <a data-link="/agb">Terms</a>'
       : `Payment is charged to your Apple ID. Cancel at least 24 hours before the period ends in your Apple ID settings. <a data-link="${EULA}">Terms of Use (EULA)</a>`} · <a data-link="/datenschutz">Privacy Policy</a></p>
     <button class="btn btn-wide" data-act="restore">Restore purchases</button></div>`;
@@ -440,7 +450,7 @@ function renderAccount(err = '') {
 }
 function appleBlock() {
   if (!IAP) return '';
-  if (state.apple.premium) return `<div class="status premium"><span class="dot"></span><div><b>Premium through ${ANDROID ? 'Google Play' : 'the App Store'}</b><span style="color:var(--ash);font-size:14px">Renews monthly with your ${ACCOUNT}</span></div></div><button class="btn btn-wide" data-act="manage">Manage subscription</button>`;
+  if (state.apple.premium) return `<div class="status premium"><span class="dot"></span><div><b>Premium through ${ANDROID ? 'Google Play' : 'the App Store'}</b><span style="color:var(--ash);font-size:14px">Renews automatically with your ${ACCOUNT}</span></div></div><button class="btn btn-wide" data-act="manage">Manage subscription</button>`;
   return offerHtml();
 }
 function links() {
