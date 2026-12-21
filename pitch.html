@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.buckswood.art/pitch">
 <meta property="og:title" content="Buckswood Studios · Pitch">
-<meta property="og:description" content="From zero to 471k followers in under three weeks. Original microdramas, made with AI.">
+<meta property="og:description" content="From zero to 500K+ followers in under three weeks. Original microdramas, made with AI.">
 <meta property="og:image" content="https://www.buckswood.art/assets/microdramas/banner.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/assets/mark.png">
@@ -160,6 +160,7 @@ p{margin:0}
 .closing{text-align:center}
 .closing h2{max-width:900px;margin:0 auto}
 .closing .lead{margin:22px auto 0}
+.closing .lead.cta{margin-top:40px;color:var(--bright)}
 .asks{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:36px}
 .asks span{border:1px solid var(--line);background:var(--raise);border-radius:999px;padding:10px 18px;font-size:15px;color:var(--bright)}
 footer{padding:44px 0 56px;text-align:center;color:var(--muted);font-size:13.5px}
@@ -210,7 +211,7 @@ footer img{height:54px;width:auto;margin:0 auto 12px}
   <div class="wrap">
     <div class="eyebrow"><i>01</i>Who we are</div>
     <h2>A small studio that tells stories at the speed of the feed.</h2>
-    <p class="lead">Buckswood Studios writes, directs and releases original short-form series. Every actor and every set is created with AI; every story is written by people.</p>
+    <p class="lead">Buckswood Studios is a film studio for the feed. We write, direct, cut and release original short-form series with the craft of filmmaking. Every actor and every set is created with AI; every story and every scene is written and directed by people.</p>
     <div class="grid g3 mt" id="dna"></div>
   </div>
 </section>
@@ -218,7 +219,7 @@ footer img{height:54px;width:auto;margin:0 auto 12px}
 <section class="slide alt" id="team" data-chap="01 · Who we are">
   <div class="wrap">
     <div class="eyebrow"><i>01</i>Team &amp; DNA</div>
-    <h2>Story people, tool builders and dealmakers.</h2>
+    <h2>Filmmakers, tool builders and dealmakers.</h2>
     <div class="grid g3 mt" id="teamgrid"></div>
     <div class="posters" id="posters" aria-label="Our series"></div>
   </div>
@@ -227,7 +228,7 @@ footer img{height:54px;width:auto;margin:0 auto 12px}
 <section class="slide" id="story" data-chap="02 · The story so far">
   <div class="wrap">
     <div class="eyebrow"><i>02</i>The story so far</div>
-    <h2>Six weeks. From first episode to 471k followers.</h2>
+    <h2>Six weeks. From first episode to 500K+ followers.</h2>
     <div class="tl" id="timeline"></div>
   </div>
 </section>
@@ -290,6 +291,9 @@ footer img{height:54px;width:auto;margin:0 auto 12px}
     <div class="funnel mt" id="funnelrow"></div>
     <h3 class="mt" style="font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-weight:500">Production models</h3>
     <div class="grid g4" style="margin-top:16px" id="models"></div>
+    <h3 class="mt" style="font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-weight:500">How coins work</h3>
+    <p class="asof" style="margin-top:10px">Episodes 1–3 of every series are free. Each further episode costs 30 coins.</p>
+    <div class="grid g4" style="margin-top:16px" id="coins"></div>
   </div>
 </section>
 
@@ -318,12 +322,22 @@ footer img{height:54px;width:auto;margin:0 auto 12px}
   </div>
 </section>
 
+<section class="slide alt" id="partners" data-chap="06 · Vision &amp; future">
+  <div class="wrap">
+    <div class="eyebrow"><i>06</i>Partners we're looking for</div>
+    <h2>The partners who help us scale.</h2>
+    <div class="grid g3 mt" id="partnergrid"></div>
+  </div>
+</section>
+
 <section class="slide closing" id="closing" data-chap="07 · Closing">
   <div class="wrap">
     <div class="eyebrow"><i>07</i>Closing</div>
     <h2 id="closeh"></h2>
     <p class="lead" id="closep"></p>
     <div class="asks" id="asks"></div>
+    <p class="lead cta" id="cta"></p>
+    <div class="links" id="watch"></div>
     <div class="links" id="contact"></div>
   </div>
 </section>
@@ -357,12 +371,16 @@ footer img{height:54px;width:auto;margin:0 auto 12px}
       '<a class="btn" href="'+safeUrl(L.tiktok)+'" target="_blank" rel="noopener">'+ICON.tt+'TikTok</a>';
     if(withContact) h = '<a class="btn primary" href="mailto:'+esc(L.email)+'?subject=Buckswood%20Studios">'+ICON.mail+'Get in touch</a>'+
       '<a class="btn" href="https://wa.me/'+esc(L.whatsapp)+'" target="_blank" rel="noopener">'+ICON.wa+'WhatsApp</a>'+
-      h.replace(' primary','');
+      '<a class="btn" href="'+safeUrl(L.website)+'">'+ICON.web+'buckswood.art</a>'+
+      '<a class="btn" href="'+safeUrl(L.tiktok)+'" target="_blank" rel="noopener">'+ICON.tt+'TikTok</a>';
     return h;
   }
   $('links').innerHTML = linkBtns(false);
   $('contact').innerHTML = linkBtns(true);
-  $('contact').style.marginTop = '40px';
+  $('contact').style.marginTop = '28px';
+  $('watch').innerHTML = '<a class="btn primary" href="'+safeUrl(L.instagram)+'" target="_blank" rel="noopener">'+ICON.ig+'Watch on Instagram</a>'+
+    '<a class="btn primary" href="'+safeUrl(L.youtube)+'" target="_blank" rel="noopener">'+ICON.yt+'Watch on YouTube</a>';
+  $('watch').style.marginTop = '18px';
 
   function cards(list, extra){return list.map(function(c){return '<div class="card">'+(extra?extra(c):'')+'<h3>'+esc(c.h)+'</h3><p>'+esc(c.p)+'</p></div>'}).join('')}
   $('dna').innerHTML = cards(P.dna);
@@ -373,10 +391,12 @@ footer img{height:54px;width:auto;margin:0 auto 12px}
   $('asof1').textContent = 'Public counts on Instagram (@buckswoodstudios) and YouTube as of '+P.asOf+'.';
   $('demotext').textContent = P.demographics.text;
   $('demonote').textContent = 'Source: '+P.demographics.note+'.';
-  $('demo').innerHTML = P.demographics.rows.map(function(r){return '<div class="b"><span>'+esc(r.l)+'</span><div class="t"><i style="width:'+Math.max(0,Math.min(100,+r.v))+'%"></i></div><span class="n">'+esc(r.v)+'%</span></div>'}).join('');
+  $('demo').innerHTML = P.demographics.rows.map(function(r){return '<div class="b"><span>'+esc(r.l)+'</span><div class="t"><i style="width:'+Math.max(0,Math.min(100,+r.v))+'%"></i></div><span class="n">'+esc(r.t||r.v+'%')+'</span></div>'}).join('');
   $('revenue').innerHTML = cards(P.revenue, function(c){return '<span class="tag'+(c.now==='Next'?' next':'')+'">'+esc(c.now)+'</span>'});
   $('funnelrow').innerHTML = P.funnel.map(function(f){return '<div><h3>'+esc(f.h)+'</h3><p>'+esc(f.p)+'</p></div>'}).join('');
   $('models').innerHTML = cards(P.models);
+  $('coins').innerHTML = P.coins.map(function(c){return '<div class="card"><span class="tag">'+esc(c.price)+'</span><h3>'+esc(c.eps)+'</h3><p>'+esc(c.coins)+'</p></div>'}).join('');
+  $('partnergrid').innerHTML = cards(P.partners);
   $('levers').innerHTML = cards(P.levers);
   $('milestones').innerHTML = P.milestones.map(function(m){return '<li>'+esc(m)+'</li>'}).join('');
   $('visionlead').innerHTML = esc(P.vision.lead).replace('AI-driven entertainment studio','<em>AI-driven entertainment studio</em>');
@@ -384,6 +404,7 @@ footer img{height:54px;width:auto;margin:0 auto 12px}
   $('network').textContent = P.vision.network;
   $('closeh').textContent = P.closing.h;
   $('closep').textContent = P.closing.p;
+  $('cta').textContent = P.closing.cta;
   $('asks').innerHTML = P.closing.asks.map(function(a){return '<span>'+esc(a)+'</span>'}).join('');
 
   // Series posters and cover strips come straight from the site catalog, so new series show up here too.
