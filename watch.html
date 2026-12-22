@@ -308,6 +308,7 @@ dialog .sub{text-align:center;color:var(--ash);margin:8px auto 22px;max-width:46
     cur=Math.max(0,Math.min(PLAYLIST.length-1,i));
     var e=PLAYLIST[cur],s=e.series;
     clearCountdown();
+    cancelAd();
     fresh=true;
     video.removeAttribute('controls');
     srcFor=null;
@@ -472,7 +473,8 @@ dialog .sub{text-align:center;color:var(--ash);margin:8px auto 22px;max-width:46
   });
 
   // ---- ads (Google IMA SDK, loaded only when a free viewer presses play) ----
-  var ima=null,adc=null,loader=null,mgr=null,adDone=null;
+  var AD_STALL=10; // seconds a spot may stand still before the episode starts without it
+  var ima=null,adc=null,loader=null,mgr=null,adDone=null,adGuard=null,adWatch=null,adSrc='';
   function loadIma(){
     if(ima)return ima;
     ima=new Promise(function(res,rej){
@@ -486,23 +488,50 @@ dialog .sub{text-align:center;color:var(--ash);margin:8px auto 22px;max-width:46
   }
   function size(){return {w:stage.clientWidth,h:stage.clientHeight}}
   function endAd(){
-    if(mgr){try{mgr.destroy()}catch(e){}mgr=null}
+    clearTimeout(adGuard);clearInterval(adWatch);
+    if(mgr){
+      try{mgr.destroy()}catch(e){}mgr=null;
+      // Phones play the spot in the episode's own player: put the episode back if it was cut off.
+      if(adSrc&&video.src!==adSrc)video.src=adSrc;
+    }
     var f=adDone;adDone=null;if(f)f();
   }
+  // Another episode was picked: drop the spot without starting the old episode.
+  function cancelAd(){
+    if(!adDone&&!mgr)return;
+    adDone=null;endAd();stage.classList.remove('ad');
+  }
+  // A spot that started but stands still (never loads, freezes, stays paused) must not
+  // block the episode. Time behind the plans dialog or in a hidden tab does not count.
+  function watchAd(){
+    var last=null,still=0;
+    clearInterval(adWatch);
+    adWatch=setInterval(function(){
+      if(!mgr)return;
+      if(dlg.open||document.hidden){still=0;return}
+      var left=null;try{left=mgr.getRemainingTime()}catch(e){}
+      if(left!==last){last=left;still=0;return}
+      if(++still>=AD_STALL)endAd();
+    },1000);
+  }
   function playAd(done){
-    adDone=done;
+    adDone=done;adSrc=video.src;
     // Any failure (blocked, no fill, timeout) falls through to the episode.
-    var guard=setTimeout(function(){if(adDone&&!stage.classList.contains('ad'))endAd()},6000);
+    clearTimeout(adGuard);
+    adGuard=setTimeout(function(){if(adDone&&!stage.classList.contains('ad'))endAd()},6000);
     loadIma().then(function(){
       if(!adc){
         adc=new google.ima.AdDisplayContainer(adEl,video);
         loader=new google.ima.AdsLoader(adc);
         loader.addEventListener(google.ima.AdsManagerLoadedEvent.Type.ADS_MANAGER_LOADED,function(ev){
           var rs=new google.ima.AdsRenderingSettings();rs.restoreCustomPlaybackStateOnAdBreakComplete=true;
-          mgr=ev.getAdsManager(video,rs);
+          var m=ev.getAdsManager(video,rs);
+          // Answered after the episode already started: never interrupt it.
+          if(!adDone){try{m.destroy()}catch(e){}return}
+          mgr=m;
           var T=google.ima.AdEvent.Type;
           mgr.addEventListener(google.ima.AdErrorEvent.Type.AD_ERROR,endAd);
-          mgr.addEventListener(T.CONTENT_PAUSE_REQUESTED,function(){clearTimeout(guard);video.pause();video.removeAttribute('controls');stage.classList.add('ad')});
+          mgr.addEventListener(T.CONTENT_PAUSE_REQUESTED,function(){clearTimeout(adGuard);video.pause();video.removeAttribute('controls');stage.classList.add('ad');watchAd()});
           mgr.addEventListener(T.CONTENT_RESUME_REQUESTED,endAd);
           mgr.addEventListener(T.ALL_ADS_COMPLETED,endAd);
           mgr.addEventListener(T.SKIPPED,endAd);
@@ -516,7 +545,7 @@ dialog .sub{text-align:center;color:var(--ash);margin:8px auto 22px;max-width:46
       req.linearAdSlotWidth=s.w;req.linearAdSlotHeight=s.h;
       req.nonLinearAdSlotWidth=s.w;req.nonLinearAdSlotHeight=Math.round(s.h/3);
       loader.requestAds(req);
-    }).catch(function(){clearTimeout(guard);endAd()});
+    }).catch(endAd);
   }
   addEventListener('resize',function(){if(mgr){var s=size();mgr.resize(s.w,s.h,google.ima.ViewMode.NORMAL)}});
 
