@@ -377,6 +377,7 @@ window.BW = (function(){
     // ---- paid episodes ----
     FREE_EPS:FREE_EPS,EP_COINS:EP_COINS,packs:PACKS,
     coins:function(){return member.coins},
+    isUnlocked:function(e){return member.unlocked.indexOf(e.id)>=0},
     canWatch:function(e){return !e.locked||member.premium||member.unlocked.indexOf(e.id)>=0},
     buyCoins:function(pack,back,btn,msg,to){
       var p=PACKS.filter(function(x){return x.id===pack})[0];

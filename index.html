@@ -378,7 +378,7 @@
     grid.textContent='';
     S.filter(function(s){return active==='All'||s.tags.indexOf(active)>=0}).forEach(function(s){
       var c=card('series/'+s.id,s.cover,s.title,null,latest(s).isNew?[{t:'New'}]:null);
-      var u=document.createElement('div');u.className='under';u.textContent=s.tags.join(' · ');c.appendChild(u);grid.appendChild(c);
+      var u=document.createElement('div');u.className='under';u.textContent=s.eps.length+(s.eps.length>1?' episodes':' episode')+' · '+s.tags.join(' · ');c.appendChild(u);grid.appendChild(c);
     });
   }
   renderGrid();
