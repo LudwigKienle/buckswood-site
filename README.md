@@ -29,6 +29,12 @@ Local preview: any static server that maps `/watch` to `watch.html` (e.g. `npx s
 - Premium is a **prototype**: the flag lives in the viewer's browser (`localStorage`), and the dialog has a "Preview" switch. Before charging money, Premium has to come from a server (login + Stripe webhook).
 - Consent: Google's certified EU consent message (AdSense → Privacy & messaging, published for buckswood.art) shows with the AdSense script (`assets/adsense.js`, viewers without Premium only). `assets/consent.js` only wires the footer link "Cookie settings" to reopen Google's message.
 
+### Coins for video ads
+- `assets/rewarded.js` shows "Watch a video ad, +5 coins" on the lock screen, in the coin sheets and in the story chat. It uses a Google rewarded ad (Google Publisher Tag) and only appears when Google really has an ad ready.
+- `AD_UNIT` at the top is the Ad Manager ad unit `buckswood-rewarded`; empty = off.
+- Coins per ad and ads per day: `AD_COINS`, `ADS_PER_DAY` in `api/_wallet.js` **and** `assets/catalog.js`.
+- `api/ad-reward.js` credits the coins (signed ticket, minimum time, daily limit).
+
 ### Connecting Google Ad Manager
 1. Create an AdSense account (adsense.google.com) for www.buckswood.art and wait for approval.
 2. Open Google Ad Manager (admanager.google.com) with the same Google account and link AdSense.

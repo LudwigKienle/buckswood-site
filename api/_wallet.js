@@ -6,6 +6,7 @@
 // The wallet lives in the Stripe customer's metadata, so there is no database:
 //   coins    balance
 //   u0…u9    unlocked episode ids, comma lists (Stripe allows 500 characters per value)
+//   ad       coins from ads: "<UTC day>:<ads that day>:<time of the last one>" (api/ad-reward.js)
 //   cs       last credited Checkout Sessions, so a reload never credits a pack twice
 //
 // Paid episode files are NOT in this public repo. They live in Vercel Blob as
@@ -15,6 +16,10 @@ import {stripe} from './_lib.js';
 
 export const FREE_EPS = 3;
 export const EP_COINS = 30;
+// Coins for watching a rewarded video ad (api/ad-reward.js). Six ads a day pay one episode.
+// Keep in sync with assets/catalog.js.
+export const AD_COINS = 5;
+export const ADS_PER_DAY = 6;
 export const PACKS = {
   c300: {coins: 300, cents: 299},
   c800: {coins: 800, cents: 699},    // +15% bonus
@@ -44,7 +49,7 @@ export async function readWallet(customer) {
   const m = c.metadata || {};
   const unlocked = [];
   for (let i = 0; i < 10; i++) if (m['u' + i]) unlocked.push(...m['u' + i].split(','));
-  return {id: c.id, email: c.email || '', coins: parseInt(m.coins || '0', 10) || 0, unlocked, credited: m.cs ? m.cs.split(',') : []};
+  return {id: c.id, email: c.email || '', coins: parseInt(m.coins || '0', 10) || 0, unlocked, credited: m.cs ? m.cs.split(',') : [], ad: m.ad || ''};
 }
 
 export async function writeWallet(customer, w) {
@@ -59,11 +64,25 @@ export async function writeWallet(customer, w) {
   if (chunks.length > 10) throw new Error('Wallet is full');
   const metadata = {coins: String(w.coins), cs: w.credited.slice(-6).join(',')};
   for (let i = 0; i < 10; i++) metadata['u' + i] = chunks[i] || ''; // '' removes the key
+  if (w.ad) metadata.ad = w.ad;
   await stripe('POST', '/customers/' + customer, {metadata});
 }
 
+// Ads that already paid coins today, and when the last one did.
+export function adsToday(w) {
+  const [day, n, last] = String(w.ad || '').split(':');
+  return {count: day === new Date().toISOString().slice(0, 10) ? Number(n) || 0 : 0, last: Number(last) || 0};
+}
+export function adsLeft(w) {
+  return Math.max(0, ADS_PER_DAY - adsToday(w).count);
+}
+export function addAdReward(w, at) {
+  w.ad = [new Date().toISOString().slice(0, 10), adsToday(w).count + 1, at].join(':');
+  w.coins += AD_COINS;
+}
+
 export function publicWallet(w) {
-  return {coins: w.coins, unlocked: w.unlocked};
+  return {coins: w.coins, unlocked: w.unlocked, adsLeft: adsLeft(w)};
 }
 
 // Address of a paid episode, or null if it is not online yet. First the

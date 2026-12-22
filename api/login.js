@@ -2,8 +2,8 @@
 // POST /api/login {email} – emails a link to the address Stripe has for the customer.
 //   Always answers the same way, so nobody can test which addresses are customers.
 // GET  /api/login?t=… – opens the link: sets the Premium cookie and goes to /premium.
-import {configured, stripe, json, fail, SITE, verifyLink, sessionCookie, sessionToken, activeSubscription, isCompEmail} from './_lib.js';
-import {mergeProfile} from './_profile.js';
+import {configured, readSession, stripe, json, fail, SITE, verifyLink, sessionCookie, sessionToken, activeSubscription, isCompEmail} from './_lib.js';
+import {mergeProfile, absorbAnonymous} from './_profile.js';
 import {mailConfigured} from './_mail.js';
 import {sendLoginLink} from './_signin.js';
 
@@ -54,6 +54,7 @@ export async function GET(request) {
   // The link proves the email: everything bought with it becomes one profile.
   let c = data.c;
   try { c = await mergeProfile(data.c); } catch (err) { console.error('profile merge failed', err); }
+  await absorbAnonymous(readSession(request), c);
   // ok:false, at:0 → /api/me asks Stripe right away whether the subscription is active.
   // The same session also goes along in the address (#s=…) for browsers that drop cookies;
   // assets/catalog.js keeps it and removes it from the address bar.

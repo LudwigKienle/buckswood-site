@@ -6,6 +6,7 @@
 //   sign-in link and tells the owner, so the coins can be refunded.
 import {configured, stripe, json, fail, sessionCookie, sessionToken, readSession} from './_lib.js';
 import {publicWallet} from './_wallet.js';
+import {absorbAnonymous} from './_profile.js';
 import {creditPack, welcomeOnce, trackOnce} from './_fulfill.js';
 
 export async function GET(request) {
@@ -19,6 +20,7 @@ export async function GET(request) {
     if (s.mode !== 'payment') {
       await welcomeOnce(s, email);
       const track = await trackOnce(s, email);
+      await absorbAnonymous(readSession(request), s.customer);
       return json({premium: true, track}, 200, {'Set-Cookie': sessionCookie({c: s.customer, ok: true, at: Date.now()})});
     }
     if (s.payment_status !== 'paid') return json({premium: false, error: 'The payment is not finished yet.'}, 402);

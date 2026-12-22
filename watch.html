@@ -192,6 +192,7 @@ dialog .sub{text-align:center;color:var(--ash);margin:8px auto 22px;max-width:46
         <p id="l-text"></p>
         <span class="bal" id="l-bal"></span>
         <button class="btn btn-spot" id="l-unlock" type="button"></button>
+        <div id="l-reward" hidden></div>
         <button class="btn" data-plans type="button">Every episode with Premium</button>
         <span class="msg" id="l-msg" role="status"></span>
         <a class="signin" href="/account">Already Premium on another device? <b>Sign in</b></a>
@@ -258,12 +259,14 @@ dialog .sub{text-align:center;color:var(--ash);margin:8px auto 22px;max-width:46
   <h2>Get coins</h2>
   <p class="sub">One episode costs 30 coins. Coins never expire.</p>
   <div class="packs" id="packs"></div>
+  <div id="c-reward" style="margin-top:10px" hidden></div>
   <p class="signin-note">Already Premium? Every episode is included, no coins needed. <a href="/account">Sign in with your email</a></p>
   <p class="demo" id="coins-msg" role="status">Payment through Stripe · <a href="/agb">Terms</a> · <a href="/widerruf">Withdrawal</a></p>
 </dialog>
 
 <script src="/assets/consent.js"></script>
 <script src="assets/catalog.js"></script>
+<script src="/assets/rewarded.js"></script>
 <script src="/assets/account.js" defer></script>
 <script src="/assets/adsense.js" defer></script>
 <script>
@@ -353,6 +356,7 @@ dialog .sub{text-align:center;color:var(--ash);margin:8px auto 22px;max-width:46
     b.disabled=false;
     b.textContent=enough?'Unlock for '+BW.EP_COINS+' coins':'Get coins';
     b.onclick=enough?function(){unlockNow(e)}:openCoins;
+    BWReward.offer(document.getElementById('l-reward'),{done:rewarded,when:function(){return BW.coins()<BW.EP_COINS}});
   }
   function unlockNow(e){
     var b=document.getElementById('l-unlock'),m=document.getElementById('l-msg');
@@ -363,7 +367,13 @@ dialog .sub{text-align:center;color:var(--ash);margin:8px auto 22px;max-width:46
       else{m.textContent=d.error||'';renderLock()}
     });
   }
+  // After an ad for coins: the new balance, on the lock screen too.
+  function rewarded(d){
+    if(d.ok)toast('+'+d.added+' coins. Your balance: '+d.coins+' coins');
+    renderTier();
+  }
   function openCoins(){
+    BWReward.offer(document.getElementById('c-reward'));
     if(!video.paused)video.pause();
     var list=document.getElementById('packs');list.textContent='';
     BW.packs.forEach(function(p){

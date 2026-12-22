@@ -177,6 +177,7 @@ dialog{position:fixed}
 
 <script src="/assets/consent.js"></script>
 <script src="/assets/catalog.js"></script>
+<script src="/assets/rewarded.js"></script>
 <script src="/assets/account.js" defer></script>
 <script>
 (function(){
@@ -357,14 +358,18 @@ dialog{position:fixed}
       el.querySelector('p').textContent='The story continues.';
       b.textContent='Continue';
       b.addEventListener('click',function(){go(next.n)});
-    }else if(data.coins>=data.price){
-      el.querySelector('p').textContent='Unlock it for '+data.price+' coins and keep it for good. You have '+data.coins+' coins.';
-      b.textContent='Unlock for '+data.price+' coins';
-      b.addEventListener('click',function(){unlock(next.n,b,m)});
     }else{
-      el.querySelector('p').textContent='Each new episode of the chat costs '+data.price+' coins (about $0.10). Premium includes every episode.';
-      b.textContent='Get coins';
-      b.addEventListener('click',openCoins);
+      var price=function(){
+        var enough=data.coins>=data.price;
+        el.querySelector('p').textContent=enough?'Unlock it for '+data.price+' coins and keep it for good. You have '+data.coins+' coins.'
+          :'Each new episode of the chat costs '+data.price+' coins (about $0.10). You have '+data.coins+' coins. Premium includes every episode.';
+        b.textContent=enough?'Unlock for '+data.price+' coins':'Get coins';
+        b.onclick=enough?function(){unlock(next.n,b,m)}:openCoins;
+      };
+      price();
+      // Not enough coins: earn some with a video ad (assets/rewarded.js).
+      var ad=document.createElement('div');ad.hidden=true;ad.style.cssText='width:100%;margin-top:10px';el.insertBefore(ad,m);
+      BWReward.offer(ad,{when:function(){return data.coins<data.price},done:function(d){if(typeof d.coins==='number')take({coins:d.coins});price()}});
     }
     if(!next.open&&!data.premium){
       var p=document.createElement('a');p.className='btn';p.href='/premium';p.textContent='Premium: all included';row.appendChild(p);

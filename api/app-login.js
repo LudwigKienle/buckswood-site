@@ -12,7 +12,8 @@
 //   APP_REVIEW_CODE   6 characters from the alphabet below, given to the reviewers
 // and that one address signs in with that fixed code, without an email.
 import crypto from 'node:crypto';
-import {configured, stripe, json, fail, sessionToken, activeSubscription, isCompEmail} from './_lib.js';
+import {configured, readSession, stripe, json, fail, sessionToken, activeSubscription, isCompEmail} from './_lib.js';
+import {absorbAnonymous} from './_profile.js';
 import {mailConfigured} from './_mail.js';
 import {sendLoginCode} from './_signin.js';
 
@@ -56,7 +57,7 @@ export async function POST(request) {
   if (!configured() || !mailConfigured()) return json({error: 'Sign-in is not available right now. Please try again later.'}, 503);
   const body = await request.json().catch(() => ({}));
   try {
-    if (body.challenge) return verify(body);
+    if (body.challenge) return await verify(body, request);
     const email = String(body.email || '').trim().toLowerCase();
     if (!EMAIL.test(email)) return json({error: 'Please enter a valid email address.'}, 400);
     const review = reviewCode(email);
@@ -71,13 +72,14 @@ export async function POST(request) {
   }
 }
 
-function verify({challenge, code}) {
+async function verify({challenge, code}, request) {
   const data = open(challenge);
   const typed = String(code || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
   const wrong = json({error: 'This code is wrong or has expired. Ask for a new one.'}, 401);
   if (!data || !data.c || !data.exp || Date.now() > data.exp || typed.length !== 6) return wrong;
   const want = mac(data.n + ':' + typed);
   if (want.length !== data.h.length || !crypto.timingSafeEqual(Buffer.from(want), Buffer.from(data.h))) return wrong;
+  await absorbAnonymous(readSession(request), data.c);
   // ok:false, at:0 → the app's next /api/me call asks Stripe and returns a fresh token.
   return json({ok: true, token: sessionToken({c: data.c, ok: false, at: 0})});
 }
