@@ -16,14 +16,14 @@ window.PITCH = {
 
   // 1 · Who we are
   team: [
-    {name: 'Ludwig Kienle', role: 'Founder · Writer, Director & VFX', text: 'Writes and directs every series, supervises the visual effects and built the AI production pipeline behind it.'},
+    {name: 'Ludwig Kienle', role: 'Founder · Writer, Director & VFX', text: 'Develops every series, sets the visual direction, supervises the VFX and built the automated production pipeline behind it.'},
     {name: 'Li Wolfgang Schiffer', role: 'Business Development & Talent', text: 'Brand partnerships, platforms, talent and the creative network around the studio.'},
     {name: 'Studio partners', role: 'Sales · Production · Postproduction', text: 'Managing partners for sales and representation, and a production team for production and postproduction that runs the daily releases.'}
   ],
   dna: [
     {h: 'Stories people finish', p: 'Two-minute episodes built around one feeling: the moment the room finds out who someone really is. Every episode ends on a cliffhanger.'},
-    {h: 'Directed, not generated', p: 'We work like a film crew: script, casting, acting direction, camera language, VFX and the final cut. Close-ups and real continuity of faces and sets. AI replaces the camera and the set, not the filmmaker.'},
-    {h: 'Studio speed', p: 'Script, cast, sets, edit and subtitles in one pipeline we built ourselves. A complete six-episode series goes from idea to release in about a day.'}
+    {h: 'Film taste, human control', p: 'A team with a film and VFX background sets the stories, the look and the standard. People approve every story and check every episode before it goes out.'},
+    {h: 'Automation at studio speed', p: 'Our own pipeline automates the heavy lifting: script drafts, characters, sets, generation, edit and subtitles. A complete six-episode series goes from idea to release in about a day.'}
   ],
 
   // 2 · The story so far (oldest first)
