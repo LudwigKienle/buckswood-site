@@ -4,9 +4,85 @@
  "updated": "2026-12-22",
  "series": [
   {
+   "id": "the-prenup",
+   "title": "The Prenup",
+   "rank": 1,
+   "tags": [
+    "Revenge",
+    "Betrayal",
+    "Hidden heiress"
+   ],
+   "hook": "He wanted half of everything. He never read the prenup. She wrote it.",
+   "logline": "Nine days after giving birth, hotel heiress Hannah Whitmore comes home to find her best friend Paige in her robe and her husband Blake asking for a divorce. He wants half of everything, because that is what the prenup says. He never read it. Hannah wrote it. Page 14 says a cheater gets nothing. Page 9 says something even worse for Blake. All she has to do is wait until he lies under oath.",
+   "cover": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/6c7ca4d3-9b70-4ffa-abf4-a78230f3717f.jpg",
+   "loop": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/03929b60-a8fb-4642-8f51-3dd15d360977.mp4",
+   "episodes": [
+    {
+     "id": "the-prenup-1",
+     "n": 1,
+     "title": "Nine days after the birth, her best friend was wearing her robe.",
+     "length": "2:00",
+     "date": "2026-12-22",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/6c7ca4d3-9b70-4ffa-abf4-a78230f3717f.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/f50d91d5-2182-4572-8e7b-71f16c509040.mp4"
+    },
+    {
+     "id": "the-prenup-2",
+     "n": 2,
+     "title": "He threw out his baby's crib to make room for her shoes.",
+     "length": "2:00",
+     "date": "2026-12-22",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/fe72b83a-1cba-4b7e-b55f-e94f83e21eea.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/7541b20c-d8a0-4fea-8cb1-a071528e4b9b.mp4"
+    },
+    {
+     "id": "the-prenup-3",
+     "n": 3,
+     "title": "He denied his own baby under oath. She was waiting for it.",
+     "length": "2:00",
+     "date": "2026-12-22",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/4dda3ce9-3840-463b-87f1-237a8e5e932d.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/0e2557ff-7e5a-47f2-a443-d2efc832c1a6.mp4"
+    },
+    {
+     "id": "the-prenup-4",
+     "n": 4,
+     "title": "Thirty Days",
+     "length": "2:00",
+     "date": "2026-12-22",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/0cd82bea-c76e-4b91-b7e4-3775d3e70b02.jpg",
+     "locked": true
+    },
+    {
+     "id": "the-prenup-5",
+     "n": 5,
+     "title": "The Toast",
+     "length": "2:00",
+     "date": "2026-12-22",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/dd49411b-9c00-496c-8460-a0dc9ffc1c66.jpg",
+     "locked": true
+    },
+    {
+     "id": "the-prenup-6",
+     "n": 6,
+     "title": "Page Nine",
+     "length": "2:00",
+     "date": "2026-12-22",
+     "isNew": true,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/e8cb6d7f-f43b-42b0-8e2f-36c37e5232fd.jpg",
+     "locked": true
+    }
+   ]
+  },
+  {
    "id": "married-by-midnight",
    "title": "Married by Midnight",
-   "rank": 1,
+   "rank": 2,
    "tags": [
     "Hidden billionaire",
     "Contract marriage",
@@ -82,7 +158,7 @@
   {
    "id": "just-a-cook",
    "title": "Just a Cook",
-   "rank": 2,
+   "rank": 3,
    "tags": [
     "Hidden billionaire",
     "Soldier",
@@ -158,7 +234,7 @@
   {
    "id": "the-engraving",
    "title": "The Engraving",
-   "rank": 3,
+   "rank": 4,
    "tags": [
     "Christmas",
     "Hidden billionaire",
@@ -234,7 +310,7 @@
   {
    "id": "the-santa-suit",
    "title": "The Santa Suit",
-   "rank": 4,
+   "rank": 5,
    "tags": [
     "Christmas",
     "Hidden billionaire",
@@ -310,7 +386,7 @@
   {
    "id": "last-chair",
    "title": "Last Chair",
-   "rank": 5,
+   "rank": 6,
    "tags": [
     "Hidden billionaire",
     "Winter",
@@ -386,7 +462,7 @@
   {
    "id": "the-ladder",
    "title": "The Ladder",
-   "rank": 6,
+   "rank": 7,
    "tags": [
     "Christmas",
     "Hidden billionaire",
@@ -462,7 +538,7 @@
   {
    "id": "the-coat-check",
    "title": "The Coat Check",
-   "rank": 8,
+   "rank": 9,
    "tags": [
     "New Year",
     "Hidden billionaire",
@@ -538,7 +614,7 @@
   {
    "id": "the-emergency-date",
    "title": "The Emergency Date",
-   "rank": 9,
+   "rank": 10,
    "tags": [
     "Hidden billionaire",
     "Romance",
@@ -614,7 +690,7 @@
   {
    "id": "the-tree-guy",
    "title": "The Tree Guy",
-   "rank": 7,
+   "rank": 8,
    "tags": [
     "Christmas",
     "Hidden billionaire",
@@ -690,7 +766,7 @@
   {
    "id": "the-shoe-shine",
    "title": "The Shoe Shine",
-   "rank": 10,
+   "rank": 11,
    "tags": [
     "Hidden billionaire",
     "Cinderella",
@@ -766,7 +842,7 @@
   {
    "id": "the-homecoming",
    "title": "The Homecoming",
-   "rank": 11,
+   "rank": 12,
    "tags": [
     "Hidden billionaire",
     "Soldier",
@@ -842,7 +918,7 @@
   {
    "id": "the-name-tag",
    "title": "The Name Tag",
-   "rank": 12,
+   "rank": 13,
    "tags": [
     "Undercover boss",
     "Workplace",
@@ -918,7 +994,7 @@
   {
    "id": "the-red-dress",
    "title": "The Red Dress",
-   "rank": 13,
+   "rank": 14,
    "tags": [
     "Mafia",
     "Revenge",
@@ -994,7 +1070,7 @@
   {
    "id": "the-last-signature",
    "title": "The Last Signature",
-   "rank": 14,
+   "rank": 15,
    "tags": [
     "Divorce",
     "Revenge",
@@ -1070,7 +1146,7 @@
   {
    "id": "ask-me-in",
    "title": "Ask Me In",
-   "rank": 15,
+   "rank": 16,
    "tags": [
     "Romance",
     "Supernatural",
@@ -1146,7 +1222,7 @@
   {
    "id": "the-new-cleaner",
    "title": "The New Cleaner",
-   "rank": 16,
+   "rank": 17,
    "tags": [
     "Hidden identity",
     "Revenge",
@@ -1192,7 +1268,7 @@
   {
    "id": "the-anniversary",
    "title": "The Anniversary",
-   "rank": 17,
+   "rank": 18,
    "tags": [
     "Betrayal",
     "Divorce",
@@ -1218,7 +1294,7 @@
   {
    "id": "the-worn-jacket",
    "title": "The Worn Jacket",
-   "rank": 18,
+   "rank": 19,
    "tags": [
     "Hidden millionaire",
     "Respect",
@@ -1244,7 +1320,7 @@
   {
    "id": "written-off",
    "title": "Written Off",
-   "rank": 19,
+   "rank": 20,
    "tags": [
     "Ageism",
     "Hidden investor",
@@ -1270,7 +1346,7 @@
   {
    "id": "sisters-at-the-stove",
    "title": "Sisters at the Stove",
-   "rank": 20,
+   "rank": 21,
    "tags": [
     "Family secrets",
     "Sisters",
@@ -1296,7 +1372,7 @@
   {
    "id": "the-wedding-bill",
    "title": "The Wedding Bill",
-   "rank": 21,
+   "rank": 22,
    "tags": [
     "Family",
     "Wedding",
@@ -1322,7 +1398,7 @@
   {
    "id": "the-night-nurse",
    "title": "The Night Nurse",
-   "rank": 22,
+   "rank": 23,
    "tags": [
     "Hidden identity",
     "Hospital",
@@ -1348,7 +1424,7 @@
   {
    "id": "the-reunion",
    "title": "The Reunion",
-   "rank": 23,
+   "rank": 24,
    "tags": [
     "Hidden identity",
     "Revenge",
