@@ -294,6 +294,7 @@ dialog .sub{text-align:center;color:var(--ash);margin:8px auto 22px;max-width:46
     document.getElementById('go-premium').hidden=p;
     buy.textContent=BW.canBuy()?'Go Premium':'Premium opens soon';
     renderLock();
+    if(PLAYLIST[cur])document.getElementById('next').disabled=nextIndex()>=PLAYLIST.length;
     if(PLAYLIST[cur])renderSide(PLAYLIST[cur]);
   }
   buy.addEventListener('click',function(e){
@@ -305,7 +306,7 @@ dialog .sub{text-align:center;color:var(--ash);margin:8px auto 22px;max-width:46
   var stage=document.getElementById('stage'),video=document.getElementById('video'),adEl=document.getElementById('ad'),
       cover=document.getElementById('cover'),upnext=document.getElementById('upnext'),dlg=document.getElementById('plans');
   var lock=document.getElementById('lock'),coinsDlg=document.getElementById('coins');
-  var cur=0,started=false,countdown=null,shownSeries=null,fresh=true,srcFor=null;
+  var cur=0,started=false,countdown=null,shownSeries=null,fresh=true,srcFor=null,cameFrom={};
 
   function load(i,autoplay){
     cur=Math.max(0,Math.min(PLAYLIST.length-1,i));
@@ -325,8 +326,8 @@ dialog .sub{text-align:center;color:var(--ash);margin:8px auto 22px;max-width:46
     document.getElementById('o-series').textContent=s.title;
     document.getElementById('o-title').textContent=e.title;
     document.getElementById('o-ep').textContent='Episode '+e.n+' of '+s.eps.length;
-    document.getElementById('prev').disabled=cur===0;
-    document.getElementById('next').disabled=cur===PLAYLIST.length-1;
+    document.getElementById('prev').disabled=cur===0&&cameFrom[cur]===undefined;
+    document.getElementById('next').disabled=nextIndex()>=PLAYLIST.length;
     renderSide(e);
     history.replaceState(null,'','#'+e.id);
     document.title=s.title+' – Episode '+e.n+' | Watch the short drama free | Buckswood Studios';
@@ -560,6 +561,24 @@ dialog .sub{text-align:center;color:var(--ash);margin:8px auto 22px;max-width:46
   addEventListener('resize',function(){if(mgr){var s=size();mgr.resize(s.w,s.h,google.ima.ViewMode.NORMAL)}});
 
   // ---- up next ---------------------------------------------------------------
+  // Within a series the next episode. After its last one: the next series with several
+  // episodes that this viewer has not started, and one-episode stories only when none is left.
+  function nextIndex(){
+    var e=PLAYLIST[cur],nx=PLAYLIST[cur+1];
+    if(!e||nx&&nx.series===e.series)return cur+1;
+    var prog=BW.progress(),firsts=PLAYLIST.slice(cur+1).concat(PLAYLIST.slice(0,cur)).filter(function(x){return x.n===1&&x.series!==e.series});
+    function fresh(x){return !x.series.eps.some(function(y){return prog[y.id]||BW.isUnlocked(y)})}
+    var pick=firsts.filter(function(x){return x.series.eps.length>1&&fresh(x)})[0]||firsts.filter(fresh)[0];
+    return pick?PLAYLIST.indexOf(pick):cur+1;
+  }
+  // "Previous" on episode 1 leads back to where "next" came from.
+  function goNext(autoplay){
+    var i=nextIndex(),from=cur;
+    if(i>=PLAYLIST.length)return;
+    if(i!==cur+1)cameFrom[i]=from;
+    load(i,autoplay);
+  }
+  function goPrev(autoplay){load(cameFrom[cur]!==undefined?cameFrom[cur]:cur-1,autoplay)}
   function clearCountdown(){clearInterval(countdown);countdown=null;upnext.classList.remove('show');document.getElementById('storynext').classList.remove('show')}
   document.getElementById('story-later').addEventListener('click',clearCountdown);
   video.addEventListener('ended',function(){
@@ -574,34 +593,34 @@ dialog .sub{text-align:center;color:var(--ash);margin:8px auto 22px;max-width:46
       BW.track('StoryChatOffer',{content_ids:[fin.series.id+'-chat'],content_name:fin.series.title+' – Story Chat'});
       return;
     }
-    if(cur>=PLAYLIST.length-1)return;
-    var n=PLAYLIST[cur+1],left=5;
-    document.getElementById('next-title').textContent=n.series.title+' · Episode '+n.n;
+    var n=PLAYLIST[nextIndex()],left=5;
+    if(!n)return;
+    document.getElementById('next-title').textContent=n.series.title+' · '+(n.series.eps.length>1?'Episode '+n.n:'1 episode');
     document.getElementById('count').textContent=left;
     upnext.classList.add('show');
     countdown=setInterval(function(){
       left--;document.getElementById('count').textContent=left;
-      if(left<=0)load(cur+1,true);
+      if(left<=0)goNext(true);
     },1000);
   });
-  document.getElementById('next-now').addEventListener('click',function(){load(cur+1,true)});
+  document.getElementById('next-now').addEventListener('click',function(){goNext(true)});
   document.getElementById('next-cancel').addEventListener('click',clearCountdown);
 
   // ---- controls --------------------------------------------------------------
   cover.addEventListener('click',function(){started=true;play()});
-  document.getElementById('prev').addEventListener('click',function(){load(cur-1,started)});
-  document.getElementById('next').addEventListener('click',function(){load(cur+1,started)});
+  document.getElementById('prev').addEventListener('click',function(){goPrev(started)});
+  document.getElementById('next').addEventListener('click',function(){goNext(started)});
   addEventListener('keydown',function(e){
     if(dlg.open||stage.classList.contains('ad'))return;
-    if(e.key==='ArrowDown'){e.preventDefault();load(cur+1,started)}
-    if(e.key==='ArrowUp'){e.preventDefault();load(cur-1,started)}
+    if(e.key==='ArrowDown'){e.preventDefault();goNext(started)}
+    if(e.key==='ArrowUp'){e.preventDefault();goPrev(started)}
   });
   var y0=null;
   stage.addEventListener('touchstart',function(e){y0=e.touches[0].clientY},{passive:true});
   stage.addEventListener('touchend',function(e){
     if(y0===null||stage.classList.contains('ad'))return;
     var dy=e.changedTouches[0].clientY-y0;y0=null;
-    if(Math.abs(dy)>70)load(cur+(dy<0?1:-1),started);
+    if(Math.abs(dy)>70)(dy<0?goNext:goPrev)(started);
   },{passive:true});
 
   // share: the system share sheet where there is one (Safari on Mac/iPhone, Android),
