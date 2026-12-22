@@ -1,12 +1,88 @@
 {
  "freeEpisodes": 3,
  "episodeCoins": 30,
- "updated": "2026-12-21",
+ "updated": "2026-12-22",
  "series": [
+  {
+   "id": "married-by-midnight",
+   "title": "Married by Midnight",
+   "rank": 1,
+   "tags": [
+    "Hidden billionaire",
+    "Contract marriage",
+    "Betrayal"
+   ],
+   "hook": "His bride left with his best man. He had until midnight to marry someone else.",
+   "logline": "Tow truck driver Wyatt Garrity waits outside the wedding chapel with flowers, and his bride Lacey shows up on time, holding hands with his best man and cousin Colton. What Lacey doesn't know: Wyatt shares his name with six hundred Garrity truck stops for a reason. He is the heir, and his grandfather's will says he must be married by his thirty-fifth birthday. That is today. At midnight everything goes to Colton. At the next counter, waitress Josie Tate learns she will lose her little brother unless she proves a stable home by Monday. A contract marriage with three rules on a diner order pad, a washer for a wedding ring, and one rule he is already breaking: no lies.",
+   "cover": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/712bec03-3b07-42fb-b3ba-b929ab1544e3.jpg",
+   "loop": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/c6d01226-3311-4ef1-a7f1-5c2ebeec1f9f.mp4",
+   "episodes": [
+    {
+     "id": "married-by-midnight-1",
+     "n": 1,
+     "title": "His bride walked in holding his best man's hand. \"You brought the rings, right?\"",
+     "length": "2:00",
+     "date": "2026-12-22",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/712bec03-3b07-42fb-b3ba-b929ab1544e3.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/1c4e1ede-2a42-446f-aef3-0e75d8a02b29.mp4"
+    },
+    {
+     "id": "married-by-midnight-2",
+     "n": 2,
+     "title": "\"You need a home by Monday. I need a wife by midnight.\"",
+     "length": "2:00",
+     "date": "2026-12-22",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/b48fac2e-4196-4b9e-9608-f1e55547e748.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/f4110f5f-fb03-412f-a8df-ca2a0e066c3c.mp4"
+    },
+    {
+     "id": "married-by-midnight-3",
+     "n": 3,
+     "title": "\"Not you, Colton.\" Grandma just named the real heir.",
+     "length": "2:00",
+     "date": "2026-12-22",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/e6a6e653-7bea-4228-823e-e461f0c6be38.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/ab898b99-0bb4-4f37-9f84-9b788bb39aa1.mp4"
+    },
+    {
+     "id": "married-by-midnight-4",
+     "n": 4,
+     "title": "Ten Minutes",
+     "length": "2:00",
+     "date": "2026-12-22",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/89a4f87e-eb72-4701-9740-ee354015b812.jpg",
+     "locked": true
+    },
+    {
+     "id": "married-by-midnight-5",
+     "n": 5,
+     "title": "Exhibit A",
+     "length": "2:00",
+     "date": "2026-12-22",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/1ef53478-464d-41b6-99e6-ebe837dd5cae.jpg",
+     "locked": true
+    },
+    {
+     "id": "married-by-midnight-6",
+     "n": 6,
+     "title": "Rule Number Two",
+     "length": "2:00",
+     "date": "2026-12-22",
+     "isNew": true,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/01233019-1ad7-4085-9c17-b922c504d7cd.jpg",
+     "locked": true
+    }
+   ]
+  },
   {
    "id": "just-a-cook",
    "title": "Just a Cook",
-   "rank": 1,
+   "rank": 2,
    "tags": [
     "Hidden billionaire",
     "Soldier",
@@ -82,7 +158,7 @@
   {
    "id": "the-engraving",
    "title": "The Engraving",
-   "rank": 2,
+   "rank": 3,
    "tags": [
     "Christmas",
     "Hidden billionaire",
@@ -158,7 +234,7 @@
   {
    "id": "the-santa-suit",
    "title": "The Santa Suit",
-   "rank": 3,
+   "rank": 4,
    "tags": [
     "Christmas",
     "Hidden billionaire",
@@ -234,7 +310,7 @@
   {
    "id": "last-chair",
    "title": "Last Chair",
-   "rank": 4,
+   "rank": 5,
    "tags": [
     "Hidden billionaire",
     "Winter",
@@ -310,7 +386,7 @@
   {
    "id": "the-ladder",
    "title": "The Ladder",
-   "rank": 5,
+   "rank": 6,
    "tags": [
     "Christmas",
     "Hidden billionaire",
@@ -386,7 +462,7 @@
   {
    "id": "the-coat-check",
    "title": "The Coat Check",
-   "rank": 7,
+   "rank": 8,
    "tags": [
     "New Year",
     "Hidden billionaire",
@@ -462,7 +538,7 @@
   {
    "id": "the-emergency-date",
    "title": "The Emergency Date",
-   "rank": 8,
+   "rank": 9,
    "tags": [
     "Hidden billionaire",
     "Romance",
@@ -538,7 +614,7 @@
   {
    "id": "the-tree-guy",
    "title": "The Tree Guy",
-   "rank": 6,
+   "rank": 7,
    "tags": [
     "Christmas",
     "Hidden billionaire",
@@ -614,7 +690,7 @@
   {
    "id": "the-shoe-shine",
    "title": "The Shoe Shine",
-   "rank": 9,
+   "rank": 10,
    "tags": [
     "Hidden billionaire",
     "Cinderella",
@@ -690,7 +766,7 @@
   {
    "id": "the-homecoming",
    "title": "The Homecoming",
-   "rank": 10,
+   "rank": 11,
    "tags": [
     "Hidden billionaire",
     "Soldier",
@@ -766,7 +842,7 @@
   {
    "id": "the-name-tag",
    "title": "The Name Tag",
-   "rank": 11,
+   "rank": 12,
    "tags": [
     "Undercover boss",
     "Workplace",
@@ -842,7 +918,7 @@
   {
    "id": "the-red-dress",
    "title": "The Red Dress",
-   "rank": 12,
+   "rank": 13,
    "tags": [
     "Mafia",
     "Revenge",
@@ -918,7 +994,7 @@
   {
    "id": "the-last-signature",
    "title": "The Last Signature",
-   "rank": 13,
+   "rank": 14,
    "tags": [
     "Divorce",
     "Revenge",
@@ -994,7 +1070,7 @@
   {
    "id": "ask-me-in",
    "title": "Ask Me In",
-   "rank": 14,
+   "rank": 15,
    "tags": [
     "Romance",
     "Supernatural",
@@ -1070,7 +1146,7 @@
   {
    "id": "the-new-cleaner",
    "title": "The New Cleaner",
-   "rank": 15,
+   "rank": 16,
    "tags": [
     "Hidden identity",
     "Revenge",
@@ -1116,7 +1192,7 @@
   {
    "id": "the-anniversary",
    "title": "The Anniversary",
-   "rank": 16,
+   "rank": 17,
    "tags": [
     "Betrayal",
     "Divorce",
@@ -1142,7 +1218,7 @@
   {
    "id": "the-worn-jacket",
    "title": "The Worn Jacket",
-   "rank": 17,
+   "rank": 18,
    "tags": [
     "Hidden millionaire",
     "Respect",
@@ -1168,7 +1244,7 @@
   {
    "id": "written-off",
    "title": "Written Off",
-   "rank": 18,
+   "rank": 19,
    "tags": [
     "Ageism",
     "Hidden investor",
@@ -1194,7 +1270,7 @@
   {
    "id": "sisters-at-the-stove",
    "title": "Sisters at the Stove",
-   "rank": 19,
+   "rank": 20,
    "tags": [
     "Family secrets",
     "Sisters",
@@ -1220,7 +1296,7 @@
   {
    "id": "the-wedding-bill",
    "title": "The Wedding Bill",
-   "rank": 20,
+   "rank": 21,
    "tags": [
     "Family",
     "Wedding",
@@ -1246,7 +1322,7 @@
   {
    "id": "the-night-nurse",
    "title": "The Night Nurse",
-   "rank": 21,
+   "rank": 22,
    "tags": [
     "Hidden identity",
     "Hospital",
@@ -1272,7 +1348,7 @@
   {
    "id": "the-reunion",
    "title": "The Reunion",
-   "rank": 22,
+   "rank": 23,
    "tags": [
     "Hidden identity",
     "Revenge",
