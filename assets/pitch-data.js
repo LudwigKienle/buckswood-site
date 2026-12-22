@@ -3,7 +3,7 @@
 // Sensitive numbers do NOT go here (this file is public): they live in
 // api/_pitch-private.js and are only sent after the password (see api/pitch.js).
 window.PITCH = {
-  asOf: '21 December 2026',
+  asOf: '22 December 2026',
 
   links: {
     website: 'https://www.buckswood.art',
@@ -28,26 +28,27 @@ window.PITCH = {
 
   // 2 · The story so far (oldest first)
   timeline: [
-    {date: 'Nov 2026', h: 'First series', p: '“The New Cleaner” passes 600k views on YouTube Shorts in its first days. Viewers flood the comments asking for Part 2.'},
-    {date: '30 Nov', h: '2.1M views in 28 days', p: 'YouTube: 2.1M views and 3.2k subscribers. Instagram: about 7k followers.'},
+    {date: '10 Nov', h: 'First microdrama', p: '“They humiliated the cleaner. She owns the company.” goes up on YouTube Shorts and passes 600k views in November (756k today). Viewers ask for Part 2 in the comments.'},
+    {date: '30 Nov', h: 'First month', p: 'YouTube: 2.1M views in 28 days and 3.2k subscribers. Instagram: about 7k followers.'},
+    {date: '12–13 Dec', h: 'The turning point', p: 'We switch to multi-part series with the finale on our own platform. The Emergency Date and The Homecoming come out; Homecoming Part 1 later passes 11M views on Instagram.'},
     {date: '13 Dec', h: 'Own platform goes live', p: 'buckswood.art launches with Stripe: episodes 1–3 free, the finale behind coins or Premium. Paying customers on day one.'},
-    {date: '14 Dec', h: '11.8M views', p: 'A single episode reaches 5.4M views on Instagram. 238k followers. TikTok and the iOS/Android app are started.'},
+    {date: '14 Dec', h: '238k followers', p: 'One day later Instagram is at 238k followers and a single episode has 5.4M views. TikTok and the iOS/Android app are started.'},
     {date: '15–17 Dec', h: 'Five series in three days', p: 'The Santa Suit, Last Chair, The Shoe Shine, The Tree Guy and The Coat Check: 30 episodes produced and released.'},
     {date: '16–17 Dec', h: 'Industry knocks', p: 'Talks with CapCut (ByteDance) and a US brand-integration agency. Buckswood is offered a place in the CapCut Creative Partner Program.'},
-    {date: '21 Dec', h: '500K+ followers', p: 'Instagram grows from 7k to 524k followers in three weeks. YouTube from 3.2k to 40k subscribers.'}
+    {date: '21 Dec', h: '500K+ followers', p: 'Instagram passes 500k followers, three weeks after 7k. YouTube passes 40k subscribers. All of it organic, without paid ads.'}
   ],
 
   // 3 · Traction & numbers (public)
   kpis: [
-    {v: '524k', l: 'Instagram followers', s: 'from ~7k on 30 Nov'},
-    {v: '40.2k', l: 'YouTube subscribers', s: 'from 3.2k on 30 Nov'},
-    {v: '10.7M', l: 'views on our last 12 Reels', s: '16–18 Dec, in three days'},
-    {v: '5.4M', l: 'views on a single episode', s: 'Instagram Reel'}
+    {v: '515k', l: 'Instagram followers', s: 'from ~7k on 30 Nov'},
+    {v: '40.4k', l: 'YouTube subscribers', s: 'from 3.2k on 30 Nov'},
+    {v: '10.7M', l: 'views on 12 Reels', s: 'posted 16–18 Dec, counted 19 Dec'},
+    {v: '11M+', l: 'views on a single episode', s: 'The Homecoming, Part 1 (Instagram)'}
   ],
   engagement: [
-    {v: '119k', l: 'likes on the last 12 Reels'},
-    {v: '4.9k', l: 'comments on the last 12 Reels'},
-    {v: '2.1M', l: 'views on one Reel within three days'},
+    {v: '$0', l: 'spent on ads: 100% organic reach'},
+    {v: '119k', l: 'likes on the same 12 Reels'},
+    {v: '4.9k', l: 'comments on the same 12 Reels'},
     {v: '4', l: 'platforms: Instagram, YouTube, TikTok, Facebook'}
   ],
   // Instagram is our main audience; age and gender are only available from YouTube Studio so far.
@@ -65,8 +66,8 @@ window.PITCH = {
     {h: 'Brand partnerships', now: 'In talks', p: 'Products written into the story instead of pre-roll ads: the brand becomes part of the scene the audience waits for.'},
     {h: 'Subscriptions', now: 'Live', p: 'Buckswood Premium: €4.99/month or €39.99/year. Every episode of every story, no ads.'},
     {h: 'Pay per episode', now: 'Live', p: 'Episodes 1–3 are free. Every further episode costs 30 coins (about $0.30): $2.99 buys 300 coins, enough for 10 episodes. One tap from the Reel to Part 4.'},
-    {h: 'Advertising', now: 'Live', p: 'Display and pre-roll video ads for free viewers on buckswood.art; platform revenue programs on YouTube and Facebook.'},
-    {h: 'Commissioned series', now: 'Live', p: 'Microdramas made for companies and agencies, delivered in 9:16 and 16:9 with commercial rights.'},
+    {h: 'Advertising', now: 'Live', p: 'Display and video ads for free viewers on buckswood.art. Platform revenue programs on YouTube and Facebook come next.'},
+    {h: 'Commissioned series', now: 'Offers out', p: 'Microdramas made for companies and agencies, delivered in 9:16 and 16:9 with commercial rights. First offers are with clients.'},
     {h: 'Distribution & licensing', now: 'Next', p: 'iOS and Android app, non-exclusive licensing of the back catalogue, localised versions for new markets.'}
   ],
   funnel: [
@@ -92,14 +93,14 @@ window.PITCH = {
   // 5 · Growth potential
   levers: [
     {h: 'More output', p: 'The pipeline already ships a full series per day. Every new series is a new entry point into the funnel.'},
-    {h: 'More platforms', p: 'TikTok started 14 Dec with 47 episodes scheduled; Facebook Reels and the phone apps follow.'},
+    {h: 'More platforms', p: 'TikTok started 14 Dec with 56 episodes scheduled into January; Facebook Reels and the phone apps follow.'},
     {h: 'More markets', p: 'Localised voices and subtitles for Spanish, Portuguese and German-speaking audiences.'},
     {h: 'More per viewer', p: 'Yearly plans, bundles and brand integrations raise revenue per fan without more ads.'}
   ],
   milestones: [
     'iOS and Android app in the stores',
     'First branded series with a consumer brand',
-    'CapCut Creative Partner Program',
+    'Activate our place in the CapCut Creative Partner Program',
     'First 16:9 cinematic short film series',
     'Localised versions of the best-performing series'
   ],
@@ -109,11 +110,11 @@ window.PITCH = {
     lead: 'Buckswood is building an AI-driven entertainment studio, not a feed of automated shorts.',
     pillars: [
       {h: 'Vertical series', p: 'The engine we have today: fast, binge-able stories with a built-in path to payment.'},
-      {h: 'Cinematic long form', p: '16:9 short films and longer episodes with the same faces, sets and craft. Our first sci-fi shorts are already on YouTube.'},
+      {h: 'Cinematic long form', p: '16:9 short films and longer episodes with the same faces, sets and craft.'},
       {h: 'Brand worlds', p: 'Integrations that feel like story, not advertising, produced at the speed of a social campaign.'},
       {h: 'Our own tools', p: 'A production suite from script to storyboard, set design, edit and sound, built in-house and used every day.'}
     ],
-    network: 'The creative and production network behind this is already in place: writers, directors, editors, a sister studio and partnerships with the AI tools we use.'
+    network: 'The creative and production network behind this is already in place: writers, directors, editors, a sister studio, and creator programs with the AI tools we use.'
   },
 
   // Partners we are looking for (slide before the closing)
@@ -125,7 +126,7 @@ window.PITCH = {
 
   // 7 · Closing
   closing: {
-    h: 'From zero to 500K+ followers in under three weeks.',
+    h: 'From 7K to 500K+ followers in three weeks. 100% organic.',
     cta: 'See the content for yourself: watch our series on Instagram and YouTube.',
     p: 'We have the audience, the pipeline and paying customers. Next is scale: more stories, more platforms, and partners who want to be part of them.',
     asks: ['Brand partnerships and product integrations', 'Distribution and platform partnerships', 'Commissioned series for companies and agencies', 'Strategic investment to scale production']
