@@ -55,12 +55,14 @@ function encode(obj, prefix, out = []) {
   return out;
 }
 
-export async function stripe(method, path, params) {
+// idempotencyKey: repeating the same request with it returns the first result again.
+export async function stripe(method, path, params, idempotencyKey) {
   const query = params ? encode(params).join('&') : '';
   const res = await fetch('https://api.stripe.com/v1' + path + (method === 'GET' && query ? '?' + query : ''), {
     method,
     headers: {
       Authorization: 'Bearer ' + process.env.STRIPE_SECRET_KEY,
+      ...(idempotencyKey ? {'Idempotency-Key': idempotencyKey} : {}),
       ...(method === 'GET' ? {} : {'Content-Type': 'application/x-www-form-urlencoded'})
     },
     body: method === 'GET' ? undefined : query
@@ -100,14 +102,20 @@ function verify(token) {
 
 // Sign-in links by email: a separate key, so a link token can never pass as a cookie.
 function linkKey() { return process.env.SESSION_SECRET + ':login-link'; }
-export function signLink(data) {
+export function signLink(data) { return signWith(linkKey(), data); }
+export function verifyLink(token) { return verifyWith(linkKey(), token); }
+// Tickets for rewarded ads (api/ad-reward.js), with a key of their own for the same reason.
+function ticketKey() { return process.env.SESSION_SECRET + ':ad-ticket'; }
+export function signTicket(data) { return signWith(ticketKey(), data); }
+export function verifyTicket(token) { return verifyWith(ticketKey(), token); }
+function signWith(key, data) {
   const body = Buffer.from(JSON.stringify(data)).toString('base64url');
-  return body + '.' + crypto.createHmac('sha256', linkKey()).update(body).digest('base64url');
+  return body + '.' + crypto.createHmac('sha256', key).update(body).digest('base64url');
 }
-export function verifyLink(token) {
-  const [body, mac] = (token || '').split('.');
+function verifyWith(key, token) {
+  const [body, mac] = String(token || '').split('.');
   if (!body || !mac) return null;
-  const expected = crypto.createHmac('sha256', linkKey()).update(body).digest('base64url');
+  const expected = crypto.createHmac('sha256', key).update(body).digest('base64url');
   if (mac.length !== expected.length || !crypto.timingSafeEqual(Buffer.from(mac), Buffer.from(expected))) return null;
   try { return JSON.parse(Buffer.from(body, 'base64url').toString()); } catch { return null; }
 }

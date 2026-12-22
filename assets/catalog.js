@@ -7,6 +7,8 @@
 // (see api/_wallet.js, which has the same two numbers).
 window.BW = (function(){
   var FREE_EPS=3,EP_COINS=30;
+  // Coins for a rewarded video ad (assets/rewarded.js), same numbers as api/_wallet.js.
+  var AD_COINS=5,ADS_PER_DAY=6;
   // Premium plans. Yearly is shown as a monthly price; keep in step with the Stripe prices
   // (api/_lib.js) and YEAR_LIST in api/_meta.js.
   var PLANS={
@@ -267,8 +269,8 @@ window.BW = (function(){
 
   // Premium and coins come from the server (/api/me checks Stripe).
   var pickers=[];function redraw(){pickers.forEach(function(f){f()})}
-  var member={premium:false,checkout:false,yearly:false,coins:0,unlocked:[]},pending=null,plan='year';
-  function setWallet(d){if(typeof d.coins==='number')member.coins=d.coins;if(d.unlocked)member.unlocked=d.unlocked;if(d.coins!==undefined||d.member)member.member=member.member||!!d.member||typeof d.coins==='number'&&d.coins>0;announce()}
+  var member={premium:false,checkout:false,yearly:false,coins:0,unlocked:[],adsLeft:ADS_PER_DAY},pending=null,plan='year';
+  function setWallet(d){if(typeof d.coins==='number')member.coins=d.coins;if(d.unlocked)member.unlocked=d.unlocked;if(typeof d.adsLeft==='number')member.adsLeft=d.adsLeft;if(d.coins!==undefined||d.member)member.member=member.member||!!d.member||typeof d.coins==='number'&&d.coins>0;announce()}
   // assets/account.js shows the balance in the header and listens for changes.
   function announce(){try{document.dispatchEvent(new CustomEvent('bw:member',{detail:member}))}catch(e){}}
   function membership(force){
@@ -379,6 +381,14 @@ window.BW = (function(){
           if(d.ok&&member.unlocked.indexOf(e.id)<0){member.unlocked.push(e.id);if(!d.premium)meta('UnlockContent',{content_ids:[e.id],content_name:e.series.title+' – Episode '+e.n,content_type:'product',coins:EP_COINS})}
           return d;
         });
+    },
+    // Coins for a rewarded ad: without a ticket the server hands one out, with it the coins.
+    AD_COINS:AD_COINS,ADS_PER_DAY:ADS_PER_DAY,
+    adsLeft:function(){return member.adsLeft},
+    adReward:function(ticket){
+      return fetch('/api/ad-reward',{method:'POST',credentials:'same-origin',headers:auth({'Content-Type':'application/json'}),body:JSON.stringify(ticket?{ticket:ticket}:{})})
+        .then(function(r){return r.json()}).catch(function(){return {error:'That did not work. Please try again in a moment.'}})
+        .then(function(d){keep(d);setWallet(d);return d});
     },
     // Credit a coin pack after Stripe sends the viewer back with ?paid=cs_…
     activate:function(id){

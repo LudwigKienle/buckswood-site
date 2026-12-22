@@ -49,11 +49,31 @@ export async function mergeProfile(customer) {
   }
   // The profile is written first: if the second step fails, coins are doubled, never lost.
   await writeWallet(main.id, w);
-  const empty = {coins: '0', cs: '', merged_into: main.id};
+  const empty = {coins: '0', cs: '', ad: '', merged_into: main.id};
   for (let i = 0; i < 10; i++) empty['u' + i] = '';
   for (const id of moved) await stripe('POST', '/customers/' + id, {metadata: empty});
   console.log('profile merged', {main: main.id, moved});
   return main.id;
+}
+
+// A wallet that only holds coins from ads has no email, so mergeProfile never finds it. When
+// its browser signs in (or pays), move it into that profile, so earned coins are not lost.
+export async function absorbAnonymous(session, into) {
+  if (!session || !session.c || session.c === into) return;
+  try {
+    const from = await readWallet(session.c);
+    const to = await readWallet(into);
+    if (from.email || from.id === to.id || from.credited.length) return;
+    to.coins += from.coins;
+    for (const ep of from.unlocked) if (!to.unlocked.includes(ep)) to.unlocked.push(ep);
+    await writeWallet(to.id, to);
+    const empty = {coins: '0', ad: '', merged_into: to.id};
+    for (let i = 0; i < 10; i++) empty['u' + i] = '';
+    await stripe('POST', '/customers/' + from.id, {metadata: empty});
+    console.log('ad wallet moved', {from: from.id, to: to.id, coins: from.coins});
+  } catch (err) {
+    console.error('moving ad wallet failed', err);
+  }
 }
 
 // Coin packs that were paid but never credited, because the buyer did not come back from
