@@ -59,7 +59,17 @@ window.PITCH = {
       {v: '440k', l: 'Instagram followers', s: '@badaboom.studios'},
       {v: '40.6k', l: 'YouTube subscribers', s: '@badaboom-studios'},
       {v: '127M+', l: 'views on 53 Reels', s: 'all Reels on its Instagram profile'}
-    ]
+    ],
+    cards: [
+      {h: 'Same format, own platform', p: '19 series with 106 episodes on badaboom-studios.com. Like Buckswood: the first three episodes free, every further episode 30 coins, or Premium.'},
+      {h: 'Two audiences, one playbook', p: 'Badaboom is strongest on Facebook, Buckswood on Instagram and YouTube. A story pattern that works on one side can be tested on the other within days.'},
+      {h: 'Shared tools and know-how', p: 'Both studios use the same production tooling and share what we learn about stories, hooks and paywalls. For brand partners this means reach on both audiences.'}
+    ],
+    links: {
+      website: 'https://badaboom-studios.com',
+      instagram: 'https://www.instagram.com/badaboom.studios/',
+      facebook: 'https://www.facebook.com/profile.php?id=61597433528627'
+    }
   },
   // Instagram is our main audience; age and gender are only available from YouTube Studio so far.
   demographics: {
