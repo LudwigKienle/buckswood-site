@@ -154,7 +154,7 @@ window.PITCH = {
   closing: {
     h: 'From 7K to 500K+ followers in three weeks. 100% organic.',
     cta: 'See the content for yourself: watch our series on Instagram, YouTube and Facebook.',
-    p: 'We have the audience, the pipeline and paying customers. Next is scale: more stories, more platforms, and partners who want to be part of them.',
+    p: 'Deep Sauce Labs brings Buckswood, Badaboom and a third US brand under one roof. We have the audience, the pipeline and paying customers. Next is scale: more stories, more platforms, and partners who want to be part of them.',
     asks: ['Brand partnerships and product integrations', 'Distribution and platform partnerships', 'Commissioned series for companies and agencies', 'Strategic investment to scale production']
   }
 };
