@@ -14,7 +14,7 @@ export const PRIVATE = {
   ],
 
   network: [
-    {h: 'Sister studio Badaboom', p: 'Same model in German: 224k Instagram and 264k Facebook followers (18 Dec). Shared tooling and production know-how.'},
+    {h: 'Sister studio Badaboom', p: 'Same model: 440k Instagram and 919k Facebook followers (23 Dec). Shared tooling and production know-how.'},
     {h: 'AI tool partners', p: 'Creator and affiliate programs with Higgsfield and ElevenLabs; introduction to the Higgsfield Creators team.'},
     {h: 'CapCut (ByteDance)', p: 'Brand partnerships team confirmed a place in the CapCut Creative Partner Program (17 Dec).'}
   ],

@@ -3,7 +3,7 @@
 // Sensitive numbers do NOT go here (this file is public): they live in
 // api/_pitch-private.js and are only sent after the password (see api/pitch.js).
 window.PITCH = {
-  asOf: '22 December 2026',
+  asOf: '23 December 2026',
 
   links: {
     website: 'https://www.buckswood.art',
@@ -28,9 +28,9 @@ window.PITCH = {
 
   // 2 · The story so far (oldest first)
   timeline: [
-    {date: '10 Nov', h: 'First microdrama', p: '“They humiliated the cleaner. She owns the company.” goes up on YouTube Shorts and passes 600k views in November (756k today). Viewers ask for Part 2 in the comments.'},
+    {date: '10 Nov', h: 'First microdrama', p: '“They humiliated the cleaner. She owns the company.” goes up on YouTube Shorts and passes 600k views in November (767k today). Viewers ask for Part 2 in the comments.'},
     {date: '30 Nov', h: 'First month', p: 'YouTube: 2.1M views in 28 days and 3.2k subscribers. Instagram: about 7k followers.'},
-    {date: '12–13 Dec', h: 'The turning point', p: 'We switch to multi-part series with the finale on our own platform. The Emergency Date and The Homecoming come out; Homecoming Part 1 later passes 11M views on Instagram.'},
+    {date: '12–13 Dec', h: 'The turning point', p: 'We switch to multi-part series with the finale on our own platform. The Emergency Date and The Homecoming come out; Homecoming Part 1 later passes 15M views on Instagram.'},
     {date: '13 Dec', h: 'Own platform goes live', p: 'buckswood.art launches with Stripe: episodes 1–3 free, the finale behind coins or Premium. Paying customers on day one.'},
     {date: '14 Dec', h: '238k followers', p: 'One day later Instagram is at 238k followers and a single episode has 5.4M views. TikTok and the iOS/Android app are started.'},
     {date: '15–17 Dec', h: 'Five series in three days', p: 'The Santa Suit, Last Chair, The Shoe Shine, The Tree Guy and The Coat Check: 30 episodes produced and released.'},
@@ -40,17 +40,27 @@ window.PITCH = {
 
   // 3 · Traction & numbers (public)
   kpis: [
-    {v: '515k', l: 'Instagram followers', s: 'from ~7k on 30 Nov'},
-    {v: '40.4k', l: 'YouTube subscribers', s: 'from 3.2k on 30 Nov'},
-    {v: '10.7M', l: 'views on 12 Reels', s: 'posted 16–18 Dec, counted 19 Dec'},
-    {v: '11M+', l: 'views on a single episode', s: 'The Homecoming, Part 1 (Instagram)'}
+    {v: '590k', l: 'Instagram followers', s: 'from ~7k on 30 Nov'},
+    {v: '42.5k', l: 'YouTube subscribers', s: 'from 3.2k on 30 Nov'},
+    {v: '116M', l: 'views on 82 Reels', s: 'all Reels on our Instagram profile'},
+    {v: '15M+', l: 'views on a single episode', s: 'The Homecoming, Part 1 (Instagram)'}
   ],
   engagement: [
     {v: '$0', l: 'spent on ads: 100% organic reach'},
-    {v: '119k', l: 'likes on the same 12 Reels'},
-    {v: '4.9k', l: 'comments on the same 12 Reels'},
+    {v: '308k', l: 'likes on The Homecoming, Part 1'},
+    {v: '7.3k', l: 'comments on The Homecoming, Part 1'},
     {v: '4', l: 'platforms: Instagram, YouTube, TikTok, Facebook'}
   ],
+  // Sister studio: always shown separately, never added to the Buckswood numbers.
+  sister: {
+    lead: 'Badaboom tells microdramas the same way we do, on its own channels. We share tooling and production know-how.',
+    kpis: [
+      {v: '919k', l: 'Facebook followers', s: 'Badaboom Studio'},
+      {v: '440k', l: 'Instagram followers', s: '@badaboom.studios'},
+      {v: '40.6k', l: 'YouTube subscribers', s: '@badaboom-studios'},
+      {v: '127M+', l: 'views on 53 Reels', s: 'all Reels on its Instagram profile'}
+    ]
+  },
   // Instagram is our main audience; age and gender are only available from YouTube Studio so far.
   demographics: {
     note: 'US share from Instagram Insights (@buckswoodstudios); age and gender from YouTube Studio, 28 days to 2 Dec 2026',
