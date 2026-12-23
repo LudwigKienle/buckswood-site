@@ -19,8 +19,8 @@ window.PITCH = {
   team: [
     {name: 'Ludwig Kienle', role: 'Founder · Writer, Director & VFX', text: 'Develops every series, sets the visual direction, supervises the VFX and built the automated production pipeline behind it.'},
     {name: 'Li Wolfgang Schiffer', role: 'Business Development & Talent', text: 'Brand partnerships, platforms, talent and the creative network around the studio.'},
-    {name: 'Adrian Topol', role: 'Managing Partner · Sales & Representation', text: 'Sales, representation and partnerships: takes our series and brand formats to partners and new markets.'},
-    {name: 'Erdi Gülac', role: 'Managing Partner · Scale & Growth', text: 'Growth and scale: platforms, channels and the release rhythm across the studio.'},
+    {name: 'Adrian Topol', role: 'Founder · Sales & Representation', text: 'Sales, representation and partnerships: takes our series and brand formats to partners and new markets.'},
+    {name: 'Erdi Gülac', role: 'Founder · Scale & Growth', text: 'Growth and scale: platforms, channels and the release rhythm across the studio.'},
     {name: 'Production team', role: 'Production · Postproduction', text: 'Runs production and postproduction for the daily releases.'}
   ],
   dna: [
