@@ -243,7 +243,17 @@ footer img{height:54px;width:auto;margin:0 auto 12px}
   </div>
 </section>
 
-<section class="slide" id="audience" data-chap="03 · Traction & numbers">
+<section class="slide" id="sister" data-chap="03 · Traction &amp; numbers">
+  <div class="wrap">
+    <div class="eyebrow"><i>03</i>Sister studio</div>
+    <h2>Badaboom proves it works twice.</h2>
+    <p class="lead" id="sistertext"></p>
+    <div class="grid g4 kpis mt" id="sisterkpis"></div>
+    <p class="asof" id="asof2"></p>
+  </div>
+</section>
+
+<section class="slide alt" id="audience" data-chap="03 · Traction & numbers">
   <div class="wrap">
     <div class="grid g2" style="gap:56px;align-items:center">
       <div>
@@ -260,7 +270,7 @@ footer img{height:54px;width:auto;margin:0 auto 12px}
   </div>
 </section>
 
-<section class="slide alt priv" id="numbers" data-chap="03 · Detailed numbers">
+<section class="slide priv" id="numbers" data-chap="03 · Detailed numbers">
   <div class="wrap">
     <div class="eyebrow"><i>03</i>Detailed numbers · confidential</div>
     <h2 id="privh">Revenue, subscribers and pipeline.</h2>
@@ -389,6 +399,9 @@ footer img{height:54px;width:auto;margin:0 auto 12px}
   $('kpis').innerHTML = P.kpis.map(function(k){return '<div class="kpi"><b>'+esc(k.v)+'</b><span>'+esc(k.l)+'</span><small>'+esc(k.s)+'</small></div>'}).join('');
   $('eng').innerHTML = P.engagement.map(function(k){return '<div class="kpi sm"><b>'+esc(k.v)+'</b><span>'+esc(k.l)+'</span></div>'}).join('');
   $('asof1').textContent = 'Public counts on Instagram (@buckswoodstudios) and YouTube as of '+P.asOf+'.';
+  $('sistertext').textContent = P.sister.lead;
+  $('sisterkpis').innerHTML = P.sister.kpis.map(function(k){return '<div class="kpi"><b>'+esc(k.v)+'</b><span>'+esc(k.l)+'</span><small>'+esc(k.s)+'</small></div>'}).join('');
+  $('asof2').textContent = 'Public counts on Badaboom’s own channels as of '+P.asOf+'. Not included in the Buckswood numbers.';
   $('demotext').textContent = P.demographics.text;
   $('demonote').textContent = 'Source: '+P.demographics.note+'.';
   $('demo').innerHTML = P.demographics.rows.map(function(r){return '<div class="b"><span>'+esc(r.l)+'</span><div class="t"><i style="width:'+Math.max(0,Math.min(100,+r.v))+'%"></i></div><span class="n">'+esc(r.t||r.v+'%')+'</span></div>'}).join('');
