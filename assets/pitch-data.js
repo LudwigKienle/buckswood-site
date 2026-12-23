@@ -39,7 +39,8 @@ window.PITCH = {
     {date: '15–17 Dec', h: 'Five series in three days', p: 'The Santa Suit, Last Chair, The Shoe Shine, The Tree Guy and The Coat Check: 30 episodes produced and released.'},
     {date: '16–17 Dec', h: 'Industry knocks', p: 'Talks with CapCut (ByteDance) and a US brand-integration agency. Buckswood is offered a place in the CapCut Creative Partner Program.'},
     {date: '21 Dec', h: '500K+ followers', p: 'Instagram passes 500k followers, three weeks after 7k. YouTube passes 40k subscribers. All of it organic, without paid ads.'},
-    {date: '23 Dec', h: 'First call with Alibaba Cloud', p: 'Alibaba\'s Wan model is our main video model: most of our episodes since mid-December are generated with it. We would love to build on Wan and work more closely with the team behind it.'}
+    {date: '23 Dec', h: 'First call with Alibaba Cloud', p: 'Alibaba\'s Wan model is our main video model: most of our episodes since mid-December are generated with it. We would love to build on Wan and work more closely with the team behind it.'},
+    {date: 'Jan 2027', h: 'Next: a third brand for the US', p: 'Under the Deep Sauce Labs roof, a third brand launches with its own site and a full focus on the US market.'}
   ],
 
   // 3 · Traction & numbers (public)
@@ -57,7 +58,7 @@ window.PITCH = {
   ],
   // Sister studio: always shown separately, never added to the Buckswood numbers.
   sister: {
-    lead: 'Badaboom tells microdramas the same way we do, on its own channels. We share tooling and production know-how.',
+    lead: 'Buckswood and Badaboom are one team under the roof of Deep Sauce Labs. Badaboom tells microdramas the same way, on its own channels, and we share tooling, production and know-how. In January a third brand follows, with its own site and a full US focus.',
     kpis: [
       {v: '919k', l: 'Facebook followers', s: 'Badaboom Studio'},
       {v: '440k', l: 'Instagram followers', s: '@badaboom.studios'},
@@ -139,7 +140,7 @@ window.PITCH = {
       {h: 'Brand worlds', p: 'Integrations that feel like story, not advertising, produced at the speed of a social campaign.'},
       {h: 'Our own tools', p: 'A production suite from script to storyboard, set design, edit and sound, built in-house and used every day.'}
     ],
-    network: 'The creative and production network behind this is already in place: writers, directors, editors, a sister studio, and creator programs with the AI tools we use.'
+    network: 'The creative and production network behind this is already in place: writers, directors, editors, a second studio, and creator programs with the AI tools we use.'
   },
 
   // Partners we are looking for (slide before the closing)
