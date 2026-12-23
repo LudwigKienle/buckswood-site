@@ -6,6 +6,7 @@ import {readWallet, writeWallet} from './_wallet.js';
 import {mailConfigured, sendMail, OWNER} from './_mail.js';
 import {sendWelcome, sendLoginLink, sendCoinReceipt, premiumCustomerFor} from './_signin.js';
 import {purchaseEvents, sendPurchase} from './_meta.js';
+import {rewardReferral} from './_referral.js';
 
 // Credits a paid coin pack once. The wallet remembers its last packs (cs) and the checkout
 // itself is marked (metadata.credited), so neither path credits it twice.
@@ -14,13 +15,17 @@ export async function creditPack(s) {
   const w = await readWallet(s.customer);
   const coins = parseInt(s.metadata?.coins || '0', 10) || 0;
   if (!coins || w.credited.includes(s.id) || s.metadata?.credited) return {added: 0, wallet: w, premiumElsewhere: false};
+  const firstPack = w.credited.length === 0;
   w.coins += coins;
   w.credited.push(s.id);
   await writeWallet(s.customer, w);
+  // Came with a friend's invite link: bonus coins for both (api/_referral.js).
+  const bonus = await rewardReferral(s, w, firstPack);
+  w.coins += bonus;
   await stripe('POST', '/checkout/sessions/' + s.id, {metadata: {credited: new Date().toISOString()}}).catch(err => console.error('credited flag failed', err));
   const premiumElsewhere = await flagPremiumBuyer(s, email);
-  if (!premiumElsewhere) await coinReceipt(s, email, coins, w.coins);
-  return {added: coins, wallet: w, premiumElsewhere};
+  if (!premiumElsewhere) await coinReceipt(s, email, coins + bonus, w.coins);
+  return {added: coins + bonus, wallet: w, premiumElsewhere};
 }
 
 // After a coin pack: a receipt with a sign-in link, so the buyer can get the coins back in
