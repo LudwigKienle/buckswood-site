@@ -307,7 +307,8 @@ window.BW = (function(){
     return pending;
   }
   // Meta Pixel helper (assets/meta-pixel.js loads after this file, so look it up per call).
-  function meta(name,params,id){try{if(window.BWMeta)BWMeta.track(name,params,id)}catch(e){}}
+  // The same events go to Google Analytics (assets/ga.js), each with its own consent check.
+  function meta(name,params,id){try{if(window.BWMeta)BWMeta.track(name,params,id)}catch(e){}try{if(window.BWGa)BWGa.track(name,params,id)}catch(e){}}
   function metaCtx(){try{return window.BWMeta?BWMeta.ctx():{mc:0}}catch(e){return {mc:0}}}
   // /api/activate answers with the purchase once (track: [{name,value,currency,id,…}]);
   // the server sends the same events through the Conversions API with the same IDs.
