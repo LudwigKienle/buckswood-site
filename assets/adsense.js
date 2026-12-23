@@ -26,7 +26,10 @@ window.BWAds=(function(){
   });
   // Fixed banners: <div class="ad-slot" data-ad-slot="…"></div> stays empty (and hidden by
   // CSS) for Premium; for everyone else it gets a responsive AdSense display unit.
+  // Pages mark a paywall with <body class="paywall"> (watch.html): no banner is requested then;
+  // BWAds.refill() fills it once a free or unlocked episode shows.
   function fillSlots(){
+    if(!active||document.body.classList.contains('paywall'))return;
     var slots=document.querySelectorAll('.ad-slot[data-ad-slot]');
     for(var i=0;i<slots.length;i++){
       var d=slots[i];if(d.firstChild)continue;
@@ -38,5 +41,5 @@ window.BWAds=(function(){
       try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}
     }
   }
-  return {active:function(){return active}};
+  return {active:function(){return active},refill:fillSlots};
 })();
