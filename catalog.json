@@ -1,12 +1,88 @@
 {
  "freeEpisodes": 3,
  "episodeCoins": 30,
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "series": [
+  {
+   "id": "seat-2a",
+   "title": "Seat 2A",
+   "rank": 1,
+   "tags": [
+    "Christmas",
+    "Hidden billionaire",
+    "Family betrayal"
+   ],
+   "hook": "They put Grandpa by the toilet. He owns the airline.",
+   "logline": "At the gate, Henry's daughter-in-law takes his first class ticket and sends him to row 38, next to the toilet. Nobody in his family knows he still owns the airline. Then the captain reads the passenger list. A Christmas flight to Aspen, one kind flight attendant, and a family that never asked what he did, only what he had.",
+   "cover": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/a6c9d5ed-95c4-4c2d-9366-7873aed801d1.jpg",
+   "loop": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/cfb3a6a4-b050-44e5-ab93-8fc438980502.mp4",
+   "episodes": [
+    {
+     "id": "seat-2a-1",
+     "n": 1,
+     "title": "They put Grandpa in the last row, next to the toilet. He owns the airline.",
+     "length": "2:00",
+     "date": "2026-12-23",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/a6c9d5ed-95c4-4c2d-9366-7873aed801d1.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/ac49f0ad-2e87-43e6-94c3-9856f321aa3c.mp4"
+    },
+    {
+     "id": "seat-2a-2",
+     "n": 2,
+     "title": "She accused the flight attendant of stealing. Grandpa knew where it was.",
+     "length": "2:00",
+     "date": "2026-12-23",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/c029f858-4425-4137-b5c3-5b38ca2a7f7e.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/cfaffcaf-6d08-4c55-9c80-c36910df64a4.mp4"
+    },
+    {
+     "id": "seat-2a-3",
+     "n": 3,
+     "title": "The captain made one announcement. The whole plane turned around.",
+     "length": "2:00",
+     "date": "2026-12-23",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/c40b7b92-bd60-4a1a-b166-06d1b142f50c.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/1c38c7fb-0b63-48c1-b3f4-4af121074742.mp4"
+    },
+    {
+     "id": "seat-2a-4",
+     "n": 4,
+     "title": "Wheels Down",
+     "length": "2:00",
+     "date": "2026-12-23",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/45162049-8b1a-4822-8269-9cc434cf471a.jpg",
+     "locked": true
+    },
+    {
+     "id": "seat-2a-5",
+     "n": 5,
+     "title": "Due Diligence",
+     "length": "2:00",
+     "date": "2026-12-23",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/ab8c2705-cc74-4d1f-927b-f6f6881c51d9.jpg",
+     "locked": true
+    },
+    {
+     "id": "seat-2a-6",
+     "n": 6,
+     "title": "Seat 2A",
+     "length": "2:00",
+     "date": "2026-12-23",
+     "isNew": true,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/42cea221-a93e-48d9-8be1-25c148f5b43a.jpg",
+     "locked": true
+    }
+   ]
+  },
   {
    "id": "the-prenup",
    "title": "The Prenup",
-   "rank": 1,
+   "rank": 2,
    "tags": [
     "Revenge",
     "Betrayal",
@@ -82,7 +158,7 @@
   {
    "id": "married-by-midnight",
    "title": "Married by Midnight",
-   "rank": 2,
+   "rank": 3,
    "tags": [
     "Hidden billionaire",
     "Contract marriage",
@@ -158,7 +234,7 @@
   {
    "id": "just-a-cook",
    "title": "Just a Cook",
-   "rank": 3,
+   "rank": 4,
    "tags": [
     "Hidden billionaire",
     "Soldier",
@@ -234,7 +310,7 @@
   {
    "id": "the-engraving",
    "title": "The Engraving",
-   "rank": 4,
+   "rank": 5,
    "tags": [
     "Christmas",
     "Hidden billionaire",
@@ -310,7 +386,7 @@
   {
    "id": "the-santa-suit",
    "title": "The Santa Suit",
-   "rank": 5,
+   "rank": 6,
    "tags": [
     "Christmas",
     "Hidden billionaire",
@@ -386,7 +462,7 @@
   {
    "id": "last-chair",
    "title": "Last Chair",
-   "rank": 6,
+   "rank": 7,
    "tags": [
     "Hidden billionaire",
     "Winter",
@@ -462,7 +538,7 @@
   {
    "id": "the-ladder",
    "title": "The Ladder",
-   "rank": 7,
+   "rank": 8,
    "tags": [
     "Christmas",
     "Hidden billionaire",
@@ -538,7 +614,7 @@
   {
    "id": "the-coat-check",
    "title": "The Coat Check",
-   "rank": 9,
+   "rank": 10,
    "tags": [
     "New Year",
     "Hidden billionaire",
@@ -614,7 +690,7 @@
   {
    "id": "the-emergency-date",
    "title": "The Emergency Date",
-   "rank": 10,
+   "rank": 11,
    "tags": [
     "Hidden billionaire",
     "Romance",
@@ -690,7 +766,7 @@
   {
    "id": "the-tree-guy",
    "title": "The Tree Guy",
-   "rank": 8,
+   "rank": 9,
    "tags": [
     "Christmas",
     "Hidden billionaire",
@@ -766,7 +842,7 @@
   {
    "id": "the-shoe-shine",
    "title": "The Shoe Shine",
-   "rank": 11,
+   "rank": 12,
    "tags": [
     "Hidden billionaire",
     "Cinderella",
@@ -842,7 +918,7 @@
   {
    "id": "the-homecoming",
    "title": "The Homecoming",
-   "rank": 12,
+   "rank": 13,
    "tags": [
     "Hidden billionaire",
     "Soldier",
@@ -918,7 +994,7 @@
   {
    "id": "the-name-tag",
    "title": "The Name Tag",
-   "rank": 13,
+   "rank": 14,
    "tags": [
     "Undercover boss",
     "Workplace",
@@ -994,7 +1070,7 @@
   {
    "id": "the-red-dress",
    "title": "The Red Dress",
-   "rank": 14,
+   "rank": 15,
    "tags": [
     "Mafia",
     "Revenge",
@@ -1070,7 +1146,7 @@
   {
    "id": "the-last-signature",
    "title": "The Last Signature",
-   "rank": 15,
+   "rank": 16,
    "tags": [
     "Divorce",
     "Revenge",
@@ -1146,7 +1222,7 @@
   {
    "id": "ask-me-in",
    "title": "Ask Me In",
-   "rank": 16,
+   "rank": 17,
    "tags": [
     "Romance",
     "Supernatural",
@@ -1222,7 +1298,7 @@
   {
    "id": "the-new-cleaner",
    "title": "The New Cleaner",
-   "rank": 17,
+   "rank": 18,
    "tags": [
     "Hidden identity",
     "Revenge",
@@ -1268,7 +1344,7 @@
   {
    "id": "the-anniversary",
    "title": "The Anniversary",
-   "rank": 18,
+   "rank": 19,
    "tags": [
     "Betrayal",
     "Divorce",
@@ -1294,7 +1370,7 @@
   {
    "id": "the-worn-jacket",
    "title": "The Worn Jacket",
-   "rank": 19,
+   "rank": 20,
    "tags": [
     "Hidden millionaire",
     "Respect",
@@ -1320,7 +1396,7 @@
   {
    "id": "written-off",
    "title": "Written Off",
-   "rank": 20,
+   "rank": 21,
    "tags": [
     "Ageism",
     "Hidden investor",
@@ -1346,7 +1422,7 @@
   {
    "id": "sisters-at-the-stove",
    "title": "Sisters at the Stove",
-   "rank": 21,
+   "rank": 22,
    "tags": [
     "Family secrets",
     "Sisters",
@@ -1372,7 +1448,7 @@
   {
    "id": "the-wedding-bill",
    "title": "The Wedding Bill",
-   "rank": 22,
+   "rank": 23,
    "tags": [
     "Family",
     "Wedding",
@@ -1398,7 +1474,7 @@
   {
    "id": "the-night-nurse",
    "title": "The Night Nurse",
-   "rank": 23,
+   "rank": 24,
    "tags": [
     "Hidden identity",
     "Hospital",
@@ -1424,7 +1500,7 @@
   {
    "id": "the-reunion",
    "title": "The Reunion",
-   "rank": 24,
+   "rank": 25,
    "tags": [
     "Hidden identity",
     "Revenge",
