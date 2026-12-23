@@ -382,7 +382,7 @@ footer img{height:54px;width:auto;margin:0 auto 12px}
   var L = P.links;
   function btn(href, icon, label, cls){return '<a class="btn'+(cls||'')+'" href="'+safeUrl(href)+'" target="_blank" rel="noopener">'+icon+label+'</a>'}
   var B2 = (P.sister && P.sister.links) || {};
-  function bwRow(primary){return '<span class="lbl">Buckswood</span>'+btn(L.website, ICON.web, 'buckswood.art', primary?' primary':'')+btn(L.instagram, ICON.ig, 'Instagram')+btn(L.youtube, ICON.yt, 'YouTube')+btn(L.tiktok, ICON.tt, 'TikTok')}
+  function bwRow(primary){return '<span class="lbl">Buckswood</span>'+btn(L.website, ICON.web, 'buckswood.art', primary?' primary':'')+btn(L.instagram, ICON.ig, 'Instagram')+btn(L.facebook, ICON.fb, 'Facebook')+btn(L.youtube, ICON.yt, 'YouTube')+btn(L.tiktok, ICON.tt, 'TikTok')}
   function bbRow(){return '<span class="lbl">Badaboom</span>'+btn(B2.website, ICON.web, 'badaboom-studios.com')+btn(B2.instagram, ICON.ig, 'Instagram')+btn(B2.facebook, ICON.fb, 'Facebook')+btn(B2.youtube, ICON.yt, 'YouTube')}
   $('links').innerHTML = '<div class="row">'+bwRow(true)+'</div><div class="row">'+bbRow()+'</div>';
   $('contact').innerHTML = '<div class="row"><a class="btn primary" href="mailto:'+esc(L.email)+'?subject=Buckswood%20Studios">'+ICON.mail+'Get in touch</a>'+

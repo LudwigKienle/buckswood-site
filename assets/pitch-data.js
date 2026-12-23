@@ -10,6 +10,7 @@ window.PITCH = {
     instagram: 'https://www.instagram.com/buckswoodstudios/',
     youtube: 'https://www.youtube.com/@Buckswood-Studios',
     tiktok: 'https://www.tiktok.com/@buckswoodstudios',
+    facebook: 'https://www.facebook.com/profile.php?id=61595147558757',
     email: 'luikienle@gmail.com',
     whatsapp: '4915236760377'
   },
