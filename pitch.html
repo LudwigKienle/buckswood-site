@@ -249,6 +249,8 @@ footer img{height:54px;width:auto;margin:0 auto 12px}
     <h2>Badaboom proves it works twice.</h2>
     <p class="lead" id="sistertext"></p>
     <div class="grid g4 kpis mt" id="sisterkpis"></div>
+    <div class="grid g3" style="margin-top:28px" id="sistercards"></div>
+    <div class="links" id="sisterlinks" style="margin-top:28px"></div>
     <p class="asof" id="asof2"></p>
   </div>
 </section>
@@ -400,6 +402,11 @@ footer img{height:54px;width:auto;margin:0 auto 12px}
   $('eng').innerHTML = P.engagement.map(function(k){return '<div class="kpi sm"><b>'+esc(k.v)+'</b><span>'+esc(k.l)+'</span></div>'}).join('');
   $('asof1').textContent = 'Public counts on Instagram (@buckswoodstudios) and YouTube as of '+P.asOf+'.';
   $('sistertext').textContent = P.sister.lead;
+  $('sistercards').innerHTML = cards(P.sister.cards || []);
+  var SL = P.sister.links || {};
+  $('sisterlinks').innerHTML = '<a class="btn" href="'+safeUrl(SL.website)+'" target="_blank" rel="noopener">'+ICON.web+'badaboom-studios.com</a>'+
+    '<a class="btn" href="'+safeUrl(SL.instagram)+'" target="_blank" rel="noopener">'+ICON.ig+'Instagram</a>'+
+    '<a class="btn" href="'+safeUrl(SL.facebook)+'" target="_blank" rel="noopener">'+ICON.web+'Facebook</a>';
   $('sisterkpis').innerHTML = P.sister.kpis.map(function(k){return '<div class="kpi"><b>'+esc(k.v)+'</b><span>'+esc(k.l)+'</span><small>'+esc(k.s)+'</small></div>'}).join('');
   $('asof2').textContent = 'Public counts on Badaboom’s own channels as of '+P.asOf+'. Not included in the Buckswood numbers.';
   $('demotext').textContent = P.demographics.text;
