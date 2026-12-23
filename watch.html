@@ -86,6 +86,7 @@ main.watch{max-width:1320px;margin:0 auto;padding:20px var(--gut-r) 0 var(--gut)
 .upsell p{margin:0;max-width:34ch;font-size:15px}
 body.is-premium .upsell{display:none}
 .ad-slot{display:none;margin-top:24px;min-height:100px}.ad-slot.on{display:block}body.is-premium .ad-slot{display:none}
+body.paywall .ad-slot,body.paywall .google-auto-placed,body.paywall ins.adsbygoogle[data-anchor-status],body.paywall ins.adsbygoogle[data-vignette-loaded]{display:none!important}
 .legal-line{margin:34px 0 28px;font-size:13px;color:var(--ash)}
 .legal-line a{color:var(--ash);text-decoration:none}
 .legal-line a:hover{color:var(--paper)}
@@ -345,7 +346,9 @@ dialog .sub{text-align:center;color:var(--ash);margin:8px auto 22px;max-width:46
     var e=PLAYLIST[cur];if(!e)return;
     var open=BW.canWatch(e);
     lock.hidden=open;
-    if(open)return;
+    // No banner ads while the paywall shows (Ludwig 23.12.): the banner comes back on free or unlocked episodes.
+    document.body.classList.toggle('paywall',!open);
+    if(open){if(window.BWAds&&BWAds.refill)BWAds.refill();return}
     cover.hidden=true;
     if(lockedSeen!==e.id){lockedSeen=e.id;BW.track('EpisodeLocked',{content_ids:[e.id],content_name:e.series.title+' – Episode '+e.n,coins:BW.coins()})}
     var c=BW.coins(),enough=c>=BW.EP_COINS;
