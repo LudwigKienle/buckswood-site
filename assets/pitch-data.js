@@ -36,7 +36,8 @@ window.PITCH = {
     {date: '14 Dec', h: '238k followers', p: 'One day later Instagram is at 238k followers and a single episode has 5.4M views. TikTok and the iOS/Android app are started.'},
     {date: '15–17 Dec', h: 'Five series in three days', p: 'The Santa Suit, Last Chair, The Shoe Shine, The Tree Guy and The Coat Check: 30 episodes produced and released.'},
     {date: '16–17 Dec', h: 'Industry knocks', p: 'Talks with CapCut (ByteDance) and a US brand-integration agency. Buckswood is offered a place in the CapCut Creative Partner Program.'},
-    {date: '21 Dec', h: '500K+ followers', p: 'Instagram passes 500k followers, three weeks after 7k. YouTube passes 40k subscribers. All of it organic, without paid ads.'}
+    {date: '21 Dec', h: '500K+ followers', p: 'Instagram passes 500k followers, three weeks after 7k. YouTube passes 40k subscribers. All of it organic, without paid ads.'},
+    {date: '23 Dec', h: 'First call with Alibaba Cloud', p: 'Alibaba\'s Wan model is our main video model: most of our episodes since mid-December are generated with it. We would love to build on Wan and work more closely with the team behind it.'}
   ],
 
   // 3 · Traction & numbers (public)
