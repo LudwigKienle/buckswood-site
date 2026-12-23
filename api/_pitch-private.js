@@ -6,9 +6,9 @@ export const PRIVATE = {
   asOf: '21 December 2026',
 
   team: [
-    {name: 'Ludwig Kienle', role: 'Founder · Writer, director, VFX and AI pipeline'},
     {name: 'Adrian Topol', role: 'Founder · Sales and representation'},
     {name: 'Erdi Gülac', role: 'Founder · Scale and growth'},
+    {name: 'Ludwig Kienle', role: 'Founder · Writer, director, VFX and AI pipeline'},
     {name: 'Li Wolfgang Schiffer', role: 'Business development · Sales and talent'},
     {name: 'Neel Ghodke', role: 'Production lead · Technology and daily releases'}
   ],
