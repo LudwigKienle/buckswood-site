@@ -379,12 +379,14 @@ footer img{height:54px;width:auto;margin:0 auto 12px}
   var L = P.links;
   function linkBtns(withContact){
     var h = '<a class="btn primary" href="'+safeUrl(L.website)+'">'+ICON.web+'buckswood.art</a>'+
+      '<a class="btn" href="'+safeUrl(L.badaboom)+'" target="_blank" rel="noopener">'+ICON.web+'badaboom-studios.com</a>'+
       '<a class="btn" href="'+safeUrl(L.instagram)+'" target="_blank" rel="noopener">'+ICON.ig+'Instagram</a>'+
       '<a class="btn" href="'+safeUrl(L.youtube)+'" target="_blank" rel="noopener">'+ICON.yt+'YouTube</a>'+
       '<a class="btn" href="'+safeUrl(L.tiktok)+'" target="_blank" rel="noopener">'+ICON.tt+'TikTok</a>';
     if(withContact) h = '<a class="btn primary" href="mailto:'+esc(L.email)+'?subject=Buckswood%20Studios">'+ICON.mail+'Get in touch</a>'+
       '<a class="btn" href="https://wa.me/'+esc(L.whatsapp)+'" target="_blank" rel="noopener">'+ICON.wa+'WhatsApp</a>'+
       '<a class="btn" href="'+safeUrl(L.website)+'">'+ICON.web+'buckswood.art</a>'+
+      '<a class="btn" href="'+safeUrl(L.badaboom)+'" target="_blank" rel="noopener">'+ICON.web+'badaboom-studios.com</a>'+
       '<a class="btn" href="'+safeUrl(L.tiktok)+'" target="_blank" rel="noopener">'+ICON.tt+'TikTok</a>';
     return h;
   }
