@@ -58,7 +58,7 @@ window.PITCH = {
   ],
   // Sister studio: always shown separately, never added to the Buckswood numbers.
   sister: {
-    lead: 'Buckswood and Badaboom are one team under the roof of Deep Sauce Labs. Badaboom tells microdramas the same way, on its own channels, and we share tooling, production and know-how. In January a third brand follows, with its own site and a full US focus.',
+    lead: 'Buckswood and Badaboom are one team under the roof of Deep Sauce Labs. Badaboom tells microdramas the same way, on its own channels, and we share tooling, production and know-how.',
     kpis: [
       {v: '919k', l: 'Facebook followers', s: 'Badaboom Studio'},
       {v: '440k', l: 'Instagram followers', s: '@badaboom.studios'},
