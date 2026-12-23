@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Buckswood &amp; Badaboom · Pitch</title>
+<title>Deep Sauce Labs · Buckswood &amp; Badaboom · Pitch</title>
 <meta name="description" content="Buckswood Studios: an AI-driven entertainment studio for original microdramas. Story, traction, business model and vision.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0C0C0D">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.buckswood.art/pitch">
-<meta property="og:title" content="Buckswood &amp; Badaboom · Pitch">
+<meta property="og:title" content="Deep Sauce Labs · Buckswood &amp; Badaboom · Pitch">
 <meta property="og:description" content="From 7K to 500K+ followers in three weeks, 100% organic. Original microdramas, made with AI.">
 <meta property="og:image" content="https://www.buckswood.art/assets/microdramas/banner.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -79,6 +79,22 @@ p{margin:0}
 .cover .wrap{position:relative;z-index:1;text-align:center;padding:120px 28px}
 .cover h1{font-family:var(--mark);font-weight:500;font-size:clamp(36px,7vw,96px);letter-spacing:.08em}
 .cover h1 .amp{color:var(--gold)}
+.cover .parent{font-family:var(--mark);letter-spacing:.32em;color:var(--bright);font-size:clamp(14px,2vw,24px);margin-bottom:18px}
+.cover .parent b{color:var(--gold);font-weight:600}
+.struct{display:flex;flex-direction:column;align-items:center;gap:0}
+.snode{border:1px solid rgba(255,255,255,.14);background:#0e0e0e;border-radius:14px;padding:14px 20px;text-align:center;min-width:220px}
+.snode b{display:block;font-size:17px;color:var(--bright)}
+.snode small{display:block;margin-top:4px;font-size:12px;color:var(--muted)}
+.snode.top{border-color:var(--gold);padding:16px 34px}
+.snode.top b{font-family:var(--mark);letter-spacing:.3em;color:var(--gold);font-size:22px}
+.snode.next{border-style:dashed}
+.skids{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;width:100%;margin-top:28px;position:relative}
+.skids:before{content:"";position:absolute;left:16.6%;right:16.6%;top:-14px;border-top:1px solid var(--gold)}
+.struct .top{position:relative}
+.struct .top:after{content:"";position:absolute;left:50%;bottom:-15px;height:14px;border-left:1px solid var(--gold)}
+.skids .snode{position:relative}
+.skids .snode:before{content:"";position:absolute;left:50%;top:-15px;height:14px;border-left:1px solid var(--gold)}
+@media (max-width:700px){.skids{grid-template-columns:1fr}.skids:before,.skids .snode:before{display:none}}
 .cover .rule{width:min(420px,60vw);height:2px;background:var(--gold);margin:22px auto 18px}
 .cover .claim{letter-spacing:.42em;color:var(--gold);font-weight:500;font-size:clamp(12px,1.5vw,18px)}
 .cover .lead{margin:28px auto 0;text-align:center}
@@ -203,9 +219,10 @@ footer img{height:54px;width:auto;margin:0 auto 12px}
 <section class="slide cover" id="start" data-chap="Buckswood Studios">
   <div class="strips" id="strips" aria-hidden="true"></div>
   <div class="wrap">
+    <div class="parent"><b>DEEP SAUCE LABS</b> PRESENTS</div>
     <h1>BUCKSWOOD <span class="amp">&amp;</span> BADABOOM</h1>
     <div class="rule"></div>
-    <div class="claim">AI ENTERTAINMENT STUDIOS · DEEP SAUCE LABS</div>
+    <div class="claim">AI ENTERTAINMENT STUDIOS</div>
     <p class="lead">Original microdramas about betrayal, revenge and second chances. Made with AI, watched by millions, paid for by fans.</p>
     <div class="links" id="links"></div>
     <div class="scrollhint">Scroll or press → to begin</div>
@@ -216,7 +233,7 @@ footer img{height:54px;width:auto;margin:0 auto 12px}
   <div class="wrap">
     <div class="eyebrow"><i>01</i>Who we are</div>
     <h2>A small studio that tells stories at the speed of the feed.</h2>
-    <p class="lead">Buckswood &amp; Badaboom are film studios for the feed. A team with a film background decides what we tell and how it looks; our own automated pipeline makes it fast. Every actor and every set is created with AI, and every story and every episode is checked by people.</p>
+    <p class="lead">Deep Sauce Labs is the company behind Buckswood &amp; Badaboom: film studios for the feed. A team with a film background decides what we tell and how it looks; our own automated pipeline makes it fast. Every actor and every set is created with AI, and every story and every episode is checked by people.</p>
     <div class="grid g3 mt" id="dna"></div>
   </div>
 </section>
@@ -251,9 +268,18 @@ footer img{height:54px;width:auto;margin:0 auto 12px}
 <section class="slide" id="sister" data-chap="03 · Traction &amp; numbers">
   <div class="wrap">
     <div class="eyebrow"><i>03</i>One team · Deep Sauce Labs</div>
-    <h2>Badaboom proves it works twice.</h2>
+    <h2>One company. Two studios. A third on the way.</h2>
     <p class="lead" id="sistertext"></p>
-    <div class="grid g4 kpis mt" id="sisterkpis"></div>
+    <div class="struct mt" aria-label="Company structure">
+      <div class="snode top"><b>DEEP SAUCE LABS</b><small>Parent company · one team, shared pipeline</small></div>
+      <div class="skids">
+        <div class="snode"><b>Buckswood Studios</b><small>Instagram · YouTube · buckswood.art</small></div>
+        <div class="snode"><b>Badaboom Studios</b><small>Facebook · Instagram · badaboom-studios.com</small></div>
+        <div class="snode next"><b>Third brand</b><small>Full US focus · own site · January 2027</small></div>
+      </div>
+    </div>
+    <div class="eyebrow" style="margin-top:40px">Badaboom Studios in numbers</div>
+    <div class="grid g4 kpis" id="sisterkpis"></div>
     <div class="grid g3" style="margin-top:28px" id="sistercards"></div>
     <div class="links" id="sisterlinks" style="margin-top:28px"></div>
     <p class="asof" id="asof2"></p>
@@ -349,7 +375,7 @@ footer img{height:54px;width:auto;margin:0 auto 12px}
 
 <section class="slide closing" id="closing" data-chap="07 · Closing">
   <div class="wrap">
-    <div class="eyebrow"><i>07</i>Closing</div>
+    <div class="eyebrow"><i>07</i>Closing · Deep Sauce Labs</div>
     <h2 id="closeh"></h2>
     <p class="lead" id="closep"></p>
     <div class="asks" id="asks"></div>
