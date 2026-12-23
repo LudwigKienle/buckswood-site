@@ -7,7 +7,6 @@ window.PITCH = {
 
   links: {
     website: 'https://www.buckswood.art',
-    badaboom: 'https://badaboom-studios.com',
     instagram: 'https://www.instagram.com/buckswoodstudios/',
     youtube: 'https://www.youtube.com/@Buckswood-Studios',
     tiktok: 'https://www.tiktok.com/@buckswoodstudios',
@@ -69,7 +68,8 @@ window.PITCH = {
     links: {
       website: 'https://badaboom-studios.com',
       instagram: 'https://www.instagram.com/badaboom.studios/',
-      facebook: 'https://www.facebook.com/profile.php?id=61597433528627'
+      facebook: 'https://www.facebook.com/profile.php?id=61597433528627',
+      youtube: 'https://www.youtube.com/@badaboom-studios'
     }
   },
   // Instagram is our main audience; age and gender are only available from YouTube Studio so far.
@@ -148,7 +148,7 @@ window.PITCH = {
   // 7 · Closing
   closing: {
     h: 'From 7K to 500K+ followers in three weeks. 100% organic.',
-    cta: 'See the content for yourself: watch our series on Instagram and YouTube.',
+    cta: 'See the content for yourself: watch our series on Instagram, YouTube and Facebook.',
     p: 'We have the audience, the pipeline and paying customers. Next is scale: more stories, more platforms, and partners who want to be part of them.',
     asks: ['Brand partnerships and product integrations', 'Distribution and platform partnerships', 'Commissioned series for companies and agencies', 'Strategic investment to scale production']
   }
