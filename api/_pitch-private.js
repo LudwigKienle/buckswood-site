@@ -10,7 +10,7 @@ export const PRIVATE = {
     {name: 'Adrian Topol', role: 'Founder · Sales and representation'},
     {name: 'Erdi Gülac', role: 'Founder · Scale and growth'},
     {name: 'Li Wolfgang Schiffer', role: 'Business development · Sales and talent'},
-    {name: 'Neel Ghodke', role: 'Production lead · Daily microdrama releases'}
+    {name: 'Neel Ghodke', role: 'Production lead · Technology and daily releases'}
   ],
 
   network: [

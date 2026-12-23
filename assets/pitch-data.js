@@ -21,7 +21,7 @@ window.PITCH = {
     {name: 'Li Wolfgang Schiffer', role: 'Business Development & Talent', text: 'Brand partnerships, platforms, talent and the creative network around the studio.'},
     {name: 'Adrian Topol', role: 'Founder · Sales & Representation', text: 'Sales, representation and partnerships: takes our series and brand formats to partners and new markets.'},
     {name: 'Erdi Gülac', role: 'Founder · Scale & Growth', text: 'Growth and scale: platforms, channels and the release rhythm across the studio.'},
-    {name: 'Production team', role: 'Production · Postproduction', text: 'Runs production and postproduction for the daily releases.'}
+    {name: 'Neel Ghodke', role: 'Production Lead · Technology', text: 'Runs production, postproduction and the technology behind the daily releases.'}
   ],
   dna: [
     {h: 'Stories people finish', p: 'Two-minute episodes built around one feeling: the moment the room finds out who someone really is. Every episode ends on a cliffhanger.'},
