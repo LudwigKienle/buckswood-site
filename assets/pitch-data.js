@@ -7,6 +7,7 @@ window.PITCH = {
 
   links: {
     website: 'https://www.buckswood.art',
+    badaboom: 'https://badaboom-studios.com',
     instagram: 'https://www.instagram.com/buckswoodstudios/',
     youtube: 'https://www.youtube.com/@Buckswood-Studios',
     tiktok: 'https://www.tiktok.com/@buckswoodstudios',
