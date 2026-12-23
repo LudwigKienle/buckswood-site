@@ -19,7 +19,9 @@ window.PITCH = {
   team: [
     {name: 'Ludwig Kienle', role: 'Founder · Writer, Director & VFX', text: 'Develops every series, sets the visual direction, supervises the VFX and built the automated production pipeline behind it.'},
     {name: 'Li Wolfgang Schiffer', role: 'Business Development & Talent', text: 'Brand partnerships, platforms, talent and the creative network around the studio.'},
-    {name: 'Studio partners', role: 'Sales · Production · Postproduction', text: 'Managing partners for sales and representation, and a production team for production and postproduction that runs the daily releases.'}
+    {name: 'Adrian Topol', role: 'Managing Partner · Sales & Representation', text: 'Sales, representation and partnerships: takes our series and brand formats to partners and new markets.'},
+    {name: 'Erdi Gülac', role: 'Managing Partner · Scale & Growth', text: 'Growth and scale: platforms, channels and the release rhythm across the studio.'},
+    {name: 'Production team', role: 'Production · Postproduction', text: 'Runs production and postproduction for the daily releases.'}
   ],
   dna: [
     {h: 'Stories people finish', p: 'Two-minute episodes built around one feeling: the moment the room finds out who someone really is. Every episode ends on a cliffhanger.'},
