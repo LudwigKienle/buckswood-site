@@ -40,6 +40,8 @@ p{margin:0}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
 .brand img{height:30px;width:auto}
 .brand span{font-family:var(--mark);font-weight:600;font-size:19px;letter-spacing:.2em;color:var(--bright)}
+.brand span{white-space:nowrap}
+@media (max-width:600px){.brand span{font-size:13px;letter-spacing:.12em}}
 .bar .chap{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
 .bar .chap b{color:var(--gold);font-weight:500;margin-right:8px}
 .progress{position:fixed;top:0;left:0;height:2px;background:var(--gold);z-index:31;width:0;transition:width .2s}
@@ -191,7 +193,7 @@ footer img{height:54px;width:auto;margin:0 auto 12px}
 <body>
 <div class="progress" id="progress"></div>
 <header class="bar">
-  <a class="brand" href="/"><img src="/assets/mark.png" alt=""><span>BUCKSWOOD</span></a>
+  <a class="brand" href="/"><img src="/assets/mark.png" alt=""><span>BUCKSWOOD &amp; BADABOOM</span></a>
   <div class="chap" id="chap"></div>
 </header>
 <nav class="dots" id="dots" aria-label="Chapters"></nav>
@@ -214,7 +216,7 @@ footer img{height:54px;width:auto;margin:0 auto 12px}
   <div class="wrap">
     <div class="eyebrow"><i>01</i>Who we are</div>
     <h2>A small studio that tells stories at the speed of the feed.</h2>
-    <p class="lead">Buckswood Studios is a film studio for the feed. A team with a film background decides what we tell and how it looks; our own automated pipeline makes it fast. Every actor and every set is created with AI, and every story and every episode is checked by people.</p>
+    <p class="lead">Buckswood &amp; Badaboom are film studios for the feed. A team with a film background decides what we tell and how it looks; our own automated pipeline makes it fast. Every actor and every set is created with AI, and every story and every episode is checked by people.</p>
     <div class="grid g3 mt" id="dna"></div>
   </div>
 </section>
