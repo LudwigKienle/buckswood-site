@@ -410,6 +410,16 @@ window.BW = (function(){
     },
     // Meta Pixel events from the pages (no-op without consent).
     track:meta,
+    // Story Chat funnel, counted once per browser and step (api/_storystats.js). No cookie, nothing personal.
+    storyStep:function(series,ev,ch){
+      try{
+        var k='bw-sst-'+series+'-'+ev+(ch?'-'+ch:''),done=localStorage.getItem(k);
+        if(done)return;localStorage.setItem(k,'1');
+        var body=JSON.stringify({s:series,ev:ev,ch:ch||undefined});
+        if(navigator.sendBeacon&&navigator.sendBeacon('/api/story',new Blob([body],{type:'application/json'})))return;
+        fetch('/api/story',{method:'POST',credentials:'same-origin',keepalive:true,headers:{'Content-Type':'application/json'},body:body}).catch(function(){});
+      }catch(e){}
+    },
     portal:function(msg){return post('/api/portal',msg,'',null)},
     // ---- paid episodes ----
     FREE_EPS:FREE_EPS,EP_COINS:EP_COINS,packs:PACKS,
