@@ -1,12 +1,88 @@
 {
  "freeEpisodes": 3,
  "episodeCoins": 30,
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "series": [
+  {
+   "id": "the-late-mrs-thorpe",
+   "title": "The Late Mrs. Thorpe",
+   "rank": 1,
+   "tags": [
+    "Revenge",
+    "Hidden identity",
+    "Family betrayal"
+   ],
+   "hook": "She went to her own funeral. Her husband was the one crying.",
+   "logline": "Audrey Thorpe sits veiled at her own funeral, holding her baby. Her husband Colin is crying, and her best friend Simone is wearing her pearls. On Friday he collects five million dollars, if he swears he tried to save her. She has one week to make the whole town hear the truth.",
+   "cover": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/30065917-1ee2-4f35-a8e3-d7a14d921887.jpg",
+   "loop": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/8ca11fbf-f84b-460a-8b2c-8e28105d5510.mp4",
+   "episodes": [
+    {
+     "id": "the-late-mrs-thorpe-1",
+     "n": 1,
+     "title": "She Went to Her Own Funeral. Her Husband Was the One Crying.",
+     "length": "2:00",
+     "date": "2026-12-24",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/30065917-1ee2-4f35-a8e3-d7a14d921887.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/08349f3c-d206-41b8-97f4-56b6a232f9d2.mp4"
+    },
+    {
+     "id": "the-late-mrs-thorpe-2",
+     "n": 2,
+     "title": "She Sold the Dead Wife's Wedding Dress for $40. To the Dead Wife.",
+     "length": "2:00",
+     "date": "2026-12-24",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/76675c2a-ce48-4343-a007-3ccd993a7046.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/5ea2e7a6-1aee-426b-bec3-7874e0353e87.mp4"
+    },
+    {
+     "id": "the-late-mrs-thorpe-3",
+     "n": 3,
+     "title": "\"If My Wife Walks Through That Door, She Can Have It All!\"",
+     "length": "2:00",
+     "date": "2026-12-24",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/455e7493-70d1-42c4-99d1-d0e1e5f6d3bc.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/e380efa7-2ef9-4c0e-9973-702e2b96cf47.mp4"
+    },
+    {
+     "id": "the-late-mrs-thorpe-4",
+     "n": 4,
+     "title": "Sorry I'm Late",
+     "length": "2:00",
+     "date": "2026-12-24",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/0a65d5ac-688f-4a02-bc64-afadfd2d8dbb.jpg",
+     "locked": true
+    },
+    {
+     "id": "the-late-mrs-thorpe-5",
+     "n": 5,
+     "title": "Radio Silence",
+     "length": "2:00",
+     "date": "2026-12-24",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/764298b1-849a-4fa6-945a-95e995a12d72.jpg",
+     "locked": true
+    },
+    {
+     "id": "the-late-mrs-thorpe-6",
+     "n": 6,
+     "title": "All Lights On",
+     "length": "2:00",
+     "date": "2026-12-24",
+     "isNew": true,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/b5ea78b6-1808-4b80-b669-0d9c5c4babe7.jpg",
+     "locked": true
+    }
+   ]
+  },
   {
    "id": "married-to-the-valet",
    "title": "Married to the Valet",
-   "rank": 1,
+   "rank": 2,
    "tags": [
     "Hidden billionaire",
     "Forced marriage",
@@ -82,7 +158,7 @@
   {
    "id": "seat-2a",
    "title": "Seat 2A",
-   "rank": 2,
+   "rank": 3,
    "tags": [
     "Christmas",
     "Hidden billionaire",
@@ -158,7 +234,7 @@
   {
    "id": "the-prenup",
    "title": "The Prenup",
-   "rank": 3,
+   "rank": 4,
    "tags": [
     "Revenge",
     "Betrayal",
@@ -234,7 +310,7 @@
   {
    "id": "married-by-midnight",
    "title": "Married by Midnight",
-   "rank": 4,
+   "rank": 5,
    "tags": [
     "Hidden billionaire",
     "Contract marriage",
@@ -310,7 +386,7 @@
   {
    "id": "just-a-cook",
    "title": "Just a Cook",
-   "rank": 5,
+   "rank": 6,
    "tags": [
     "Hidden billionaire",
     "Soldier",
@@ -386,7 +462,7 @@
   {
    "id": "the-engraving",
    "title": "The Engraving",
-   "rank": 6,
+   "rank": 7,
    "tags": [
     "Christmas",
     "Hidden billionaire",
@@ -462,7 +538,7 @@
   {
    "id": "the-santa-suit",
    "title": "The Santa Suit",
-   "rank": 7,
+   "rank": 8,
    "tags": [
     "Christmas",
     "Hidden billionaire",
@@ -538,7 +614,7 @@
   {
    "id": "last-chair",
    "title": "Last Chair",
-   "rank": 8,
+   "rank": 9,
    "tags": [
     "Hidden billionaire",
     "Winter",
@@ -614,7 +690,7 @@
   {
    "id": "the-ladder",
    "title": "The Ladder",
-   "rank": 9,
+   "rank": 10,
    "tags": [
     "Christmas",
     "Hidden billionaire",
@@ -690,7 +766,7 @@
   {
    "id": "the-coat-check",
    "title": "The Coat Check",
-   "rank": 11,
+   "rank": 12,
    "tags": [
     "New Year",
     "Hidden billionaire",
@@ -766,7 +842,7 @@
   {
    "id": "the-emergency-date",
    "title": "The Emergency Date",
-   "rank": 12,
+   "rank": 13,
    "tags": [
     "Hidden billionaire",
     "Romance",
@@ -842,7 +918,7 @@
   {
    "id": "the-tree-guy",
    "title": "The Tree Guy",
-   "rank": 10,
+   "rank": 11,
    "tags": [
     "Christmas",
     "Hidden billionaire",
@@ -918,7 +994,7 @@
   {
    "id": "the-shoe-shine",
    "title": "The Shoe Shine",
-   "rank": 13,
+   "rank": 14,
    "tags": [
     "Hidden billionaire",
     "Cinderella",
@@ -994,7 +1070,7 @@
   {
    "id": "the-homecoming",
    "title": "The Homecoming",
-   "rank": 14,
+   "rank": 15,
    "tags": [
     "Hidden billionaire",
     "Soldier",
@@ -1070,7 +1146,7 @@
   {
    "id": "the-name-tag",
    "title": "The Name Tag",
-   "rank": 15,
+   "rank": 16,
    "tags": [
     "Undercover boss",
     "Workplace",
@@ -1146,7 +1222,7 @@
   {
    "id": "the-red-dress",
    "title": "The Red Dress",
-   "rank": 16,
+   "rank": 17,
    "tags": [
     "Mafia",
     "Revenge",
@@ -1222,7 +1298,7 @@
   {
    "id": "the-last-signature",
    "title": "The Last Signature",
-   "rank": 17,
+   "rank": 18,
    "tags": [
     "Divorce",
     "Revenge",
@@ -1298,7 +1374,7 @@
   {
    "id": "ask-me-in",
    "title": "Ask Me In",
-   "rank": 18,
+   "rank": 19,
    "tags": [
     "Romance",
     "Supernatural",
@@ -1374,7 +1450,7 @@
   {
    "id": "the-new-cleaner",
    "title": "The New Cleaner",
-   "rank": 19,
+   "rank": 20,
    "tags": [
     "Hidden identity",
     "Revenge",
@@ -1420,7 +1496,7 @@
   {
    "id": "the-anniversary",
    "title": "The Anniversary",
-   "rank": 20,
+   "rank": 21,
    "tags": [
     "Betrayal",
     "Divorce",
@@ -1446,7 +1522,7 @@
   {
    "id": "the-worn-jacket",
    "title": "The Worn Jacket",
-   "rank": 21,
+   "rank": 22,
    "tags": [
     "Hidden millionaire",
     "Respect",
@@ -1472,7 +1548,7 @@
   {
    "id": "written-off",
    "title": "Written Off",
-   "rank": 22,
+   "rank": 23,
    "tags": [
     "Ageism",
     "Hidden investor",
@@ -1498,7 +1574,7 @@
   {
    "id": "sisters-at-the-stove",
    "title": "Sisters at the Stove",
-   "rank": 23,
+   "rank": 24,
    "tags": [
     "Family secrets",
     "Sisters",
@@ -1524,7 +1600,7 @@
   {
    "id": "the-wedding-bill",
    "title": "The Wedding Bill",
-   "rank": 24,
+   "rank": 25,
    "tags": [
     "Family",
     "Wedding",
@@ -1550,7 +1626,7 @@
   {
    "id": "the-night-nurse",
    "title": "The Night Nurse",
-   "rank": 25,
+   "rank": 26,
    "tags": [
     "Hidden identity",
     "Hospital",
@@ -1576,7 +1652,7 @@
   {
    "id": "the-reunion",
    "title": "The Reunion",
-   "rank": 26,
+   "rank": 27,
    "tags": [
     "Hidden identity",
     "Revenge",
