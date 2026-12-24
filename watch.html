@@ -585,6 +585,8 @@ dialog .sub{text-align:center;color:var(--ash);margin:8px auto 22px;max-width:46
   function goPrev(autoplay){load(cameFrom[cur]!==undefined?cameFrom[cur]:cur-1,autoplay)}
   function clearCountdown(){clearInterval(countdown);countdown=null;upnext.classList.remove('show');document.getElementById('storynext').classList.remove('show')}
   document.getElementById('story-later').addEventListener('click',clearCountdown);
+  document.getElementById('story-go').addEventListener('click',function(){var m=this.href.match(/[?&]s=([a-z0-9-]+)/);if(m)BW.storyStep(m[1],'offer_click')});
+  document.getElementById('storycard').addEventListener('click',function(){var m=this.href.match(/[?&]s=([a-z0-9-]+)/);if(m)BW.storyStep(m[1],'card_click')});
   video.addEventListener('ended',function(){
     if(!stage.classList.contains('ad')){var de=PLAYLIST[cur];if(de)BW.track('EpisodeCompleted',{content_ids:[de.id],content_name:de.series.title+' – Episode '+de.n,content_category:de.series.title,episode:de.n})}
     if(stage.classList.contains('ad'))return;
@@ -594,6 +596,7 @@ dialog .sub{text-align:center;color:var(--ash);margin:8px auto 22px;max-width:46
     if(fin.series.story&&fin.n===fin.series.eps.length){
       document.getElementById('story-go').href='/story?s='+encodeURIComponent(fin.series.id);
       document.getElementById('storynext').classList.add('show');
+      BW.storyStep(fin.series.id,'offer');
       BW.track('StoryChatOffer',{content_ids:[fin.series.id+'-chat'],content_name:fin.series.title+' – Story Chat'});
       return;
     }
