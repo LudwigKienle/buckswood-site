@@ -4,6 +4,7 @@
 import {configured, readSession, stripe, json, fail, SITE} from './_lib.js';
 import {PACKS, EP_COINS} from './_wallet.js';
 import {checkoutMeta} from './_meta.js';
+import {CODE} from './_referral.js';
 
 const CONSENT = 'I agree to the [terms](https://www.buckswood.art/agb) and want the coins credited right away. I know that this ends my [right of withdrawal](https://www.buckswood.art/widerruf).';
 
@@ -16,6 +17,8 @@ export async function POST(request) {
   // From the story chat (/story?s=<series>) the buyer goes back there instead of the player.
   const story = body.to === 'story' && back;
   const session = readSession(request);
+  // Invite code from a friend's link (/?ref=…), see api/_referral.js.
+  const ref = typeof body.ref === 'string' && CODE.test(body.ref.toUpperCase()) ? body.ref.toUpperCase() : '';
   try {
     const s = await stripe('POST', '/checkout/sessions', {
       mode: 'payment',
@@ -32,7 +35,7 @@ export async function POST(request) {
       }],
       // Coins belong to the Stripe customer in this browser's cookie, or to a new one.
       ...(session && session.c ? {customer: session.c} : {customer_creation: 'always'}),
-      metadata: {coins: pack.coins, ...checkoutMeta(request, body)},
+      metadata: {coins: pack.coins, ...(ref ? {ref} : {}), ...checkoutMeta(request, body)},
       success_url: story ? SITE + '/story?s=' + back + '&paid={CHECKOUT_SESSION_ID}' : SITE + '/watch?paid={CHECKOUT_SESSION_ID}#' + back,
       cancel_url: story ? SITE + '/story?s=' + back : SITE + '/watch#' + back,
       locale: 'auto',

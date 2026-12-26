@@ -347,6 +347,8 @@ window.BW = (function(){
   // private windows), so the coins seemed gone after paying. The server also hands out the
   // same signed session as a token; we keep it here and send it along as a fallback.
   var SESSION='bw-session';
+  // Invite link from a friend (/?ref=CODE): remembered for the first coin purchase (api/_referral.js).
+  if(typeof location!=='undefined'){var REF=/[?&]ref=([A-Za-z2-9]{8})(?:&|$)/.exec(location.search);if(REF&&!read('bw-ref'))write('bw-ref',REF[1].toUpperCase())}
   if(typeof location!=='undefined'&&/^#s=/.test(location.hash)){write(SESSION,decodeURIComponent(location.hash.slice(3)));try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
   function auth(h){var t=read(SESSION);h=h||{};if(t)h.Authorization='Bearer '+t;return h}
   function keep(d){if(d&&typeof d.token==='string')write(SESSION,d.token);return d}
@@ -465,7 +467,7 @@ window.BW = (function(){
     buyCoins:function(pack,back,btn,msg,to){
       var p=PACKS.filter(function(x){return x.id===pack})[0];
       if(p)meta('InitiateCheckout',{value:parseFloat(p.price.replace(/[^0-9.]/g,'')),currency:'USD',content_ids:[pack],content_type:'product',content_name:p.coins+' Buckswood Coins',num_items:1});
-      return post('/api/coins',msg,'Opening checkout…',btn,{pack:pack,back:back,to:to});
+      return post('/api/coins',msg,'Opening checkout…',btn,{pack:pack,back:back,to:to,ref:read('bw-ref')||''});
     },
     // Spend coins on an episode. Resolves with the server's answer ({ok} or {error,coins}).
     purchased:purchased,
