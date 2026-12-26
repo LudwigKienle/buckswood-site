@@ -13,6 +13,7 @@
   },
   "plugins": {
     "CapacitorHttp": {"enabled": true},
+    "NativePurchases": {"autoFinishTransactions": false},
     "SplashScreen": {"launchShowDuration": 600, "backgroundColor": "#0C0C0D", "showSpinner": false},
     "StatusBar": {"style": "DARK", "backgroundColor": "#0C0C0D", "overlaysWebView": true}
   }
