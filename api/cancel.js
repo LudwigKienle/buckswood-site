@@ -49,14 +49,15 @@ export async function POST(request) {
     let mailed = false;
     if (customers.length && mailConfigured()) {
       try {
-        await sendMail({to: customers[0].email || typed, bcc: OWNER, ...confirmation({email: typed, name, received, ends, refund: refunds.length > 0})});
+        await sendMail({to: customers[0].email || typed, bcc: OWNER, ...confirmation({email: typed, name, received, ends, refund: refunds.length > 0, play})});
         mailed = true;
       } catch (err) {
         console.error('cancellation mail failed', err);
       }
     }
+    const play = customers.some(c => c.metadata?.gp_order);
     console.log('cancellation', {email: typed, received: received.toISOString(), found: customers.length, active: Boolean(ends), mailed});
-    return json({received: received.toISOString(), ends: ends ? new Date(ends * 1000).toISOString() : null, mailed});
+    return json({received: received.toISOString(), ends: ends ? new Date(ends * 1000).toISOString() : null, mailed, play});
   } catch (err) {
     return fail(err);
   }
@@ -90,7 +91,7 @@ function refundNote(refunds) {
   return {subject: 'Erstattung nötig: Jahresabo gekündigt', text: lines.join('\n'), html: lines.map(l => l ? `<p style="margin:0 0 6px">${escapeHtml(l)}</p>` : '<br>').join('')};
 }
 
-function confirmation({email, name, received, ends, refund}) {
+function confirmation({email, name, received, ends, refund, play}) {
   const at = received.toLocaleString('de-DE', {...TZ, dateStyle: 'long', timeStyle: 'short'}) + ' Uhr';
   const atEn = received.toLocaleString('en-GB', {...TZ, dateStyle: 'long', timeStyle: 'short'});
   const end = ends ? new Date(ends * 1000).toLocaleDateString('de-DE', {...TZ, dateStyle: 'long'}) : null;
@@ -107,6 +108,7 @@ function confirmation({email, name, received, ends, refund}) {
       ? `Dein Abo endet am ${end}. Bis dahin bleibt Premium aktiv, danach wird nichts mehr abgebucht.`
       : 'Zu dieser E-Mail-Adresse war kein laufendes Premium-Abo mehr aktiv. Es wird nichts mehr abgebucht.',
     ...(refund ? ['Den bereits bezahlten Betrag für die Zeit nach dem Vertragsende erstatten wir dir anteilig auf dein Zahlungsmittel.'] : []),
+    ...(play ? ['Hast du Premium in der Android-App über Google Play abgeschlossen, kündigst du dieses Abo in Google Play unter „Zahlungen & Abos“ → „Abos“. Wir können es nicht für dich beenden.'] : []),
     '',
     'Bitte bewahre diese E-Mail als Bestätigung auf. Bei Fragen antworte einfach auf diese Nachricht.'
   ];
@@ -114,7 +116,8 @@ function confirmation({email, name, received, ends, refund}) {
     'We received your cancellation of Buckswood Premium.',
     `Received: ${atEn} (Berlin time)`,
     end ? `Your subscription ends on ${endEn}. Premium stays active until then, and you will not be charged again.` : 'There was no active Premium subscription for this email address. You will not be charged again.',
-    ...(refund ? ['We will refund the part you already paid for the time after that date to your payment method.'] : [])
+    ...(refund ? ['We will refund the part you already paid for the time after that date to your payment method.'] : []),
+    ...(play ? ['If you subscribed in the Android app through Google Play, cancel that subscription in Google Play under Payments & subscriptions → Subscriptions. We cannot end it for you.'] : [])
   ];
   const footer = ['Buckswood Studios · Ludwig Maximillian Kienle · Zur Börse 12 · 10247 Berlin · https://www.buckswood.art'];
   const text = [...de, '', '—', '', ...en, '', '—', ...footer].join('\n');

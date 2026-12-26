@@ -16,6 +16,7 @@ import {configured, readSession, stripe, json, fail, sessionToken, activeSubscri
 import {absorbAnonymous} from './_profile.js';
 import {mailConfigured} from './_mail.js';
 import {sendLoginCode} from './_signin.js';
+import {verifyPlay} from './_play.js';
 
 const CODE_MINUTES = 15;
 const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/;
@@ -46,9 +47,16 @@ function reviewCode(email) {
   return want && email === want && /^[A-Z0-9]{6}$/.test(code) ? code : '';
 }
 
-async function findCustomer(email) {
+// purchaseToken: someone who bought Premium in the Android app and has no website profile yet
+// gets one, so the subscription can be linked to it after the code (api/google.js).
+async function findCustomer(email, purchaseToken) {
   const list = await stripe('GET', '/customers', {email, limit: 10});
-  if (!list.data.length) return isCompEmail(email) ? stripe('POST', '/customers', {email, description: 'Premium test access'}) : null;
+  if (!list.data.length && isCompEmail(email)) return stripe('POST', '/customers', {email, description: 'Premium test access'});
+  if (!list.data.length && purchaseToken) {
+    const v = await verifyPlay(purchaseToken);
+    return v.active ? stripe('POST', '/customers', {email, description: 'Google Play subscriber'}) : null;
+  }
+  if (!list.data.length) return null;
   for (const c of list.data) if (await activeSubscription(c.id)) return c;
   return list.data[0];
 }
@@ -63,7 +71,7 @@ export async function POST(request) {
     const review = reviewCode(email);
     const code = review || newCode();
     const nonce = crypto.randomBytes(9).toString('base64url');
-    const c = await findCustomer(email);
+    const c = await findCustomer(email, typeof body.purchaseToken === 'string' ? body.purchaseToken : '');
     if (c && !review) await sendLoginCode({email: c.email || email, code, minutes: CODE_MINUTES});
     const challenge = seal({c: c ? c.id : null, h: mac(nonce + ':' + code), n: nonce, exp: Date.now() + CODE_MINUTES * 60000});
     return json({ok: true, challenge, message: 'If this email has a Buckswood membership, a code is on its way. Check your inbox.'});
