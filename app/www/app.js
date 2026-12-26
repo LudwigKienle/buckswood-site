@@ -121,9 +121,12 @@ async function loadProduct() {
 // iOS sends the signed StoreKit transaction, Android the Google Play purchase token.
 async function sendApple(proof) {
   const body = ANDROID ? {purchaseToken: proof, productId: PRODUCT} : {jws: proof};
-  const res = await fetch(SITE + (ANDROID ? '/api/google' : '/api/apple'), {method: 'POST', headers: {'Content-Type': 'application/json', Accept: 'application/json'}, body: JSON.stringify(body)});
+  // Signed in with an email too? Then the server links the Play subscription to that
+  // profile, so Premium also works on buckswood.art.
+  const auth = ANDROID && state.token ? {Authorization: 'Bearer ' + state.token} : {};
+  const res = await fetch(SITE + (ANDROID ? '/api/google' : '/api/apple'), {method: 'POST', headers: {'Content-Type': 'application/json', Accept: 'application/json', ...auth}, body: JSON.stringify(body)});
   const d = await res.json().catch(() => ({}));
-  if (res.ok && d.token) { state.apple = {token: d.token, premium: Boolean(d.premium)}; await store.set('appleToken', d.token); await store.set('applePremium', d.premium ? '1' : null); }
+  if (res.ok && d.token) { state.apple = {token: d.token, premium: Boolean(d.premium), proof: ANDROID && d.premium ? proof : null}; await store.set('appleToken', d.token); await store.set('applePremium', d.premium ? '1' : null); }
   return d;
 }
 const proofOf = t => t && (ANDROID ? t.purchaseToken : t.jwsRepresentation);
@@ -425,8 +428,8 @@ function renderAccount(err = '') {
     $('#recheck').onclick = async () => { await refreshMember(); renderAccount(); toast(state.premium ? 'Premium is active' : 'No Premium membership found'); };
     $('#signout').onclick = async () => { state.token = null; state.email = null; state.premium = state.apple.premium; state.unlocked = []; await store.set('token', null); await store.set('email', null); renderAccount(); paintMe(); toast('Signed out'); };
   } else if (!challenge) {
-    b.innerHTML = `<div class="acc">${IAP ? `<h1>Buckswood Premium</h1>${state.premium ? '' : '<p>Every episode of every series, as soon as it is out.</p>'}${appleBlock()}<h2 style="font-size:22px;margin-top:34px">Already a member?</h2>` : '<h1>Sign in</h1>'}
-      <p>${IAP ? 'Have Premium from buckswood.art?' : 'Already a Buckswood member?'} Enter the email address of your membership and we send you a code.</p>
+    b.innerHTML = `<div class="acc">${IAP ? `<h1>Buckswood Premium</h1>${state.premium ? '' : '<p>Every episode of every series, as soon as it is out.</p>'}${appleBlock()}<h2 style="font-size:22px;margin-top:34px">${playWeb() ? 'Watch on buckswood.art too' : 'Already a member?'}</h2>` : '<h1>Sign in</h1>'}
+      <p>${playWeb() ? 'Enter your email and we send you a code. Your Premium from Google Play then also works when you sign in on buckswood.art with this email.' : IAP ? 'Have Premium from buckswood.art?' : 'Already a Buckswood member?'} ${playWeb() ? '' : 'Enter the email address of your membership and we send you a code.'}</p>
       <input class="field" id="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" placeholder="you@example.com" value="${esc(state.email || '')}">
       <p class="err">${esc(err)}</p>
       <button class="btn btn-spot btn-wide" id="send">Send code</button>
@@ -436,7 +439,7 @@ function renderAccount(err = '') {
     $('#email').addEventListener('keydown', ev => { if (ev.key === 'Enter') sendCode(); });
   } else {
     b.innerHTML = `<div class="acc"><h1>Enter your code</h1>
-      <p>If ${esc(state.email)} has a Buckswood membership, a 6-character code is in its inbox now. It works for 15 minutes.</p>
+      <p>${playWeb() ? 'A 6-character code is on its way to ' + esc(state.email) + '.' : 'If ' + esc(state.email) + ' has a Buckswood membership, a 6-character code is in its inbox now.'} It works for 15 minutes.</p>
       <input class="field code" id="code" maxlength="6" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" placeholder="••••••">
       <p class="err">${esc(err)}</p>
       <button class="btn btn-spot btn-wide" id="verify">Sign in</button>
@@ -448,6 +451,7 @@ function renderAccount(err = '') {
   }
   b.querySelectorAll('[data-link]').forEach(el => el.onclick = () => openLink(el.dataset.link));
 }
+const playWeb = () => ANDROID && state.apple.premium && Boolean(state.apple.proof);
 function appleBlock() {
   if (!IAP) return '';
   if (state.apple.premium) return `<div class="status premium"><span class="dot"></span><div><b>Premium through ${ANDROID ? 'Google Play' : 'the App Store'}</b><span style="color:var(--ash);font-size:14px">Renews automatically with your ${ACCOUNT}</span></div></div><button class="btn btn-wide" data-act="manage">Manage subscription</button>`;
@@ -470,7 +474,7 @@ async function sendCode() {
   const email = ($('#email').value || '').trim().toLowerCase();
   const btn = $('#send'); btn.disabled = true; btn.textContent = 'Sending…';
   try {
-    const {ok, data} = await api('/api/app-login', {method: 'POST', body: {email}});
+    const {ok, data} = await api('/api/app-login', {method: 'POST', body: {email, ...(ANDROID && state.apple.proof ? {purchaseToken: state.apple.proof} : {})}});
     if (!ok) { renderAccount(data.error || 'Something went wrong. Please try again.'); return; }
     state.email = email; challenge = data.challenge; store.set('email', email);
     renderAccount();
@@ -484,6 +488,7 @@ async function verifyCode() {
     if (!ok || !data.token) { renderAccount(data.error || 'This code did not work.'); return; }
     state.token = data.token; challenge = null;
     await store.set('token', data.token);
+    if (ANDROID && state.apple.premium) await refreshApple(); // links the Play subscription to this email
     await refreshMember();
     renderAccount();
     toast(state.premium ? 'Welcome back! Premium is active.' : 'Signed in');

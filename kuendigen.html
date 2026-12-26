@@ -114,6 +114,7 @@
         var p=done.querySelectorAll('p');
         p[1].textContent='Eingang: '+at+' · E-Mail: '+email;
         p[3].textContent=x.d.mailed?'Eine Bestätigung haben wir an '+email+' geschickt.':'Bitte speichere oder fotografiere diese Seite als Bestätigung.';
+        if(x.d.play){var q=document.createElement('p');q.textContent='Ein Abo aus der Android-App (Google Play) kündigst du in Google Play unter „Zahlungen & Abos“ → „Abos“.';done.appendChild(q)}
         p[2].textContent=end?'Dein Premium-Abo endet am '+end+'. Bis dahin bleibt Premium aktiv, danach wird nichts mehr abgebucht.':'Falls zu dieser E-Mail-Adresse ein Premium-Abo besteht, endet es zum nächstmöglichen Zeitpunkt. Bei Fragen schreib an luikienle@gmail.com.';
       })
       .catch(function(){err.textContent='Keine Verbindung. Bitte versuch es noch einmal oder schreib an luikienle@gmail.com.';btn.disabled=false;btn.textContent='Jetzt kündigen'});

@@ -14,6 +14,7 @@
 // The phone apps (app/) send the same signed session as a header instead of a cookie:
 //   Authorization: Bearer <token>   (token from POST /api/app-login)
 import crypto from 'node:crypto';
+import {verifyPlay, tokenFromMetadata} from './_play.js';
 import {OWNER} from './_mail.js';
 
 export const SITE = process.env.SITE_URL || 'https://www.buckswood.art';
@@ -83,7 +84,22 @@ export async function activeSubscription(customer) {
   const sub = list.data.find(s => ['active', 'trialing', 'past_due'].includes(s.status));
   if (sub) return sub;
   const c = await stripe('GET', '/customers/' + customer);
-  return isCompEmail(c.email) ? {status: 'active', comp: true} : null;
+  if (isCompEmail(c.email)) return {status: 'active', comp: true};
+  return playSubscription(c);
+}
+
+// Premium bought in the Android app and linked to this profile (api/google.js). The stored
+// end date is trusted until it passes; then Google is asked again (renewal or not).
+async function playSubscription(c) {
+  const md = c.metadata || {};
+  if (!md.gp_order) return null;
+  if (Number(md.gp_exp) > Date.now()) return {status: 'active', play: true};
+  const token = tokenFromMetadata(md);
+  if (!token) return null;
+  const v = await verifyPlay(token);
+  if (v.error) { console.error('play recheck', c.id, v.error); return null; }
+  try { await stripe('POST', '/customers/' + c.id, {metadata: {gp_exp: String(v.expires)}}); } catch (err) { console.error(err); }
+  return v.active ? {status: 'active', play: true} : null;
 }
 
 // Signed cookie: base64url(JSON).hmac — holds the Stripe customer and the last check.
