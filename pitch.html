@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Buckswood Studios · Pitch</title>
+<title>Deep Sauce Labs · Buckswood &amp; Badaboom · Pitch</title>
 <meta name="description" content="Buckswood Studios: an AI-driven entertainment studio for original microdramas. Story, traction, business model and vision.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0C0C0D">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.buckswood.art/pitch">
-<meta property="og:title" content="Buckswood Studios · Pitch">
+<meta property="og:title" content="Deep Sauce Labs · Buckswood &amp; Badaboom · Pitch">
 <meta property="og:description" content="From 7K to 500K+ followers in three weeks, 100% organic. Original microdramas, made with AI.">
 <meta property="og:image" content="https://www.buckswood.art/assets/microdramas/banner.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -40,6 +40,8 @@ p{margin:0}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
 .brand img{height:30px;width:auto}
 .brand span{font-family:var(--mark);font-weight:600;font-size:19px;letter-spacing:.2em;color:var(--bright)}
+.brand span{white-space:nowrap}
+@media (max-width:600px){.brand span{font-size:13px;letter-spacing:.12em}}
 .bar .chap{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
 .bar .chap b{color:var(--gold);font-weight:500;margin-right:8px}
 .progress{position:fixed;top:0;left:0;height:2px;background:var(--gold);z-index:31;width:0;transition:width .2s}
@@ -75,11 +77,30 @@ p{margin:0}
 .cover .strips img,.cover .strips video{width:100%;height:100%;object-fit:cover;filter:saturate(.8)}
 .cover::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(12,12,13,.55) 0%,rgba(12,12,13,.84) 62%,rgba(12,12,13,.96) 100%)}
 .cover .wrap{position:relative;z-index:1;text-align:center;padding:120px 28px}
-.cover h1{font-family:var(--mark);font-weight:500;font-size:clamp(46px,9vw,118px);letter-spacing:.08em}
+.cover h1{font-family:var(--mark);font-weight:500;font-size:clamp(36px,7vw,96px);letter-spacing:.08em}
+.cover h1 .amp{color:var(--gold)}
+.cover .parent{font-family:var(--mark);letter-spacing:.32em;color:var(--bright);font-size:clamp(14px,2vw,24px);margin-bottom:18px}
+.cover .parent b{color:var(--gold);font-weight:600}
+.struct{display:flex;flex-direction:column;align-items:center;gap:0}
+.snode{border:1px solid rgba(255,255,255,.14);background:#0e0e0e;border-radius:14px;padding:14px 20px;text-align:center;min-width:220px}
+.snode b{display:block;font-size:17px;color:var(--bright)}
+.snode small{display:block;margin-top:4px;font-size:12px;color:var(--muted)}
+.snode.top{border-color:var(--gold);padding:16px 34px}
+.snode.top b{font-family:var(--mark);letter-spacing:.3em;color:var(--gold);font-size:22px}
+.snode.next{border-style:dashed}
+.skids{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;width:100%;margin-top:28px;position:relative}
+.skids:before{content:"";position:absolute;left:16.6%;right:16.6%;top:-14px;border-top:1px solid var(--gold)}
+.struct .top{position:relative}
+.struct .top:after{content:"";position:absolute;left:50%;bottom:-15px;height:14px;border-left:1px solid var(--gold)}
+.skids .snode{position:relative}
+.skids .snode:before{content:"";position:absolute;left:50%;top:-15px;height:14px;border-left:1px solid var(--gold)}
+@media (max-width:700px){.skids{grid-template-columns:1fr}.skids:before,.skids .snode:before{display:none}}
 .cover .rule{width:min(420px,60vw);height:2px;background:var(--gold);margin:22px auto 18px}
 .cover .claim{letter-spacing:.42em;color:var(--gold);font-weight:500;font-size:clamp(12px,1.5vw,18px)}
 .cover .lead{margin:28px auto 0;text-align:center}
 .links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:34px}
+.links .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;width:100%}
+.links .lbl{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);min-width:96px;text-align:right;margin-right:6px}
 .btn{display:inline-flex;align-items:center;gap:9px;border-radius:999px;padding:12px 22px;font:inherit;font-size:15px;font-weight:500;text-decoration:none;border:1.5px solid var(--gold);color:var(--gold);background:none;cursor:pointer;transition:background .15s,color .15s}
 .btn:hover,.btn.primary{background:var(--gold);color:var(--void)}
 .btn.primary:hover{background:#FFD24A}
@@ -188,7 +209,7 @@ footer img{height:54px;width:auto;margin:0 auto 12px}
 <body>
 <div class="progress" id="progress"></div>
 <header class="bar">
-  <a class="brand" href="/"><img src="/assets/mark.png" alt=""><span>BUCKSWOOD</span></a>
+  <a class="brand" href="/"><img src="/assets/mark.png" alt=""><span>BUCKSWOOD &amp; BADABOOM</span></a>
   <div class="chap" id="chap"></div>
 </header>
 <nav class="dots" id="dots" aria-label="Chapters"></nav>
@@ -198,9 +219,10 @@ footer img{height:54px;width:auto;margin:0 auto 12px}
 <section class="slide cover" id="start" data-chap="Buckswood Studios">
   <div class="strips" id="strips" aria-hidden="true"></div>
   <div class="wrap">
-    <h1>BUCKSWOOD STUDIOS</h1>
+    <div class="parent"><b>DEEP SAUCE LABS</b> PRESENTS</div>
+    <h1>BUCKSWOOD <span class="amp">&amp;</span> BADABOOM</h1>
     <div class="rule"></div>
-    <div class="claim">AI ENTERTAINMENT STUDIO</div>
+    <div class="claim">AI ENTERTAINMENT STUDIOS</div>
     <p class="lead">Original microdramas about betrayal, revenge and second chances. Made with AI, watched by millions, paid for by fans.</p>
     <div class="links" id="links"></div>
     <div class="scrollhint">Scroll or press → to begin</div>
@@ -211,7 +233,7 @@ footer img{height:54px;width:auto;margin:0 auto 12px}
   <div class="wrap">
     <div class="eyebrow"><i>01</i>Who we are</div>
     <h2>A small studio that tells stories at the speed of the feed.</h2>
-    <p class="lead">Buckswood Studios is a film studio for the feed. A team with a film background decides what we tell and how it looks; our own automated pipeline makes it fast. Every actor and every set is created with AI, and every story and every episode is checked by people.</p>
+    <p class="lead">Deep Sauce Labs is the company behind Buckswood &amp; Badaboom: film studios for the feed. A team with a film background decides what we tell and how it looks; our own automated pipeline makes it fast. Every actor and every set is created with AI, and every story and every episode is checked by people.</p>
     <div class="grid g3 mt" id="dna"></div>
   </div>
 </section>
@@ -243,7 +265,28 @@ footer img{height:54px;width:auto;margin:0 auto 12px}
   </div>
 </section>
 
-<section class="slide" id="audience" data-chap="03 · Traction & numbers">
+<section class="slide" id="sister" data-chap="03 · Traction &amp; numbers">
+  <div class="wrap">
+    <div class="eyebrow"><i>03</i>One team · Deep Sauce Labs</div>
+    <h2>One roof. Three brands.</h2>
+    <p class="lead" id="sistertext"></p>
+    <div class="struct mt" aria-label="Company structure">
+      <div class="snode top"><b>DEEP SAUCE LABS</b></div>
+      <div class="skids">
+        <div class="snode"><b>Buckswood Studios</b></div>
+        <div class="snode"><b>Badaboom Studios</b></div>
+        <div class="snode"><b>Badaboom TV</b></div>
+      </div>
+    </div>
+    <div class="eyebrow" style="margin-top:40px">Badaboom Studios in numbers</div>
+    <div class="grid g4 kpis" id="sisterkpis"></div>
+    <div class="grid g3" style="margin-top:28px" id="sistercards"></div>
+    <div class="links" id="sisterlinks" style="margin-top:28px"></div>
+    <p class="asof" id="asof2"></p>
+  </div>
+</section>
+
+<section class="slide alt" id="audience" data-chap="03 · Traction & numbers">
   <div class="wrap">
     <div class="grid g2" style="gap:56px;align-items:center">
       <div>
@@ -260,7 +303,7 @@ footer img{height:54px;width:auto;margin:0 auto 12px}
   </div>
 </section>
 
-<section class="slide alt priv" id="numbers" data-chap="03 · Detailed numbers">
+<section class="slide priv" id="numbers" data-chap="03 · Detailed numbers">
   <div class="wrap">
     <div class="eyebrow"><i>03</i>Detailed numbers · confidential</div>
     <h2 id="privh">Revenue, subscribers and pipeline.</h2>
@@ -332,7 +375,7 @@ footer img{height:54px;width:auto;margin:0 auto 12px}
 
 <section class="slide closing" id="closing" data-chap="07 · Closing">
   <div class="wrap">
-    <div class="eyebrow"><i>07</i>Closing</div>
+    <div class="eyebrow"><i>07</i>Closing · Deep Sauce Labs</div>
     <h2 id="closeh"></h2>
     <p class="lead" id="closep"></p>
     <div class="asks" id="asks"></div>
@@ -361,25 +404,21 @@ footer img{height:54px;width:auto;margin:0 auto 12px}
     yt:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg>',
     tt:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.4 2.2 1.8 3.7 4 3.9v3.2a7.4 7.4 0 0 1-4-1.2v6.3A6.2 6.2 0 1 1 10.4 9v3.3a3 3 0 1 0 3 3V3z"/></svg>',
     mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+    fb:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v7h4v-7h3l.5-4h-3.5V8.8c0-.5.3-.8.5-.8z"/></svg>',
     wa:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>'
   };
   var L = P.links;
-  function linkBtns(withContact){
-    var h = '<a class="btn primary" href="'+safeUrl(L.website)+'">'+ICON.web+'buckswood.art</a>'+
-      '<a class="btn" href="'+safeUrl(L.instagram)+'" target="_blank" rel="noopener">'+ICON.ig+'Instagram</a>'+
-      '<a class="btn" href="'+safeUrl(L.youtube)+'" target="_blank" rel="noopener">'+ICON.yt+'YouTube</a>'+
-      '<a class="btn" href="'+safeUrl(L.tiktok)+'" target="_blank" rel="noopener">'+ICON.tt+'TikTok</a>';
-    if(withContact) h = '<a class="btn primary" href="mailto:'+esc(L.email)+'?subject=Buckswood%20Studios">'+ICON.mail+'Get in touch</a>'+
-      '<a class="btn" href="https://wa.me/'+esc(L.whatsapp)+'" target="_blank" rel="noopener">'+ICON.wa+'WhatsApp</a>'+
-      '<a class="btn" href="'+safeUrl(L.website)+'">'+ICON.web+'buckswood.art</a>'+
-      '<a class="btn" href="'+safeUrl(L.tiktok)+'" target="_blank" rel="noopener">'+ICON.tt+'TikTok</a>';
-    return h;
-  }
-  $('links').innerHTML = linkBtns(false);
-  $('contact').innerHTML = linkBtns(true);
+  function btn(href, icon, label, cls){return '<a class="btn'+(cls||'')+'" href="'+safeUrl(href)+'" target="_blank" rel="noopener">'+icon+label+'</a>'}
+  var B2 = (P.sister && P.sister.links) || {};
+  function bwRow(primary){return '<span class="lbl">Buckswood</span>'+btn(L.website, ICON.web, 'buckswood.art', primary?' primary':'')+btn(L.instagram, ICON.ig, 'Instagram')+btn(L.facebook, ICON.fb, 'Facebook')+btn(L.youtube, ICON.yt, 'YouTube')+btn(L.tiktok, ICON.tt, 'TikTok')}
+  function bbRow(){return '<span class="lbl">Badaboom</span>'+btn(B2.website, ICON.web, 'badaboom-studios.com')+btn(B2.instagram, ICON.ig, 'Instagram')+btn(B2.facebook, ICON.fb, 'Facebook')+btn(B2.youtube, ICON.yt, 'YouTube')}
+  $('links').innerHTML = '<div class="row">'+bwRow(true)+'</div><div class="row">'+bbRow()+'</div>';
+  $('contact').innerHTML = '<div class="row"><a class="btn primary" href="mailto:'+esc(L.email)+'?subject=Buckswood%20Studios">'+ICON.mail+'Get in touch</a>'+
+    '<a class="btn" href="https://wa.me/'+esc(L.whatsapp)+'" target="_blank" rel="noopener">'+ICON.wa+'WhatsApp</a></div>'+
+    '<div class="row">'+bwRow(false)+'</div><div class="row">'+bbRow()+'</div>';
   $('contact').style.marginTop = '28px';
-  $('watch').innerHTML = '<a class="btn primary" href="'+safeUrl(L.instagram)+'" target="_blank" rel="noopener">'+ICON.ig+'Watch on Instagram</a>'+
-    '<a class="btn primary" href="'+safeUrl(L.youtube)+'" target="_blank" rel="noopener">'+ICON.yt+'Watch on YouTube</a>';
+  $('watch').innerHTML = '<div class="row">'+btn(L.instagram, ICON.ig, 'Watch Buckswood on Instagram', ' primary')+btn(L.youtube, ICON.yt, 'Watch Buckswood on YouTube', ' primary')+'</div>'+
+    '<div class="row">'+btn(B2.facebook, ICON.fb, 'Watch Badaboom on Facebook', ' primary')+btn(B2.instagram, ICON.ig, 'Watch Badaboom on Instagram', ' primary')+'</div>';
   $('watch').style.marginTop = '18px';
 
   function cards(list, extra){return list.map(function(c){return '<div class="card">'+(extra?extra(c):'')+'<h3>'+esc(c.h)+'</h3><p>'+esc(c.p)+'</p></div>'}).join('')}
@@ -389,6 +428,15 @@ footer img{height:54px;width:auto;margin:0 auto 12px}
   $('kpis').innerHTML = P.kpis.map(function(k){return '<div class="kpi"><b>'+esc(k.v)+'</b><span>'+esc(k.l)+'</span><small>'+esc(k.s)+'</small></div>'}).join('');
   $('eng').innerHTML = P.engagement.map(function(k){return '<div class="kpi sm"><b>'+esc(k.v)+'</b><span>'+esc(k.l)+'</span></div>'}).join('');
   $('asof1').textContent = 'Public counts on Instagram (@buckswoodstudios) and YouTube as of '+P.asOf+'.';
+  $('sistertext').textContent = P.sister.lead;
+  $('sistercards').innerHTML = cards(P.sister.cards || []);
+  var SL = P.sister.links || {};
+  $('sisterlinks').innerHTML = '<a class="btn" href="'+safeUrl(SL.website)+'" target="_blank" rel="noopener">'+ICON.web+'badaboom-studios.com</a>'+
+    '<a class="btn" href="'+safeUrl(SL.instagram)+'" target="_blank" rel="noopener">'+ICON.ig+'Instagram</a>'+
+    '<a class="btn" href="'+safeUrl(SL.facebook)+'" target="_blank" rel="noopener">'+ICON.fb+'Facebook</a>'+
+    '<a class="btn" href="'+safeUrl(SL.youtube)+'" target="_blank" rel="noopener">'+ICON.yt+'YouTube</a>';
+  $('sisterkpis').innerHTML = P.sister.kpis.map(function(k){return '<div class="kpi"><b>'+esc(k.v)+'</b><span>'+esc(k.l)+'</span><small>'+esc(k.s)+'</small></div>'}).join('');
+  $('asof2').textContent = 'Public counts on Badaboom’s own channels as of '+P.asOf+'. Not included in the Buckswood numbers.';
   $('demotext').textContent = P.demographics.text;
   $('demonote').textContent = 'Source: '+P.demographics.note+'.';
   $('demo').innerHTML = P.demographics.rows.map(function(r){return '<div class="b"><span>'+esc(r.l)+'</span><div class="t"><i style="width:'+Math.max(0,Math.min(100,+r.v))+'%"></i></div><span class="n">'+esc(r.t||r.v+'%')+'</span></div>'}).join('');

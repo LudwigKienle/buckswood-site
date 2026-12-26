@@ -6,6 +6,7 @@
 // The checkout email alone is never trusted: nothing is merged before a sign-in link.
 import {stripe, activeSubscription} from './_lib.js';
 import {readWallet, writeWallet} from './_wallet.js';
+import {isAppPurchase} from './_appcoins.js';
 
 // Returns the profile's customer id.
 export async function mergeProfile(customer) {
@@ -56,21 +57,22 @@ export async function mergeProfile(customer) {
   return main.id;
 }
 
-// A wallet that only holds coins from ads has no email, so mergeProfile never finds it. When
+// A wallet that only holds coins from ads or from the phone apps has no email, so mergeProfile never finds it. When
 // its browser signs in (or pays), move it into that profile, so earned coins are not lost.
 export async function absorbAnonymous(session, into) {
   if (!session || !session.c || session.c === into) return;
   try {
     const from = await readWallet(session.c);
     const to = await readWallet(into);
-    if (from.email || from.id === to.id || from.credited.length) return;
+    if (from.email || from.id === to.id || from.credited.some(id => !isAppPurchase(id))) return;
     to.coins += from.coins;
     for (const ep of from.unlocked) if (!to.unlocked.includes(ep)) to.unlocked.push(ep);
+    to.credited.push(...from.credited.filter(id => !to.credited.includes(id)));
     await writeWallet(to.id, to);
-    const empty = {coins: '0', ad: '', merged_into: to.id};
+    const empty = {coins: '0', cs: '', ad: '', merged_into: to.id};
     for (let i = 0; i < 10; i++) empty['u' + i] = '';
     await stripe('POST', '/customers/' + from.id, {metadata: empty});
-    console.log('ad wallet moved', {from: from.id, to: to.id, coins: from.coins});
+    console.log('anonymous wallet moved', {from: from.id, to: to.id, coins: from.coins});
   } catch (err) {
     console.error('moving ad wallet failed', err);
   }

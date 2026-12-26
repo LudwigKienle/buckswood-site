@@ -6,15 +6,29 @@
 // - iOS: Premium is sold only through Apple in-app purchase (StoreKit 2, plugin
 //   @capgo/native-purchases). The signed transaction goes to /api/apple, which answers
 //   with a session token. "Restore purchases" and the subscription terms are shown.
-// - Android (no Google Play Billing yet) and the browser preview sell nothing: no prices,
-//   no buy buttons, no links to buy. Members from buckswood.art can always sign in.
+// - Android: Premium is sold only through Google Play Billing (same plugin). The purchase
+//   token goes to /api/google, which checks it with Google Play and answers with a token.
+// - Coins are sold in the app the same way (consumable products). /api/app-coins checks the
+//   purchase and puts the coins into the same wallet as packs from buckswood.art. Buying
+//   works without an account; an email keeps the coins and brings them to other devices.
+// - The browser preview sells nothing: no prices, no buy buttons, no links to buy.
+//   Members from buckswood.art can always sign in.
 // - No ads and no tracking in this version.
 
 const SITE = 'https://www.buckswood.art';
 const P = (window.Capacitor && window.Capacitor.Plugins) || {};
 const native = Boolean(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
-const IAP = native && window.Capacitor.getPlatform && window.Capacitor.getPlatform() === 'ios' && Boolean(P.NativePurchases);
+const PLATFORM = native && window.Capacitor.getPlatform ? window.Capacitor.getPlatform() : 'web';
+const ANDROID = PLATFORM === 'android';
+const IAP = (PLATFORM === 'ios' || ANDROID) && Boolean(P.NativePurchases);
 const PRODUCT = 'art.buckswood.premium.monthly';
+// Google Play base plans of the Premium subscription. iOS sells the monthly plan only.
+const PLANS = [{id: 'monthly', per: 'month', label: 'Monthly'}, {id: 'yearly', per: 'year', label: 'Yearly'}];
+// Coin packs, keep in sync with api/_appcoins.js. An episode costs EP_COINS (api/_wallet.js).
+const COIN_PACKS = [{id: 'art.buckswood.coins.300', coins: 300}, {id: 'art.buckswood.coins.800', coins: 800}, {id: 'art.buckswood.coins.1950', coins: 1950}];
+const EP_COINS = 30;
+const STORE = ANDROID ? 'Google Play' : 'the App Store';
+const ACCOUNT = ANDROID ? 'Google account' : 'Apple ID';
 const EULA = 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/';
 
 // ---------- small helpers ----------
@@ -51,18 +65,23 @@ const store = {
 // ---------- state ----------
 const state = {
   catalog: null,       // {freeEpisodes, series:[…]}
-  token: null,         // signed session from /api/app-login
+  token: null,         // signed session from /api/app-login or, for a guest wallet, /api/app-coins
+  guest: false,        // the token is a coin wallet without an email
+  coins: 0,
   email: null,
   premium: false,
   unlocked: [],
   progress: {},        // episode id → seconds watched
   last: null,          // {series, ep} last watched
-  apple: {token: null, premium: false} // Premium bought in the app through Apple
+  apple: {token: null, premium: false} // Premium bought in the app (Apple or Google Play)
 };
-let product = null;     // the App Store product (price in the viewer's currency)
+let products = {};      // store products by plan id (price in the viewer's currency)
+let coinProducts = {};  // store products of the coin packs; empty = coins are not offered
 
 async function api(path, opts = {}) {
-  const headers = {'Accept': 'application/json', ...(opts.body ? {'Content-Type': 'application/json'} : {}), ...(authToken() ? {Authorization: 'Bearer ' + authToken()} : {})};
+  // Wallet and sign-in calls pass token: state.token, everything else uses the best session.
+  const token = 'token' in opts ? opts.token : authToken();
+  const headers = {'Accept': 'application/json', ...(opts.body ? {'Content-Type': 'application/json'} : {}), ...(token ? {Authorization: 'Bearer ' + token} : {})};
   const res = await fetch(SITE + path, {method: opts.method || 'GET', headers, body: opts.body ? JSON.stringify(opts.body) : undefined});
   let data = {};
   try { data = await res.json(); } catch {}
@@ -70,6 +89,7 @@ async function api(path, opts = {}) {
 }
 
 // Apple Premium wins while it is active; otherwise the website membership (if signed in).
+const signedIn = () => Boolean(state.token) && !state.guest;
 function authToken() { return (state.apple.premium && state.apple.token) || state.token || state.apple.token; }
 
 async function loadCatalog() {
@@ -84,59 +104,150 @@ async function loadCatalog() {
 }
 
 async function refreshMember() {
-  if (!state.token) { state.premium = state.apple.premium; state.unlocked = []; paintMe(); return; }
+  if (!state.token) { state.premium = state.apple.premium; state.unlocked = []; state.coins = 0; paintMe(); return; }
   const saved = state.apple.premium;
   try {
-    const {ok, status, data} = await api('/api/me');
+    const {ok, status, data} = await api('/api/me', {token: state.token});
     if (!ok) return;
     if (data.token) { state.token = data.token; store.set('token', data.token); }
     if (status === 200 && data.member === undefined && !data.premium) {
       // The server no longer knows this session (e.g. it was signed out everywhere).
       state.token = null; store.set('token', null);
     }
+    // No email field at all means that the wallet could not be read: keep what we had.
+    if (typeof data.email === 'string') { state.guest = !data.email; store.set('guest', state.guest ? '1' : null); state.coins = data.coins || 0; state.unlocked = data.unlocked || []; }
     state.premium = Boolean(data.premium) || saved;
-    state.unlocked = data.unlocked || [];
   } catch { /* offline: keep what we had */ }
   paintMe();
 }
 
-// ---------- in-app purchase (iOS) ----------
+// ---------- in-app purchase ----------
 async function loadProduct() {
   if (!IAP) return;
-  try { const {products} = await P.NativePurchases.getProducts({productIdentifiers: [PRODUCT], productType: 'subs'}); product = (products && products[0]) || null; } catch { product = null; }
+  try {
+    const {products: list} = await P.NativePurchases.getProducts({productIdentifiers: [PRODUCT], productType: 'subs'});
+    products = {};
+    // Android lists one entry per base plan (identifier = base plan id); iOS one product.
+    for (const p of list || []) products[ANDROID ? p.identifier : 'monthly'] = p;
+  } catch { products = {}; }
+  try {
+    const {products: list} = await P.NativePurchases.getProducts({productIdentifiers: COIN_PACKS.map(p => p.id), productType: 'inapp'});
+    coinProducts = {};
+    for (const p of list || []) coinProducts[p.identifier] = p;
+  } catch { coinProducts = {}; }
 }
-async function sendApple(jws) {
-  const res = await fetch(SITE + '/api/apple', {method: 'POST', headers: {'Content-Type': 'application/json', Accept: 'application/json'}, body: JSON.stringify({jws})});
+// iOS sends the signed StoreKit transaction, Android the Google Play purchase token.
+async function sendApple(proof) {
+  const body = ANDROID ? {purchaseToken: proof, productId: PRODUCT} : {jws: proof};
+  // Signed in with an email too? Then the server links the Play subscription to that
+  // profile, so Premium also works on buckswood.art.
+  const auth = ANDROID && signedIn() ? {Authorization: 'Bearer ' + state.token} : {};
+  const res = await fetch(SITE + (ANDROID ? '/api/google' : '/api/apple'), {method: 'POST', headers: {'Content-Type': 'application/json', Accept: 'application/json', ...auth}, body: JSON.stringify(body)});
   const d = await res.json().catch(() => ({}));
-  if (res.ok && d.token) { state.apple = {token: d.token, premium: Boolean(d.premium)}; await store.set('appleToken', d.token); await store.set('applePremium', d.premium ? '1' : null); }
+  if (res.ok && d.token) { state.apple = {token: d.token, premium: Boolean(d.premium), proof: ANDROID && d.premium ? proof : null}; await store.set('appleToken', d.token); await store.set('applePremium', d.premium ? '1' : null); }
   return d;
 }
-// The newest Premium transaction of this Apple ID, checked by our server. Runs on every start.
+const proofOf = t => t && (ANDROID ? t.purchaseToken : t.jwsRepresentation);
+// The newest Premium purchase of this Apple ID / Google account, checked by our server.
+// Runs on every start.
 async function refreshApple() {
   if (!IAP) return;
   try {
-    const {purchases} = await P.NativePurchases.getPurchases({onlyCurrentEntitlements: true});
-    const t = (purchases || []).filter(p => p.productIdentifier === PRODUCT && p.jwsRepresentation).pop();
-    if (t) await sendApple(t.jwsRepresentation);
+    const {purchases} = await P.NativePurchases.getPurchases(ANDROID ? {productType: 'subs'} : {onlyCurrentEntitlements: true});
+    const t = (purchases || []).filter(p => p.productIdentifier === PRODUCT && proofOf(p) && (!ANDROID || p.purchaseState === 'PURCHASED' || p.purchaseState === '1')).pop();
+    if (t) await sendApple(proofOf(t));
+    // Google refunds a purchase nobody acknowledged within three days.
+    if (t && ANDROID && t.isAcknowledged === false) await P.NativePurchases.acknowledgePurchase({purchaseToken: t.purchaseToken}).catch(() => {});
     else { state.apple.premium = false; await store.set('applePremium', null); }
   } catch { /* offline: keep what we had */ }
 }
 async function buyPremium(btn) {
-  if (!product) { await loadProduct(); if (!product) { toast('The App Store is not reachable right now.'); return; } }
-  if (btn) { btn.disabled = true; btn.textContent = 'Opening the App Store…'; }
+  const plan = (btn && btn.dataset.plan) || 'monthly';
+  if (!products[plan]) { await loadProduct(); if (!products[plan]) { toast(`${STORE[0].toUpperCase() + STORE.slice(1)} is not reachable right now.`); return; } }
+  if (btn) { btn.disabled = true; btn.textContent = `Opening ${STORE}…`; }
   try {
-    const r = await P.NativePurchases.purchaseProduct({productIdentifier: PRODUCT, productType: 'subs', quantity: 1});
-    if (r && r.jwsRepresentation) await sendApple(r.jwsRepresentation); else await refreshApple();
+    const r = await P.NativePurchases.purchaseProduct({productIdentifier: PRODUCT, productType: 'subs', quantity: 1, ...(ANDROID ? {planIdentifier: plan} : {})});
+    if (proofOf(r)) await sendApple(proofOf(r)); else await refreshApple();
+    await settleCoins();
     await refreshMember();
     toast(state.premium ? 'Welcome to Buckswood Premium!' : 'Your purchase is pending.');
-  } catch { /* cancelled or failed: the App Store showed its own message */ }
+  } catch { /* cancelled or failed: the store showed its own message */ }
   rerender();
+}
+
+// ---------- coins ----------
+const isCoins = t => Boolean(t) && COIN_PACKS.some(p => p.id === t.productIdentifier);
+// Sends one paid coin pack to the server and closes it in the store once the coins are in
+// the wallet. Until then the store keeps it as unfinished and settleCoins() tries again.
+async function creditCoins(t) {
+  const body = ANDROID ? {purchaseToken: t.purchaseToken} : {jws: t.jwsRepresentation};
+  const {ok, data} = await api('/api/app-coins', {method: 'POST', body, token: state.token});
+  if (ok && data.token) { state.token = data.token; state.guest = true; await store.set('token', data.token); await store.set('guest', '1'); }
+  if (ok || data.final) await (ANDROID ? P.NativePurchases.consumePurchase({purchaseToken: t.purchaseToken}) : P.NativePurchases.finishTransaction({transactionId: t.transactionId})).catch(() => {});
+  return {ok, ...data};
+}
+// Paid but not credited yet (lost connection, payment approved later). On iOS the app also
+// closes its subscription purchases here, because the plugin leaves all of them open.
+// One run at a time, so a purchase is never sent twice at once.
+let settling = null;
+function settleCoins() {
+  if (!IAP) return Promise.resolve(0);
+  if (!settling) settling = settle().catch(() => 0).finally(() => { settling = null; });
+  return settling;
+}
+async function settle() {
+  let added = 0;
+  const list = ANDROID
+    ? (await P.NativePurchases.getPurchases({productType: 'inapp'})).purchases
+    : (await P.NativePurchases.getUnfinishedTransactions()).transactions;
+  for (const t of list || []) {
+    if (!isCoins(t)) { if (!ANDROID) await P.NativePurchases.finishTransaction({transactionId: t.transactionId}).catch(() => {}); continue; }
+    if (ANDROID && t.purchaseState !== '1' && t.purchaseState !== 'PURCHASED') continue; // still pending
+    try { added += (await creditCoins(t)).added || 0; } catch { /* offline: next time */ }
+  }
+  return added;
+}
+async function buyCoins(btn) {
+  const pack = COIN_PACKS.find(p => p.id === btn.dataset.pack);
+  if (!pack || !coinProducts[pack.id]) return;
+  btn.disabled = true; btn.textContent = `Opening ${STORE}…`;
+  let t = null;
+  try { t = await P.NativePurchases.purchaseProduct({productIdentifier: pack.id, productType: 'inapp', quantity: 1, isConsumable: true, autoAcknowledgePurchases: false}); } catch { /* cancelled or failed: the store showed its own message */ }
+  if (t) {
+    // settleCoins finds this purchase in the store, together with older open ones. A run that
+    // started before the purchase would miss it, so let that one end first.
+    await settling;
+    const added = await settleCoins();
+    await refreshMember();
+    toast(added ? `${added} coins added` : 'Purchase pending. Your coins follow soon.');
+  }
+  rerender();
+}
+async function unlockEpisode(btn) {
+  btn.disabled = true; btn.textContent = 'Unlocking…';
+  try {
+    const {ok, data} = await api('/api/unlock', {method: 'POST', body: {ep: btn.dataset.unlock}, token: state.token});
+    if (Array.isArray(data.unlocked)) { state.unlocked = data.unlocked; state.coins = data.coins || 0; }
+    if (!ok) toast(data.error || 'This did not work. Please try again.');
+    else if (data.premium) await refreshMember();
+  } catch { toast('No connection. Please try again.'); }
+  rerender();
+}
+// Balance, "unlock this episode" and the packs. Nothing without the store's own prices.
+function coinsHtml(ep) {
+  const packs = COIN_PACKS.filter(p => coinProducts[p.id]);
+  if (!IAP || state.premium || !packs.length) return '';
+  const enough = state.coins >= EP_COINS;
+  const buy = packs.map(p => `<button class="pack" data-act="coins" data-pack="${p.id}"><b>${p.coins.toLocaleString('en-US')} coins</b><span>${esc(coinProducts[p.id].priceString)}</span></button>`).join('');
+  return `<div class="coins"><p class="bal">${ep ? `One episode costs ${EP_COINS} coins. ` : ''}You have <b>${state.coins.toLocaleString('en-US')} coins</b>.</p>
+    ${ep && enough ? `<button class="btn btn-spot btn-wide" data-act="unlock" data-unlock="${esc(ep.id)}">Unlock episode ${ep.n} · ${EP_COINS} coins</button>` : `<div class="packs">${buy}</div>`}
+    ${ep ? '' : `<p class="legal">One-time purchase, charged to your ${ACCOUNT}. An episode costs ${EP_COINS} coins and stays unlocked. ${signedIn() ? 'Your coins also work on buckswood.art when you sign in with this email.' : 'Sign in with your email below to keep your coins and use them on other devices and on buckswood.art.'}</p>`}</div>`;
 }
 async function restorePurchases() {
   try {
     await P.NativePurchases.restorePurchases();
-    await refreshApple(); await refreshMember();
-    toast(state.premium ? 'Premium restored' : 'No Premium purchase found for this Apple ID');
+    await refreshApple(); await settleCoins(); await refreshMember();
+    toast(state.premium ? 'Premium restored' : `No Premium purchase found for this ${ACCOUNT}`);
   } catch { toast('Restore failed. Please try again.'); }
   rerender();
 }
@@ -145,19 +256,26 @@ function rerender() {
   if (stack.at(-1) === 'player' && active >= 0) { const i = active; active = -1; activate(i); }
   paintMe();
 }
-// The offer as Apple wants it: price, length, auto-renewal, terms, privacy, restore.
+// The offer as the stores want it: price, length, auto-renewal, terms, privacy, restore.
 function offerHtml() {
   if (!IAP || state.premium) return '';
-  const price = product ? product.priceString : '';
-  return `<div class="offer"><button class="btn btn-spot btn-wide" data-act="buy">Get Premium${price ? ' · ' + esc(price) + ' / month' : ''}</button>
-    <p class="legal">Buckswood Premium unlocks every episode of every series. Monthly subscription${price ? ' for ' + esc(price) + ' a month' : ''}, renews automatically until you cancel. Payment is charged to your Apple ID. Cancel at least 24 hours before the period ends in your Apple ID settings. <a data-link="${EULA}">Terms of Use (EULA)</a> · <a data-link="/datenschutz">Privacy Policy</a></p>
+  const plans = ANDROID ? PLANS.filter(p => products[p.id] || !Object.keys(products).length) : PLANS.slice(0, 1);
+  const priceOf = p => (products[p.id] ? products[p.id].priceString : '');
+  const buttons = plans.map((p, i) => `<button class="btn ${i ? '' : 'btn-spot '}btn-wide" data-act="buy" data-plan="${p.id}">${ANDROID ? p.label : 'Get Premium'}${priceOf(p) ? ' · ' + esc(priceOf(p)) + ' / ' + p.per : ''}</button>`).join('');
+  const terms = plans.map(p => `${p.label.toLowerCase()} subscription${priceOf(p) ? ' for ' + esc(priceOf(p)) + ' a ' + p.per : ''}`).join(' or ');
+  return `<div class="offer">${buttons}
+    <p class="legal">Buckswood Premium unlocks every episode of every series. ${terms[0].toUpperCase() + terms.slice(1)}, renews automatically until you cancel. ${ANDROID
+      ? 'Payment is charged to your Google account. Cancel anytime in Google Play under Payments &amp; subscriptions. <a data-link="/agb">Terms</a>'
+      : `Payment is charged to your Apple ID. Cancel at least 24 hours before the period ends in your Apple ID settings. <a data-link="${EULA}">Terms of Use (EULA)</a>`} · <a data-link="/datenschutz">Privacy Policy</a></p>
     <button class="btn btn-wide" data-act="restore">Restore purchases</button></div>`;
 }
 document.addEventListener('click', ev => {
-  const a = ev.target.closest('[data-act="buy"],[data-act="restore"],[data-act="manage"],.legal [data-link]');
+  const a = ev.target.closest('[data-act="buy"],[data-act="coins"],[data-act="unlock"],[data-act="restore"],[data-act="manage"],.legal [data-link]');
   if (!a) return;
   ev.stopPropagation();
   if (a.dataset.act === 'buy') buyPremium(a);
+  else if (a.dataset.act === 'coins') buyCoins(a);
+  else if (a.dataset.act === 'unlock') unlockEpisode(a);
   else if (a.dataset.act === 'restore') restorePurchases();
   else if (a.dataset.act === 'manage') P.NativePurchases.manageSubscriptions().catch(() => {});
   else openLink(a.dataset.link);
@@ -241,7 +359,7 @@ function openSeries(id) {
     <div class="tags">${s.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
     <button class="btn btn-spot btn-wide" data-play="${esc(s.id)}" data-ep="${esc(resumeEp(s).id)}">${icon.play} ${resumeEp(s).n > 1 ? 'Continue with episode ' + resumeEp(s).n : 'Watch episode 1'}</button>
     <p class="log">${esc(s.logline)}</p>
-    ${locked ? `<p class="log" style="margin-top:0">Episodes 1–${FREE()} are free. Later episodes are part of Buckswood Premium.</p>` : ''}
+    ${locked ? `<p class="log" style="margin-top:0">Episodes 1–${FREE()} are free. Later episodes are part of Buckswood Premium${!state.premium && Object.keys(coinProducts).length ? ` or cost ${EP_COINS} coins each` : ''}.</p>` : ''}
     <ol class="eps">${s.episodes.map(e => `<li><button class="ep" data-play="${esc(s.id)}" data-ep="${esc(e.id)}">
       <span class="th"><img src="${esc(abs(e.poster))}" alt="" loading="lazy"></span>
       <span><small>Episode ${e.n}${isNew(e) ? ' · New' : ''}</small><b>${esc(e.title)}</b></span>
@@ -336,10 +454,12 @@ async function activate(i) {
 function lockSlide(slide, e) {
   const panel = document.createElement('div');
   panel.className = 'lockpanel';
-  panel.innerHTML = `<div class="in"><div class="ico">${icon.lock}</div><h3>Episode ${e.n} is a Premium episode</h3>
-    <p>Episodes 1–${FREE()} of every series are free. From episode ${FREE() + 1} on, ${esc(feedSeries.title)} is part of Buckswood Premium.</p>
+  const coins = coinsHtml(e);
+  panel.innerHTML = `<div class="in"><div class="ico">${icon.lock}</div><h3>${coins ? `Episode ${e.n} is locked` : `Episode ${e.n} is a Premium episode`}</h3>
+    <p>Episodes 1–${FREE()} of every series are free. From episode ${FREE() + 1} on, ${esc(feedSeries.title)} is part of Buckswood Premium${coins ? ' or can be unlocked with coins' : ''}.</p>
+    ${coins}
     ${offerHtml()}
-    ${state.token
+    ${signedIn()
       ? `<p>Your account (${esc(state.email || 'signed in')}) has no Premium membership right now.</p><button class="btn btn-wide" data-act="recheck">Check again</button>`
       : `<button class="btn ${IAP ? '' : 'btn-spot '}btn-wide" data-act="signin" style="margin-top:10px">Already a member? Sign in</button>`}
     <small>Swipe down to rewatch the free episodes.</small></div>`;
@@ -391,19 +511,20 @@ function openAccount() { renderAccount(); show('account'); }
 
 function renderAccount(err = '') {
   const b = $('#account-body');
-  if (state.token) {
+  if (signedIn()) {
     b.innerHTML = `<div class="acc"><h1>Your account</h1>
       <div class="status ${state.premium ? 'premium' : ''}"><span class="dot"></span><div><b>${state.premium ? 'Buckswood Premium' : 'Free'}</b><span style="color:var(--ash);font-size:14px">${esc(state.email || '')}</span></div></div>
       <p>${state.premium ? 'Every episode of every series is included.' : `Episodes 1–${FREE()} of every series are free.` + (state.unlocked.length ? ` Plus ${state.unlocked.length} unlocked episode${state.unlocked.length === 1 ? '' : 's'}.` : '')}</p>
       <button class="btn btn-wide" id="recheck">Refresh membership</button>
+      ${coinsBlock()}
       ${appleBlock()}
       ${links()}
       <div class="list"><button id="signout">Sign out</button></div></div>`;
     $('#recheck').onclick = async () => { await refreshMember(); renderAccount(); toast(state.premium ? 'Premium is active' : 'No Premium membership found'); };
-    $('#signout').onclick = async () => { state.token = null; state.email = null; state.premium = state.apple.premium; state.unlocked = []; await store.set('token', null); await store.set('email', null); renderAccount(); paintMe(); toast('Signed out'); };
+    $('#signout').onclick = async () => { state.token = null; state.guest = false; state.coins = 0; state.email = null; state.premium = state.apple.premium; state.unlocked = []; await store.set('token', null); await store.set('email', null); renderAccount(); paintMe(); toast('Signed out'); };
   } else if (!challenge) {
-    b.innerHTML = `<div class="acc">${IAP ? `<h1>Buckswood Premium</h1>${state.premium ? '' : '<p>Every episode of every series, as soon as it is out.</p>'}${appleBlock()}<h2 style="font-size:22px;margin-top:34px">Already a member?</h2>` : '<h1>Sign in</h1>'}
-      <p>${IAP ? 'Have Premium from buckswood.art?' : 'Already a Buckswood member?'} Enter the email address of your membership and we send you a code.</p>
+    b.innerHTML = `<div class="acc">${IAP ? `<h1>Buckswood Premium</h1>${state.premium ? '' : '<p>Every episode of every series, as soon as it is out.</p>'}${appleBlock()}${coinsBlock()}<h2 style="font-size:22px;margin-top:34px">${playWeb() ? 'Watch on buckswood.art too' : state.guest ? 'Keep your coins' : 'Already a member?'}</h2>` : '<h1>Sign in</h1>'}
+      <p>${state.guest ? 'Enter your email and we send you a code. Your coins and unlocked episodes are then saved to this email and also work on buckswood.art and your other devices.' : playWeb() ? 'Enter your email and we send you a code. Your Premium from Google Play then also works when you sign in on buckswood.art with this email.' : IAP ? 'Have Premium or coins from buckswood.art?' : 'Already a Buckswood member?'} ${playWeb() || state.guest ? '' : 'Enter the email address of your membership and we send you a code.'}</p>
       <input class="field" id="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" placeholder="you@example.com" value="${esc(state.email || '')}">
       <p class="err">${esc(err)}</p>
       <button class="btn btn-spot btn-wide" id="send">Send code</button>
@@ -413,7 +534,7 @@ function renderAccount(err = '') {
     $('#email').addEventListener('keydown', ev => { if (ev.key === 'Enter') sendCode(); });
   } else {
     b.innerHTML = `<div class="acc"><h1>Enter your code</h1>
-      <p>If ${esc(state.email)} has a Buckswood membership, a 6-character code is in its inbox now. It works for 15 minutes.</p>
+      <p>${playWeb() || state.guest ? 'A 6-character code is on its way to ' + esc(state.email) + '.' : 'If ' + esc(state.email) + ' has a Buckswood membership, a 6-character code is in its inbox now.'} It works for 15 minutes.</p>
       <input class="field code" id="code" maxlength="6" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" placeholder="••••••">
       <p class="err">${esc(err)}</p>
       <button class="btn btn-spot btn-wide" id="verify">Sign in</button>
@@ -425,9 +546,11 @@ function renderAccount(err = '') {
   }
   b.querySelectorAll('[data-link]').forEach(el => el.onclick = () => openLink(el.dataset.link));
 }
+const coinsBlock = () => { const c = coinsHtml(null); return c && `<h2 style="font-size:22px;margin-top:30px">Coins</h2>${c}`; };
+const playWeb = () => ANDROID && state.apple.premium && Boolean(state.apple.proof);
 function appleBlock() {
   if (!IAP) return '';
-  if (state.apple.premium) return `<div class="status premium"><span class="dot"></span><div><b>Premium through the App Store</b><span style="color:var(--ash);font-size:14px">Renews monthly with your Apple ID</span></div></div><button class="btn btn-wide" data-act="manage">Manage subscription</button>`;
+  if (state.apple.premium) return `<div class="status premium"><span class="dot"></span><div><b>Premium through ${ANDROID ? 'Google Play' : 'the App Store'}</b><span style="color:var(--ash);font-size:14px">Renews automatically with your ${ACCOUNT}</span></div></div><button class="btn btn-wide" data-act="manage">Manage subscription</button>`;
   return offerHtml();
 }
 function links() {
@@ -435,7 +558,7 @@ function links() {
     <button data-link="/datenschutz">Privacy policy ${icon.chev}</button>
     <button data-link="/agb">Terms ${icon.chev}</button>
     <button data-link="/impressum">Imprint ${icon.chev}</button>
-    <button data-link="mailto:luikienle@gmail.com?subject=Buckswood%20app">Contact &amp; support ${icon.chev}</button></div>`;
+    <button data-link="mailto:support@buckswood.art?subject=Buckswood%20app">Contact &amp; support ${icon.chev}</button></div>`;
 }
 async function openLink(path) {
   if (path.startsWith('mailto:')) { window.location.href = path; return; }
@@ -447,7 +570,7 @@ async function sendCode() {
   const email = ($('#email').value || '').trim().toLowerCase();
   const btn = $('#send'); btn.disabled = true; btn.textContent = 'Sending…';
   try {
-    const {ok, data} = await api('/api/app-login', {method: 'POST', body: {email}});
+    const {ok, data} = await api('/api/app-login', {method: 'POST', token: state.token, body: {email, ...(ANDROID && state.apple.proof ? {purchaseToken: state.apple.proof} : {})}});
     if (!ok) { renderAccount(data.error || 'Something went wrong. Please try again.'); return; }
     state.email = email; challenge = data.challenge; store.set('email', email);
     renderAccount();
@@ -457,10 +580,11 @@ async function verifyCode() {
   const code = ($('#code').value || '').trim();
   const btn = $('#verify'); btn.disabled = true; btn.textContent = 'Checking…';
   try {
-    const {ok, data} = await api('/api/app-login', {method: 'POST', body: {challenge, code}});
+    const {ok, data} = await api('/api/app-login', {method: 'POST', token: state.token, body: {challenge, code}});
     if (!ok || !data.token) { renderAccount(data.error || 'This code did not work.'); return; }
-    state.token = data.token; challenge = null;
-    await store.set('token', data.token);
+    state.token = data.token; state.guest = false; challenge = null;
+    await store.set('token', data.token); await store.set('guest', null);
+    if (ANDROID && state.apple.premium) await refreshApple(); // links the Play subscription to this email
     await refreshMember();
     renderAccount();
     toast(state.premium ? 'Welcome back! Premium is active.' : 'Signed in');
@@ -471,15 +595,23 @@ async function verifyCode() {
 (async function start() {
   try { state.progress = JSON.parse(await store.get('progress')) || {}; } catch { state.progress = {}; }
   state.token = await store.get('token');
+  state.guest = Boolean(await store.get('guest'));
   state.apple = {token: await store.get('appleToken'), premium: Boolean(await store.get('applePremium'))};
   state.email = await store.get('email');
   state.catalog = await loadCatalog();
   renderHome();
   if (P.SplashScreen) P.SplashScreen.hide().catch(() => {});
   if (P.StatusBar) { P.StatusBar.setStyle({style: 'DARK'}).catch(() => {}); P.StatusBar.setOverlaysWebView({overlay: true}).catch(() => {}); }
+  if (IAP) {
+    // capacitor.config.json tells the plugin to leave purchases open until our server has
+    // confirmed them (coins). Google Play subscriptions are acknowledged right away as before.
+    if (ANDROID) await P.NativePurchases.configure({autoFinishTransactions: true}).catch(() => {});
+    else P.NativePurchases.addListener('transactionUpdated', async () => { if (await settleCoins()) { await refreshMember(); rerender(); } });
+  }
   await Promise.all([refreshApple(), loadProduct()]);
+  await settleCoins();
   await refreshMember();
   renderHome();
   // Coming back to the app: pick up new episodes and membership changes.
-  if (P.App) P.App.addListener('resume', async () => { state.catalog = await loadCatalog(); await refreshApple(); await refreshMember(); if (stack.length === 0) renderHome(); });
+  if (P.App) P.App.addListener('resume', async () => { state.catalog = await loadCatalog(); await refreshApple(); await settleCoins(); await refreshMember(); if (stack.length === 0) renderHome(); });
 })();

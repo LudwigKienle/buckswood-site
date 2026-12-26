@@ -6,15 +6,15 @@ export const PRIVATE = {
   asOf: '21 December 2026',
 
   team: [
-    {name: 'Ludwig Kienle', role: 'Founder · Writer, director, VFX and AI pipeline'},
-    {name: 'Adrian Topol', role: 'Managing partner · Sales and representation'},
-    {name: 'Erdi Gülac', role: 'Managing partner · Scale and growth'},
+    {name: 'Adrian Topol', role: 'Founder · Sales and representation'},
+    {name: 'Erdi Gülac', role: 'Founder · Scale and growth'},
+    {name: 'Ludwig Kienle', role: 'Founder · Writer, director, VFX, product design and AI pipeline'},
     {name: 'Li Wolfgang Schiffer', role: 'Business development · Sales and talent'},
-    {name: 'Neel Ghodke', role: 'Production lead · Daily microdrama releases'}
+    {name: 'Neel Ghodke', role: 'Production lead · Technology and daily releases'}
   ],
 
   network: [
-    {h: 'Sister studio Badaboom', p: 'Same model in German: 224k Instagram and 264k Facebook followers (18 Dec). Shared tooling and production know-how.'},
+    {h: 'Sister studio Badaboom', p: 'Same model: 440k Instagram and 919k Facebook followers (23 Dec). Shared tooling and production know-how.'},
     {h: 'AI tool partners', p: 'Creator and affiliate programs with Higgsfield and ElevenLabs; introduction to the Higgsfield Creators team.'},
     {h: 'CapCut (ByteDance)', p: 'Brand partnerships team confirmed a place in the CapCut Creative Partner Program (17 Dec).'}
   ],

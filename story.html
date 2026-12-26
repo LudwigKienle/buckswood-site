@@ -346,6 +346,7 @@ dialog{position:fixed}
     }
     el.innerHTML='<span class="label"></span><h3></h3><p></p><div class="row2"></div><span class="msg" role="status"></span>';
     el.querySelector('.label').textContent='Episode '+ch.n+' complete';
+    BW.storyStep(SID,'ch_end',ch.n);
     var row=el.querySelector('.row2');m=el.querySelector('.msg');
     if(!next||next.soon){
       el.querySelector('h3').textContent='Episode '+(ch.n+1)+' is coming soon';
@@ -364,7 +365,8 @@ dialog{position:fixed}
         el.querySelector('p').textContent=enough?'Unlock it for '+data.price+' coins and keep it for good. You have '+data.coins+' coins.'
           :'Each new episode of the chat costs '+data.price+' coins (about $0.10). You have '+data.coins+' coins. Premium includes every episode.';
         b.textContent=enough?'Unlock for '+data.price+' coins':'Get coins';
-        b.onclick=enough?function(){unlock(next.n,b,m)}:openCoins;
+        b.onclick=enough?function(){BW.storyStep(SID,'unlock_click',next.n);unlock(next.n,b,m)}:openCoins;
+        if(!enough)BW.storyStep(SID,'no_coins',ch.n);
       };
       price();
       // Not enough coins: earn some with a video ad (assets/rewarded.js).
@@ -417,6 +419,7 @@ dialog{position:fixed}
   }
   function play(queue,animate){
     if(!queue.length){scrollEnd(false);return}
+    queue.forEach(function(q){if(q.k===0)BW.storyStep(SID,'ch_start',q.ch)});
     if(!animate){queue.forEach(function(q){render(q.it,false);mark(q)});scrollEnd(false);return}
     $('skip').classList.add('show');
     var typing=null;
@@ -481,6 +484,7 @@ dialog{position:fixed}
     $('eps').showModal();
   });
   function openCoins(){
+    BW.storyStep(SID,'coins_open');
     var list=$('packs');list.textContent='';
     $('coins-sub').textContent='One chat episode costs '+data.price+' coins. Coins never expire and work for video episodes too.';
     BW.packs.forEach(function(p){
@@ -490,7 +494,7 @@ dialog{position:fixed}
       b.querySelector('small').textContent=Math.floor(p.coins/data.price)+' chat episodes';
       b.querySelector('.p').textContent=p.price;
       if(p.best)b.insertAdjacentHTML('beforeend','<span class="tag">Best value</span>');
-      b.addEventListener('click',function(){BW.buyCoins(p.id,SID,null,$('coins-msg'),'story')});
+      b.addEventListener('click',function(){BW.storyStep(SID,'pack_click');BW.buyCoins(p.id,SID,null,$('coins-msg'),'story')});
       list.appendChild(b);
     });
     $('coins').showModal();
@@ -527,7 +531,8 @@ dialog{position:fixed}
     api('GET').then(function(d){
       if(d.error&&!d.chapters){gate(null,d.error);return}
       take(d);
-      if(!d.season){gate(d);return}
+      if(!d.season){BW.storyStep(SID,'gate');gate(d);return}
+      BW.storyStep(SID,'open');
       $('chat').hidden=false;
       $('c-title').textContent=d.title;
       $('back').href='/watch?ep='+SID+'-6';
@@ -538,6 +543,7 @@ dialog{position:fixed}
         $('name').showModal();
         $('name-form').addEventListener('submit',function(){
           state.name=($('name-in').value||'').trim().replace(/[<>]/g,'').slice(0,20)||'Alex';save();
+          BW.storyStep(SID,'start');
           BW.track('StoryChatStart',{content_ids:[SID+'-chat'],content_name:d.title+' – Story Chat'});
           rebuild(true);
         },{once:true});

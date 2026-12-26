@@ -9,7 +9,7 @@ Shorts/Reels, "continue watching", native share sheet, and sign-in for members.
   `scripts/build-seo.mjs`), so new episodes appear without an app update. A copy is
   bundled as fallback.
 - Episodes 1–3 of every series stream for everyone. Paid episodes come from
-  `/api/play` for members only: Premium or episodes unlocked with coins on the website.
+  `/api/play` for members only: Premium or episodes unlocked with coins.
 - Sign-in: `/api/app-login` emails a 6-character code (links would open the browser, not
   the app). The app keeps the signed session and sends it as `Authorization: Bearer …`
   to `/api/me` and `/api/play`.
@@ -66,5 +66,21 @@ app. So on **iOS** Premium is sold only through Apple:
   Privacy Policy and "Restore purchases"; "Manage subscription" opens Apple's page.
 - Members from buckswood.art can still sign in (multiplatform service, 3.1.3(b)).
 
-**Android** has no Google Play Billing yet, so it sells nothing and shows no prices
-(members sign in). Coins are web-only.
+**Android (from 1.1):** Premium is the Google Play subscription
+`art.buckswood.premium.monthly` with base plans `monthly` (4,99 €) and `yearly` (39,99 €)
+(Play Console → Monetize →
+Subscriptions). The app buys it through Google Play Billing (same plugin, which
+acknowledges the purchase) and sends the purchase token to `POST /api/google`. The server
+asks the Android Publisher API (`purchases.subscriptionsv2`) and returns a session token
+with the expiry, like `/api/apple`. Needs env `GOOGLE_PLAY_SERVICE_ACCOUNT` (JSON key of
+a service account invited in Play Console → Users and permissions with "View financial
+data"). Members from buckswood.art can still sign in. 
+
+**Coins (from Android 1.2 / iOS 1.1):** consumable products `art.buckswood.coins.300`,
+`.800` and `.1950` in App Store Connect and Play Console (same packs as the website,
+`api/_wallet.js`). The app shows coins only when the store returns these products. It sends
+the purchase to `POST /api/app-coins`, which checks it (Apple signature / Android Publisher
+`purchases.productsv2`), credits the shared wallet once (`api/_appcoins.js`) and only then
+does the app finish or consume it. Buying needs no account (guest wallet); signing in with an
+email moves the coins into that profile, so they also work on buckswood.art. Refunds by Apple
+or Google do not take coins back automatically, same as Stripe refunds.

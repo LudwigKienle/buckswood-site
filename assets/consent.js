@@ -39,6 +39,12 @@ window.BWConsent = (function(){
   var s=document.createElement('script');s.src='/assets/meta-pixel.js';s.async=true;
   document.head.appendChild(s);
 })();
+// Google Analytics: loads itself only with consent (see assets/ga.js).
+(function(){
+  if(window.BWGa)return;
+  var s=document.createElement('script');s.src='/assets/ga.js';s.async=true;
+  document.head.appendChild(s);
+})();
 
 // Vercel Web Analytics: cookieless page-view counting (no cookies, no
 // cross-site tracking, IP is not stored), loaded on every page without consent.

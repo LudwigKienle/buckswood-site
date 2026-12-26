@@ -1,8 +1,11 @@
 // Story Chat (see api/_story.js).
 // GET  /api/story?s=<series>      what this viewer may read: cast, chapter list, open chapters
 // POST /api/story {s, ch}         spend CHAPTER_COINS on the next chapter (Premium pays nothing)
+// POST /api/story {s, ev, ch}     count one funnel step (see _storystats.js)
+// GET  /api/story?s=<series>&stats=1   the funnel counts
 import {readSession, json, fail} from './_lib.js';
 import {readWallet, writeWallet} from './_wallet.js';
+import {countStep, stepStats, validStep} from './_storystats.js';
 import {loadStory, hasStory, storyKey, seasonEpisodes, chaptersUnlocked, setChaptersUnlocked, STORY_FIRST, STORY_LAST, STORY_FREE, CHAPTER_COINS} from './_story.js';
 
 // Who is asking: Premium, the coin wallet, and whether the whole season is open to them.
@@ -48,7 +51,13 @@ function find(s) {
 }
 
 export async function GET(request) {
-  const {story, error} = find(new URL(request.url).searchParams.get('s') || '');
+  const q = new URL(request.url).searchParams;
+  if (q.get('stats')) {
+    const s = q.get('s') || '';
+    if (!hasStory(s)) return json({error: 'This series has no story chat yet.'}, 404);
+    try { return json({series: s, ...(await stepStats(s))}); } catch (err) { console.error(err); return json({error: 'Stats are not available right now.'}, 502); }
+  }
+  const {story, error} = find(q.get('s') || '');
   if (error) return error;
   try {
     return json(answer(story, await viewer(request, story)));
@@ -58,7 +67,12 @@ export async function GET(request) {
 }
 
 export async function POST(request) {
-  const {s, ch} = await request.json().catch(() => ({}));
+  const {s, ch, ev} = await request.json().catch(() => ({}));
+  if (ev !== undefined) {
+    if (typeof s !== 'string' || !hasStory(s) || !validStep(ev, ch) || ev === 'unlocked') return new Response(null, {status: 400});
+    await countStep(s, ev, ch).catch(err => console.error(err));
+    return new Response(null, {status: 204});
+  }
   const {story, error} = find(s || '');
   if (error) return error;
   try {
@@ -74,6 +88,7 @@ export async function POST(request) {
     v.wallet.coins -= CHAPTER_COINS;
     v.wallet.unlocked = setChaptersUnlocked(v.wallet.unlocked, story.id, n);
     await writeWallet(v.customer, v.wallet);
+    await countStep(story.id, 'unlocked', n).catch(err => console.error(err));
     v.coins = v.wallet.coins;
     v.unlocked = v.wallet.unlocked;
     return json({ok: true, ...answer(story, v)});

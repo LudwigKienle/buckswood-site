@@ -3,22 +3,25 @@
 // Sensitive numbers do NOT go here (this file is public): they live in
 // api/_pitch-private.js and are only sent after the password (see api/pitch.js).
 window.PITCH = {
-  asOf: '22 December 2026',
+  asOf: '23 December 2026',
 
   links: {
     website: 'https://www.buckswood.art',
     instagram: 'https://www.instagram.com/buckswoodstudios/',
     youtube: 'https://www.youtube.com/@Buckswood-Studios',
     tiktok: 'https://www.tiktok.com/@buckswoodstudios',
+    facebook: 'https://www.facebook.com/profile.php?id=61595147558757',
     email: 'luikienle@gmail.com',
     whatsapp: '4915236760377'
   },
 
   // 1 · Who we are
   team: [
-    {name: 'Ludwig Kienle', role: 'Founder · Writer, Director & VFX', text: 'Develops every series, sets the visual direction, supervises the VFX and built the automated production pipeline behind it.'},
+    {name: 'Adrian Topol', role: 'Founder · Sales & Representation', text: 'Sales, representation and partnerships: takes our series and brand formats to partners and new markets.'},
+    {name: 'Erdi Gülac', role: 'Founder · Scale & Growth', text: 'Growth and scale: platforms, channels and the release rhythm across the studio.'},
+    {name: 'Ludwig Kienle', role: 'Founder · Writer, Director, VFX & Product Design', text: 'Develops every series, sets the visual direction, supervises the VFX, designs our products and built the automated production pipeline behind it.'},
     {name: 'Li Wolfgang Schiffer', role: 'Business Development & Talent', text: 'Brand partnerships, platforms, talent and the creative network around the studio.'},
-    {name: 'Studio partners', role: 'Sales · Production · Postproduction', text: 'Managing partners for sales and representation, and a production team for production and postproduction that runs the daily releases.'}
+    {name: 'Neel Ghodke', role: 'Production Lead · Technology', text: 'Runs production, postproduction and the technology behind the daily releases.'}
   ],
   dna: [
     {h: 'Stories people finish', p: 'Two-minute episodes built around one feeling: the moment the room finds out who someone really is. Every episode ends on a cliffhanger.'},
@@ -28,29 +31,52 @@ window.PITCH = {
 
   // 2 · The story so far (oldest first)
   timeline: [
-    {date: '10 Nov', h: 'First microdrama', p: '“They humiliated the cleaner. She owns the company.” goes up on YouTube Shorts and passes 600k views in November (756k today). Viewers ask for Part 2 in the comments.'},
+    {date: '10 Nov', h: 'First microdrama', p: '“They humiliated the cleaner. She owns the company.” goes up on YouTube Shorts and passes 600k views in November (767k today). Viewers ask for Part 2 in the comments.'},
     {date: '30 Nov', h: 'First month', p: 'YouTube: 2.1M views in 28 days and 3.2k subscribers. Instagram: about 7k followers.'},
-    {date: '12–13 Dec', h: 'The turning point', p: 'We switch to multi-part series with the finale on our own platform. The Emergency Date and The Homecoming come out; Homecoming Part 1 later passes 11M views on Instagram.'},
+    {date: '12–13 Dec', h: 'The turning point', p: 'We switch to multi-part series with the finale on our own platform. The Emergency Date and The Homecoming come out; Homecoming Part 1 later passes 15M views on Instagram.'},
     {date: '13 Dec', h: 'Own platform goes live', p: 'buckswood.art launches with Stripe: episodes 1–3 free, the finale behind coins or Premium. Paying customers on day one.'},
     {date: '14 Dec', h: '238k followers', p: 'One day later Instagram is at 238k followers and a single episode has 5.4M views. TikTok and the iOS/Android app are started.'},
     {date: '15–17 Dec', h: 'Five series in three days', p: 'The Santa Suit, Last Chair, The Shoe Shine, The Tree Guy and The Coat Check: 30 episodes produced and released.'},
     {date: '16–17 Dec', h: 'Industry knocks', p: 'Talks with CapCut (ByteDance) and a US brand-integration agency. Buckswood is offered a place in the CapCut Creative Partner Program.'},
-    {date: '21 Dec', h: '500K+ followers', p: 'Instagram passes 500k followers, three weeks after 7k. YouTube passes 40k subscribers. All of it organic, without paid ads.'}
+    {date: '21 Dec', h: '500K+ followers', p: 'Instagram passes 500k followers, three weeks after 7k. YouTube passes 40k subscribers. All of it organic, without paid ads.'},
+    {date: '23 Dec', h: 'First call with Alibaba Cloud', p: 'Alibaba\'s Wan model is our main video model: most of our episodes since mid-December are generated with it. We would love to build on Wan and work more closely with the team behind it.'},
+    {date: 'Jan 2027', h: 'Next: a third brand for the US', p: 'Under the Deep Sauce Labs roof, a third brand launches with its own site and a full focus on the US market.'}
   ],
 
   // 3 · Traction & numbers (public)
   kpis: [
-    {v: '515k', l: 'Instagram followers', s: 'from ~7k on 30 Nov'},
-    {v: '40.4k', l: 'YouTube subscribers', s: 'from 3.2k on 30 Nov'},
-    {v: '10.7M', l: 'views on 12 Reels', s: 'posted 16–18 Dec, counted 19 Dec'},
-    {v: '11M+', l: 'views on a single episode', s: 'The Homecoming, Part 1 (Instagram)'}
+    {v: '590k', l: 'Instagram followers', s: 'from ~7k on 30 Nov'},
+    {v: '42.5k', l: 'YouTube subscribers', s: 'from 3.2k on 30 Nov'},
+    {v: '116M', l: 'views on 82 Reels', s: 'all Reels on our Instagram profile'},
+    {v: '15M+', l: 'views on a single episode', s: 'The Homecoming, Part 1 (Instagram)'}
   ],
   engagement: [
     {v: '$0', l: 'spent on ads: 100% organic reach'},
-    {v: '119k', l: 'likes on the same 12 Reels'},
-    {v: '4.9k', l: 'comments on the same 12 Reels'},
+    {v: '308k', l: 'likes on The Homecoming, Part 1'},
+    {v: '7.3k', l: 'comments on The Homecoming, Part 1'},
     {v: '4', l: 'platforms: Instagram, YouTube, TikTok, Facebook'}
   ],
+  // Sister studio: always shown separately, never added to the Buckswood numbers.
+  sister: {
+    lead: 'Buckswood and Badaboom are one team under the roof of Deep Sauce Labs. Badaboom tells microdramas the same way, on its own channels, and we share tooling, production and know-how.',
+    kpis: [
+      {v: '919k', l: 'Facebook followers', s: 'Badaboom Studio'},
+      {v: '440k', l: 'Instagram followers', s: '@badaboom.studios'},
+      {v: '40.6k', l: 'YouTube subscribers', s: '@badaboom-studios'},
+      {v: '127M+', l: 'views on 53 Reels', s: 'all Reels on its Instagram profile'}
+    ],
+    cards: [
+      {h: 'Same format, own platform', p: '19 series with 106 episodes on badaboom-studios.com. Like Buckswood: the first three episodes free, every further episode 30 coins, or Premium.'},
+      {h: 'Two audiences, one playbook', p: 'Badaboom is strongest on Facebook, Buckswood on Instagram and YouTube. A story pattern that works on one side can be tested on the other within days.'},
+      {h: 'Shared tools and know-how', p: 'Both studios use the same production tooling and share what we learn about stories, hooks and paywalls. For brand partners this means reach on both audiences.'}
+    ],
+    links: {
+      website: 'https://badaboom-studios.com',
+      instagram: 'https://www.instagram.com/badaboom.studios/',
+      facebook: 'https://www.facebook.com/profile.php?id=61597433528627',
+      youtube: 'https://www.youtube.com/@badaboom-studios'
+    }
+  },
   // Instagram is our main audience; age and gender are only available from YouTube Studio so far.
   demographics: {
     note: 'US share from Instagram Insights (@buckswoodstudios); age and gender from YouTube Studio, 28 days to 2 Dec 2026',
@@ -114,7 +140,7 @@ window.PITCH = {
       {h: 'Brand worlds', p: 'Integrations that feel like story, not advertising, produced at the speed of a social campaign.'},
       {h: 'Our own tools', p: 'A production suite from script to storyboard, set design, edit and sound, built in-house and used every day.'}
     ],
-    network: 'The creative and production network behind this is already in place: writers, directors, editors, a sister studio, and creator programs with the AI tools we use.'
+    network: 'The creative and production network behind this is already in place: writers, directors, editors, a second studio, and creator programs with the AI tools we use.'
   },
 
   // Partners we are looking for (slide before the closing)
@@ -127,8 +153,8 @@ window.PITCH = {
   // 7 · Closing
   closing: {
     h: 'From 7K to 500K+ followers in three weeks. 100% organic.',
-    cta: 'See the content for yourself: watch our series on Instagram and YouTube.',
-    p: 'We have the audience, the pipeline and paying customers. Next is scale: more stories, more platforms, and partners who want to be part of them.',
+    cta: 'See the content for yourself: watch our series on Instagram, YouTube and Facebook.',
+    p: 'Deep Sauce Labs brings Buckswood, Badaboom and a third US brand under one roof. We have the audience, the pipeline and paying customers. Next is scale: more stories, more platforms, and partners who want to be part of them.',
     asks: ['Brand partnerships and product integrations', 'Distribution and platform partnerships', 'Commissioned series for companies and agencies', 'Strategic investment to scale production']
   }
 };
