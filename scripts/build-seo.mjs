@@ -33,6 +33,7 @@ const FOOTER = `<footer class="site">
     <div>
       <a class="brand" href="/"><img src="/assets/mark.png" alt="" width="301" height="520"><span>BUCKSWOOD</span></a>
       <p>Original microdramas made with AI by Buckswood Studios. All characters and stories are fictional.</p>
+      <p><a href="https://play.google.com/store/apps/details?id=art.buckswood.app" rel="noopener">Get the Android app on Google Play</a></p>
     </div>
     <nav aria-label="Genres">
 ${GENRES.map(g => `      <a href="/genre/${g.slug}">${esc(g.name.replace(/ & Undercover Boss/, ''))}</a>`).join('\n')}
