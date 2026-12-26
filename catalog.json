@@ -1,12 +1,88 @@
 {
  "freeEpisodes": 3,
  "episodeCoins": 30,
- "updated": "2026-12-25",
+ "updated": "2026-12-26",
  "series": [
+  {
+   "id": "the-night-nanny",
+   "title": "The Night Nanny",
+   "rank": 1,
+   "tags": [
+    "Revenge",
+    "Hidden identity",
+    "Family betrayal"
+   ],
+   "hook": "He took her baby. His new girlfriend hired her as the nanny.",
+   "logline": "Leah loses her baby in court because she hears a man whispering through the baby monitor every night. Three weeks later her ex needs a night nanny, and his new girlfriend hires the real mother without knowing it. He had speakers put in every room of the house. Then he starts talking.",
+   "cover": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/d9ca2018-7a96-444e-8f78-dda01be3e504.jpg",
+   "loop": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/8a626bb5-af2e-4b50-b63e-d3300264f6f0.mp4",
+   "episodes": [
+    {
+     "id": "the-night-nanny-1",
+     "n": 1,
+     "title": "His New Girlfriend Hired a Nanny. It Was the Baby's Real Mother.",
+     "length": "2:00",
+     "date": "2026-12-26",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/d9ca2018-7a96-444e-8f78-dda01be3e504.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/df75807b-b4e9-4bed-8769-b15385017d1d.mp4"
+    },
+    {
+     "id": "the-night-nanny-2",
+     "n": 2,
+     "title": "She Showed the Nanny How Her Boyfriend Drove His Ex Crazy. The Nanny WAS the Ex.",
+     "length": "2:00",
+     "date": "2026-12-26",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/bdcecedd-e438-4fae-bf15-c0881972b35b.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/0412c622-ed11-4d14-91fa-b292fcdfe6b4.mp4"
+    },
+    {
+     "id": "the-night-nanny-3",
+     "n": 3,
+     "title": "He Confessed Everything. The Baby Monitor Was On.",
+     "length": "2:00",
+     "date": "2026-12-26",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/1606652b-7a95-45db-927b-d199dc7ed1da.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/bc7f40ff-f433-437b-b890-521a4f493a52.mp4"
+    },
+    {
+     "id": "the-night-nanny-4",
+     "n": 4,
+     "title": "My House",
+     "length": "2:00",
+     "date": "2026-12-26",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/f02868a7-7c7a-46f5-9339-b67cad61934e.jpg",
+     "locked": true
+    },
+    {
+     "id": "the-night-nanny-5",
+     "n": 5,
+     "title": "Three Forms",
+     "length": "2:00",
+     "date": "2026-12-26",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/20dbab4d-6bc3-456e-8be7-218ece297698.jpg",
+     "locked": true
+    },
+    {
+     "id": "the-night-nanny-6",
+     "n": 6,
+     "title": "So Do I",
+     "length": "2:00",
+     "date": "2026-12-26",
+     "isNew": true,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/84aff6b8-6970-4665-a9b0-99d4ee20fb73.jpg",
+     "locked": true
+    }
+   ]
+  },
   {
    "id": "any-objections",
    "title": "Any Objections?",
-   "rank": 1,
+   "rank": 2,
    "tags": [
     "Revenge",
     "Family betrayal",
@@ -82,7 +158,7 @@
   {
    "id": "the-late-mrs-thorpe",
    "title": "The Late Mrs. Thorpe",
-   "rank": 2,
+   "rank": 3,
    "tags": [
     "Revenge",
     "Hidden identity",
@@ -158,7 +234,7 @@
   {
    "id": "married-to-the-valet",
    "title": "Married to the Valet",
-   "rank": 3,
+   "rank": 4,
    "tags": [
     "Hidden billionaire",
     "Forced marriage",
@@ -234,7 +310,7 @@
   {
    "id": "seat-2a",
    "title": "Seat 2A",
-   "rank": 4,
+   "rank": 5,
    "tags": [
     "Christmas",
     "Hidden billionaire",
@@ -310,7 +386,7 @@
   {
    "id": "the-prenup",
    "title": "The Prenup",
-   "rank": 5,
+   "rank": 6,
    "tags": [
     "Revenge",
     "Betrayal",
@@ -386,7 +462,7 @@
   {
    "id": "married-by-midnight",
    "title": "Married by Midnight",
-   "rank": 6,
+   "rank": 7,
    "tags": [
     "Hidden billionaire",
     "Contract marriage",
@@ -462,7 +538,7 @@
   {
    "id": "just-a-cook",
    "title": "Just a Cook",
-   "rank": 7,
+   "rank": 8,
    "tags": [
     "Hidden billionaire",
     "Soldier",
@@ -538,7 +614,7 @@
   {
    "id": "the-engraving",
    "title": "The Engraving",
-   "rank": 8,
+   "rank": 9,
    "tags": [
     "Christmas",
     "Hidden billionaire",
@@ -614,7 +690,7 @@
   {
    "id": "the-santa-suit",
    "title": "The Santa Suit",
-   "rank": 9,
+   "rank": 10,
    "tags": [
     "Christmas",
     "Hidden billionaire",
@@ -690,7 +766,7 @@
   {
    "id": "last-chair",
    "title": "Last Chair",
-   "rank": 10,
+   "rank": 11,
    "tags": [
     "Hidden billionaire",
     "Winter",
@@ -766,7 +842,7 @@
   {
    "id": "the-ladder",
    "title": "The Ladder",
-   "rank": 11,
+   "rank": 12,
    "tags": [
     "Christmas",
     "Hidden billionaire",
@@ -842,7 +918,7 @@
   {
    "id": "the-coat-check",
    "title": "The Coat Check",
-   "rank": 13,
+   "rank": 14,
    "tags": [
     "New Year",
     "Hidden billionaire",
@@ -918,7 +994,7 @@
   {
    "id": "the-emergency-date",
    "title": "The Emergency Date",
-   "rank": 14,
+   "rank": 15,
    "tags": [
     "Hidden billionaire",
     "Romance",
@@ -994,7 +1070,7 @@
   {
    "id": "the-tree-guy",
    "title": "The Tree Guy",
-   "rank": 12,
+   "rank": 13,
    "tags": [
     "Christmas",
     "Hidden billionaire",
@@ -1070,7 +1146,7 @@
   {
    "id": "the-shoe-shine",
    "title": "The Shoe Shine",
-   "rank": 15,
+   "rank": 16,
    "tags": [
     "Hidden billionaire",
     "Cinderella",
@@ -1146,7 +1222,7 @@
   {
    "id": "the-homecoming",
    "title": "The Homecoming",
-   "rank": 16,
+   "rank": 17,
    "tags": [
     "Hidden billionaire",
     "Soldier",
@@ -1222,7 +1298,7 @@
   {
    "id": "the-name-tag",
    "title": "The Name Tag",
-   "rank": 17,
+   "rank": 18,
    "tags": [
     "Undercover boss",
     "Workplace",
@@ -1298,7 +1374,7 @@
   {
    "id": "the-red-dress",
    "title": "The Red Dress",
-   "rank": 18,
+   "rank": 19,
    "tags": [
     "Mafia",
     "Revenge",
@@ -1374,7 +1450,7 @@
   {
    "id": "the-last-signature",
    "title": "The Last Signature",
-   "rank": 19,
+   "rank": 20,
    "tags": [
     "Divorce",
     "Revenge",
@@ -1450,7 +1526,7 @@
   {
    "id": "ask-me-in",
    "title": "Ask Me In",
-   "rank": 20,
+   "rank": 21,
    "tags": [
     "Romance",
     "Supernatural",
@@ -1526,7 +1602,7 @@
   {
    "id": "the-new-cleaner",
    "title": "The New Cleaner",
-   "rank": 21,
+   "rank": 22,
    "tags": [
     "Hidden identity",
     "Revenge",
@@ -1572,7 +1648,7 @@
   {
    "id": "the-anniversary",
    "title": "The Anniversary",
-   "rank": 22,
+   "rank": 23,
    "tags": [
     "Betrayal",
     "Divorce",
@@ -1598,7 +1674,7 @@
   {
    "id": "the-worn-jacket",
    "title": "The Worn Jacket",
-   "rank": 23,
+   "rank": 24,
    "tags": [
     "Hidden millionaire",
     "Respect",
@@ -1624,7 +1700,7 @@
   {
    "id": "written-off",
    "title": "Written Off",
-   "rank": 24,
+   "rank": 25,
    "tags": [
     "Ageism",
     "Hidden investor",
@@ -1650,7 +1726,7 @@
   {
    "id": "sisters-at-the-stove",
    "title": "Sisters at the Stove",
-   "rank": 25,
+   "rank": 26,
    "tags": [
     "Family secrets",
     "Sisters",
@@ -1676,7 +1752,7 @@
   {
    "id": "the-wedding-bill",
    "title": "The Wedding Bill",
-   "rank": 26,
+   "rank": 27,
    "tags": [
     "Family",
     "Wedding",
@@ -1702,7 +1778,7 @@
   {
    "id": "the-night-nurse",
    "title": "The Night Nurse",
-   "rank": 27,
+   "rank": 28,
    "tags": [
     "Hidden identity",
     "Hospital",
@@ -1728,7 +1804,7 @@
   {
    "id": "the-reunion",
    "title": "The Reunion",
-   "rank": 28,
+   "rank": 29,
    "tags": [
     "Hidden identity",
     "Revenge",
