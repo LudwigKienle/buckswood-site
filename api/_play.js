@@ -62,6 +62,35 @@ export async function verifyPlay(purchaseToken) {
   return {active, expires, order};
 }
 
+// A coin pack (one-time product). → {product, order, quantity, test} or {error, status}
+export async function verifyPlayProduct(purchaseToken) {
+  const sa = playAccount();
+  if (!sa) return {error: 'Not available right now.', status: 503};
+  if (!purchaseToken || typeof purchaseToken !== 'string' || purchaseToken.length > 2000) return {error: 'This purchase could not be verified.', status: 400};
+  let p;
+  try {
+    const url = `https://androidpublisher.googleapis.com/androidpublisher/v3/applications/${PACKAGE}/purchases/productsv2/tokens/${encodeURIComponent(purchaseToken)}`;
+    const res = await fetch(url, {headers: {Authorization: 'Bearer ' + await accessToken(sa)}});
+    p = await res.json();
+    if (!res.ok) {
+      console.error('google play product', res.status, p && p.error && p.error.message);
+      return {error: 'This purchase could not be verified.', status: res.status >= 500 ? 502 : 400};
+    }
+  } catch (err) {
+    console.error('google play product', err.message);
+    return {error: 'Google Play is not reachable right now.', status: 502};
+  }
+  const state = p.purchaseStateContext && p.purchaseStateContext.purchaseState;
+  if (state === 'PENDING') return {error: 'This payment is still pending.', status: 409};
+  const item = (p.productLineItem || [])[0];
+  if (!item) return {error: 'Unknown product.', status: 400};
+  const offer = item.productOfferDetails || {};
+  if (state !== 'PURCHASED' || offer.refundableQuantity === 0) return {error: 'This purchase was refunded.', status: 410};
+  // Purchases without an order number (none expected) are named by their token.
+  const order = /^[\w.-]{1,60}$/.test(p.orderId || '') ? p.orderId : crypto.createHash('sha256').update(purchaseToken).digest('hex').slice(0, 40);
+  return {product: item.productId, order, quantity: offer.quantity || 1, test: Boolean(p.testPurchaseContext)};
+}
+
 // A purchase token can be longer than one Stripe metadata value (500 characters).
 export function tokenMetadata(token) {
   const out = {};
