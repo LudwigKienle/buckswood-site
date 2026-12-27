@@ -421,7 +421,9 @@ window.BW = (function(){
       var p=PLANS[which||(member.yearly?plan:'month')]||PLANS.month;
       if(p.id==='year'&&!member.yearly)p=PLANS.month;
       meta('InitiateCheckout',{value:p.value,currency:'EUR',content_ids:['premium-'+p.id+'ly'],content_type:'product',content_name:p.id==='year'?'Buckswood Premium (yearly)':'Buckswood Premium',num_items:1});
-      return post('/api/checkout',msg,'Opening checkout…',btn,{plan:p.id});
+      // On the watch page: which episode led to Premium (counted per series, api/elat-stats.js).
+      var here=/^\/watch(\.html)?$/.test(location.pathname)?(location.hash.slice(1)||new URLSearchParams(location.search).get('ep')||''):'';
+      return post('/api/checkout',msg,'Opening checkout…',btn,{plan:p.id,ep:playlist.some(function(e){return e.id===here})?here:undefined});
     },
     plans:PLANS,
     // Monthly/yearly switch inside a Premium card. el gets the buttons; price shows the
