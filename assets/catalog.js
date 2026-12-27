@@ -371,7 +371,9 @@ window.BW = (function(){
   function announce(){try{document.dispatchEvent(new CustomEvent('bw:member',{detail:member}))}catch(e){}}
   function membership(force){
     if(!pending||force){
-      pending=fetch('/api/me',{credentials:'same-origin',headers:auth()})
+      // BWCalm (assets/consent.js) holds the call back while the page keeps reloading.
+      pending=new Promise(function(go){if(window.BWCalm)BWCalm(go);else go()})
+        .then(function(){return fetch('/api/me',{credentials:'same-origin',headers:auth()})})
         .then(function(r){return r.ok?r.json():{}}).then(keep)
         .catch(function(){return {}})
         .then(function(d){member.premium=!!d.premium;member.checkout=!!d.checkout;member.yearly=!!d.yearly;member.member=!!d.member;member.email=d.email||'';setWallet(d);announce();return member});
