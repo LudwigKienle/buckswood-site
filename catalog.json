@@ -1,12 +1,88 @@
 {
  "freeEpisodes": 3,
  "episodeCoins": 30,
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "series": [
+  {
+   "id": "the-favor",
+   "title": "The Favor",
+   "rank": 1,
+   "tags": [
+    "Revenge",
+    "Family betrayal",
+    "Secret baby"
+   ],
+   "hook": "She carried her best friend's baby. It was her own.",
+   "logline": "Molly is carrying a baby for her best friend Celine, as a favor. Then the ultrasound shows six toes on one foot, and only one family has those: Molly's. Her husband stole her last embryo and asked her to carry it for the other woman. And Celine, who has no idea, has just written a contract that gives the child to its biological mother.",
+   "cover": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/3ab2a41a-74c2-46f6-a062-421353e38640.jpg",
+   "loop": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/affb595a-38e9-4805-b4b4-53683fe84ce5.mp4",
+   "episodes": [
+    {
+     "id": "the-favor-1",
+     "n": 1,
+     "title": "She Carried Her Best Friend's Baby. Then the Ultrasound Showed Six Toes.",
+     "length": "2:00",
+     "date": "2026-12-27",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/3ab2a41a-74c2-46f6-a062-421353e38640.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/e50b5cc0-0ce0-471e-8c34-1bb4cedc857b.mp4"
+    },
+    {
+     "id": "the-favor-2",
+     "n": 2,
+     "title": "\"The Fourth One Was Signed Out. By You.\" She Never Signed.",
+     "length": "2:00",
+     "date": "2026-12-27",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/a56b020b-b9e5-4940-a328-df34635ae2bb.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/74592814-a34f-4f02-9013-c3115ca180a1.mp4"
+    },
+    {
+     "id": "the-favor-3",
+     "n": 3,
+     "title": "She Wrote the Contract Herself. She Didn't Know Whose Baby It Was.",
+     "length": "2:00",
+     "date": "2026-12-27",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/9a703f62-8570-4d9b-84ac-8a4efe579d69.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/968bdb01-b002-48fa-a01f-3406345c386e.mp4"
+    },
+    {
+     "id": "the-favor-4",
+     "n": 4,
+     "title": "First Breath",
+     "length": "2:00",
+     "date": "2026-12-27",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/7be86f75-3828-48a9-8181-bb82ea427c75.jpg",
+     "locked": true
+    },
+    {
+     "id": "the-favor-5",
+     "n": 5,
+     "title": "Leave the Sock On",
+     "length": "2:00",
+     "date": "2026-12-27",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/4b8347bf-872e-4dc3-aa23-da34666af227.jpg",
+     "locked": true
+    },
+    {
+     "id": "the-favor-6",
+     "n": 6,
+     "title": "Nothing",
+     "length": "2:00",
+     "date": "2026-12-27",
+     "isNew": true,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/865f4648-8b3a-41d0-af94-793a05eadd72.jpg",
+     "locked": true
+    }
+   ]
+  },
   {
    "id": "the-night-nanny",
    "title": "The Night Nanny",
-   "rank": 1,
+   "rank": 2,
    "tags": [
     "Revenge",
     "Hidden identity",
@@ -82,7 +158,7 @@
   {
    "id": "any-objections",
    "title": "Any Objections?",
-   "rank": 2,
+   "rank": 3,
    "tags": [
     "Revenge",
     "Family betrayal",
@@ -158,7 +234,7 @@
   {
    "id": "the-late-mrs-thorpe",
    "title": "The Late Mrs. Thorpe",
-   "rank": 3,
+   "rank": 4,
    "tags": [
     "Revenge",
     "Hidden identity",
@@ -234,7 +310,7 @@
   {
    "id": "married-to-the-valet",
    "title": "Married to the Valet",
-   "rank": 4,
+   "rank": 5,
    "tags": [
     "Hidden billionaire",
     "Forced marriage",
@@ -310,7 +386,7 @@
   {
    "id": "seat-2a",
    "title": "Seat 2A",
-   "rank": 5,
+   "rank": 6,
    "tags": [
     "Christmas",
     "Hidden billionaire",
@@ -386,7 +462,7 @@
   {
    "id": "the-prenup",
    "title": "The Prenup",
-   "rank": 6,
+   "rank": 7,
    "tags": [
     "Revenge",
     "Betrayal",
@@ -462,7 +538,7 @@
   {
    "id": "married-by-midnight",
    "title": "Married by Midnight",
-   "rank": 7,
+   "rank": 8,
    "tags": [
     "Hidden billionaire",
     "Contract marriage",
@@ -538,7 +614,7 @@
   {
    "id": "just-a-cook",
    "title": "Just a Cook",
-   "rank": 8,
+   "rank": 9,
    "tags": [
     "Hidden billionaire",
     "Soldier",
@@ -614,7 +690,7 @@
   {
    "id": "the-engraving",
    "title": "The Engraving",
-   "rank": 9,
+   "rank": 10,
    "tags": [
     "Christmas",
     "Hidden billionaire",
@@ -690,7 +766,7 @@
   {
    "id": "the-santa-suit",
    "title": "The Santa Suit",
-   "rank": 10,
+   "rank": 11,
    "tags": [
     "Christmas",
     "Hidden billionaire",
@@ -766,7 +842,7 @@
   {
    "id": "last-chair",
    "title": "Last Chair",
-   "rank": 11,
+   "rank": 12,
    "tags": [
     "Hidden billionaire",
     "Winter",
@@ -842,7 +918,7 @@
   {
    "id": "the-ladder",
    "title": "The Ladder",
-   "rank": 12,
+   "rank": 13,
    "tags": [
     "Christmas",
     "Hidden billionaire",
@@ -918,7 +994,7 @@
   {
    "id": "the-coat-check",
    "title": "The Coat Check",
-   "rank": 14,
+   "rank": 15,
    "tags": [
     "New Year",
     "Hidden billionaire",
@@ -994,7 +1070,7 @@
   {
    "id": "the-emergency-date",
    "title": "The Emergency Date",
-   "rank": 15,
+   "rank": 16,
    "tags": [
     "Hidden billionaire",
     "Romance",
@@ -1070,7 +1146,7 @@
   {
    "id": "the-tree-guy",
    "title": "The Tree Guy",
-   "rank": 13,
+   "rank": 14,
    "tags": [
     "Christmas",
     "Hidden billionaire",
@@ -1146,7 +1222,7 @@
   {
    "id": "the-shoe-shine",
    "title": "The Shoe Shine",
-   "rank": 16,
+   "rank": 17,
    "tags": [
     "Hidden billionaire",
     "Cinderella",
@@ -1222,7 +1298,7 @@
   {
    "id": "the-homecoming",
    "title": "The Homecoming",
-   "rank": 17,
+   "rank": 18,
    "tags": [
     "Hidden billionaire",
     "Soldier",
@@ -1298,7 +1374,7 @@
   {
    "id": "the-name-tag",
    "title": "The Name Tag",
-   "rank": 18,
+   "rank": 19,
    "tags": [
     "Undercover boss",
     "Workplace",
@@ -1374,7 +1450,7 @@
   {
    "id": "the-red-dress",
    "title": "The Red Dress",
-   "rank": 19,
+   "rank": 20,
    "tags": [
     "Mafia",
     "Revenge",
@@ -1450,7 +1526,7 @@
   {
    "id": "the-last-signature",
    "title": "The Last Signature",
-   "rank": 20,
+   "rank": 21,
    "tags": [
     "Divorce",
     "Revenge",
@@ -1526,7 +1602,7 @@
   {
    "id": "ask-me-in",
    "title": "Ask Me In",
-   "rank": 21,
+   "rank": 22,
    "tags": [
     "Romance",
     "Supernatural",
@@ -1602,7 +1678,7 @@
   {
    "id": "the-new-cleaner",
    "title": "The New Cleaner",
-   "rank": 22,
+   "rank": 23,
    "tags": [
     "Hidden identity",
     "Revenge",
@@ -1648,7 +1724,7 @@
   {
    "id": "the-anniversary",
    "title": "The Anniversary",
-   "rank": 23,
+   "rank": 24,
    "tags": [
     "Betrayal",
     "Divorce",
@@ -1674,7 +1750,7 @@
   {
    "id": "the-worn-jacket",
    "title": "The Worn Jacket",
-   "rank": 24,
+   "rank": 25,
    "tags": [
     "Hidden millionaire",
     "Respect",
@@ -1700,7 +1776,7 @@
   {
    "id": "written-off",
    "title": "Written Off",
-   "rank": 25,
+   "rank": 26,
    "tags": [
     "Ageism",
     "Hidden investor",
@@ -1726,7 +1802,7 @@
   {
    "id": "sisters-at-the-stove",
    "title": "Sisters at the Stove",
-   "rank": 26,
+   "rank": 27,
    "tags": [
     "Family secrets",
     "Sisters",
@@ -1752,7 +1828,7 @@
   {
    "id": "the-wedding-bill",
    "title": "The Wedding Bill",
-   "rank": 27,
+   "rank": 28,
    "tags": [
     "Family",
     "Wedding",
@@ -1778,7 +1854,7 @@
   {
    "id": "the-night-nurse",
    "title": "The Night Nurse",
-   "rank": 28,
+   "rank": 29,
    "tags": [
     "Hidden identity",
     "Hospital",
@@ -1804,7 +1880,7 @@
   {
    "id": "the-reunion",
    "title": "The Reunion",
-   "rank": 29,
+   "rank": 30,
    "tags": [
     "Hidden identity",
     "Revenge",
