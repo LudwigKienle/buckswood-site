@@ -21,7 +21,7 @@ window.BW = (function(){
      tags:['Revenge','Betrayal','Cheating'],
      hook:'He kissed his mistress over his wife\'s hospital bed. She was awake.',
      log:'Loretta Quill built a pie company with her own two hands. For seven weeks she has been in a coma, and her husband is planning to sell it all with his mistress, right next to her bed. What he doesn\'t know: she woke up eleven minutes ago. So she keeps her eyes shut and listens. The only ones who know are the daughter-in-law she never liked and an old man everyone thinks is deaf.',
-     loop:'https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/e9da7c2a-e30c-45f7-b170-c6bd85e26fa0.mp4',loopImg:'heard1',cover:'heard1',
+     loop:'https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/e9da7c2a-e30c-45f7-b170-c6bd85e26fa0.mp4',loopImg:'assets/microdramas/heard1.jpg',cover:'heard1',
      eps:[
       {file:'she-heard-everything-1',date:'2026-12-28',poster:'heard1',src:'https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/ac7e0afe-0950-4a47-9cb5-15071e3b4648.mp4',title:'He Kissed Her Over His Wife\'s Bed. She Was Awake.',len:'2:00'},
       {file:'she-heard-everything-2',date:'2026-12-28',poster:'heard2',src:'https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/8630414f-1d24-476d-ad9e-037f15ff9b8b.mp4',title:'He Confessed to His Wife. He Thought She Couldn\'t Hear.',len:'2:00'},
