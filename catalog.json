@@ -1,12 +1,88 @@
 {
  "freeEpisodes": 3,
  "episodeCoins": 30,
- "updated": "2026-12-27",
+ "updated": "2026-12-28",
  "series": [
+  {
+   "id": "private-beach",
+   "title": "Private Beach",
+   "rank": 1,
+   "tags": [
+    "Hidden billionaire",
+    "Romance",
+    "Betrayal"
+   ],
+   "hook": "They threw the beach vendor off the sand. He owns the whole resort.",
+   "logline": "The day lifeguard Tess expects a proposal, her boyfriend shows up with her sister and takes her job. The only one on her side is the beach vendor security just threw in the sand. She gives him her couch and brings him to the White Party as her date. Nobody knows he owns the hotel, the pier and every inch of the beach.",
+   "cover": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/21b73708-31be-42ac-aa41-d821db07adab.jpg",
+   "loop": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/3aea71a0-148d-44c9-974f-8d0b2131d5db.mp4",
+   "episodes": [
+    {
+     "id": "private-beach-1",
+     "n": 1,
+     "title": "They Threw Him Off the Beach. He Owns It.",
+     "length": "2:00",
+     "date": "2026-12-28",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/21b73708-31be-42ac-aa41-d821db07adab.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/f278a978-b9f8-43af-8119-e2ddddc820ca.mp4"
+    },
+    {
+     "id": "private-beach-2",
+     "n": 2,
+     "title": "She Let a Homeless Beach Vendor Sleep on Her Couch. Then He Shaved.",
+     "length": "2:00",
+     "date": "2026-12-28",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/7e759710-b8fe-449f-b77f-2794edbb4581.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/a7ff6066-f4ec-490e-a21e-a8d0b0f25c8e.mp4"
+    },
+    {
+     "id": "private-beach-3",
+     "n": 3,
+     "title": "Everyone Wore White. She Wore Red.",
+     "length": "2:00",
+     "date": "2026-12-28",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/d4620d60-5216-4819-a48b-5b13a7dfd007.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/cdebde6c-ec46-434b-9456-f0998ff0ceb9.mp4"
+    },
+    {
+     "id": "private-beach-4",
+     "n": 4,
+     "title": "She Saved the Sister Who Betrayed Her. They Blamed Her for It.",
+     "length": "2:00",
+     "date": "2026-12-28",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/6ed99980-5375-406c-8c0e-8f7d6b78aade.jpg",
+     "locked": true
+    },
+    {
+     "id": "private-beach-5",
+     "n": 5,
+     "title": "\"Get This Bum Off My Beach!\" The Bum Signs His Paycheck.",
+     "length": "2:00",
+     "date": "2026-12-28",
+     "isNew": false,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/998e5835-3378-4d57-80c3-017c46e364cd.jpg",
+     "locked": true
+    },
+    {
+     "id": "private-beach-6",
+     "n": 6,
+     "title": "She Gave Back the Billionaire. He Gave Back the Beach.",
+     "length": "2:00",
+     "date": "2026-12-28",
+     "isNew": true,
+     "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/d5b2b35a-4d07-453f-bd2f-cf5fe8ca3345.jpg",
+     "locked": true
+    }
+   ]
+  },
   {
    "id": "he-sees-everything",
    "title": "He Sees Everything",
-   "rank": 1,
+   "rank": 2,
    "tags": [
     "Revenge",
     "Betrayal",
@@ -82,7 +158,7 @@
   {
    "id": "the-favor",
    "title": "The Favor",
-   "rank": 2,
+   "rank": 3,
    "tags": [
     "Revenge",
     "Family betrayal",
@@ -158,7 +234,7 @@
   {
    "id": "the-night-nanny",
    "title": "The Night Nanny",
-   "rank": 3,
+   "rank": 4,
    "tags": [
     "Revenge",
     "Hidden identity",
@@ -234,7 +310,7 @@
   {
    "id": "any-objections",
    "title": "Any Objections?",
-   "rank": 4,
+   "rank": 5,
    "tags": [
     "Revenge",
     "Family betrayal",
@@ -310,7 +386,7 @@
   {
    "id": "the-late-mrs-thorpe",
    "title": "The Late Mrs. Thorpe",
-   "rank": 5,
+   "rank": 6,
    "tags": [
     "Revenge",
     "Hidden identity",
@@ -386,7 +462,7 @@
   {
    "id": "married-to-the-valet",
    "title": "Married to the Valet",
-   "rank": 6,
+   "rank": 7,
    "tags": [
     "Hidden billionaire",
     "Forced marriage",
@@ -462,7 +538,7 @@
   {
    "id": "seat-2a",
    "title": "Seat 2A",
-   "rank": 7,
+   "rank": 8,
    "tags": [
     "Christmas",
     "Hidden billionaire",
@@ -538,7 +614,7 @@
   {
    "id": "the-prenup",
    "title": "The Prenup",
-   "rank": 8,
+   "rank": 9,
    "tags": [
     "Revenge",
     "Betrayal",
@@ -614,7 +690,7 @@
   {
    "id": "married-by-midnight",
    "title": "Married by Midnight",
-   "rank": 9,
+   "rank": 10,
    "tags": [
     "Hidden billionaire",
     "Contract marriage",
@@ -690,7 +766,7 @@
   {
    "id": "just-a-cook",
    "title": "Just a Cook",
-   "rank": 10,
+   "rank": 11,
    "tags": [
     "Hidden billionaire",
     "Soldier",
@@ -766,7 +842,7 @@
   {
    "id": "the-engraving",
    "title": "The Engraving",
-   "rank": 11,
+   "rank": 12,
    "tags": [
     "Christmas",
     "Hidden billionaire",
@@ -842,7 +918,7 @@
   {
    "id": "the-santa-suit",
    "title": "The Santa Suit",
-   "rank": 12,
+   "rank": 13,
    "tags": [
     "Christmas",
     "Hidden billionaire",
@@ -918,7 +994,7 @@
   {
    "id": "last-chair",
    "title": "Last Chair",
-   "rank": 13,
+   "rank": 14,
    "tags": [
     "Hidden billionaire",
     "Winter",
@@ -994,7 +1070,7 @@
   {
    "id": "the-ladder",
    "title": "The Ladder",
-   "rank": 14,
+   "rank": 15,
    "tags": [
     "Christmas",
     "Hidden billionaire",
@@ -1070,7 +1146,7 @@
   {
    "id": "the-coat-check",
    "title": "The Coat Check",
-   "rank": 16,
+   "rank": 17,
    "tags": [
     "New Year",
     "Hidden billionaire",
@@ -1146,7 +1222,7 @@
   {
    "id": "the-emergency-date",
    "title": "The Emergency Date",
-   "rank": 17,
+   "rank": 18,
    "tags": [
     "Hidden billionaire",
     "Romance",
@@ -1222,7 +1298,7 @@
   {
    "id": "the-tree-guy",
    "title": "The Tree Guy",
-   "rank": 15,
+   "rank": 16,
    "tags": [
     "Christmas",
     "Hidden billionaire",
@@ -1298,7 +1374,7 @@
   {
    "id": "the-shoe-shine",
    "title": "The Shoe Shine",
-   "rank": 18,
+   "rank": 19,
    "tags": [
     "Hidden billionaire",
     "Cinderella",
@@ -1374,7 +1450,7 @@
   {
    "id": "the-homecoming",
    "title": "The Homecoming",
-   "rank": 19,
+   "rank": 20,
    "tags": [
     "Hidden billionaire",
     "Soldier",
@@ -1450,7 +1526,7 @@
   {
    "id": "the-name-tag",
    "title": "The Name Tag",
-   "rank": 20,
+   "rank": 21,
    "tags": [
     "Undercover boss",
     "Workplace",
@@ -1526,7 +1602,7 @@
   {
    "id": "the-red-dress",
    "title": "The Red Dress",
-   "rank": 21,
+   "rank": 22,
    "tags": [
     "Mafia",
     "Revenge",
@@ -1602,7 +1678,7 @@
   {
    "id": "the-last-signature",
    "title": "The Last Signature",
-   "rank": 22,
+   "rank": 23,
    "tags": [
     "Divorce",
     "Revenge",
@@ -1678,7 +1754,7 @@
   {
    "id": "ask-me-in",
    "title": "Ask Me In",
-   "rank": 23,
+   "rank": 24,
    "tags": [
     "Romance",
     "Supernatural",
@@ -1754,7 +1830,7 @@
   {
    "id": "the-new-cleaner",
    "title": "The New Cleaner",
-   "rank": 24,
+   "rank": 25,
    "tags": [
     "Hidden identity",
     "Revenge",
@@ -1800,7 +1876,7 @@
   {
    "id": "the-anniversary",
    "title": "The Anniversary",
-   "rank": 25,
+   "rank": 26,
    "tags": [
     "Betrayal",
     "Divorce",
@@ -1826,7 +1902,7 @@
   {
    "id": "the-worn-jacket",
    "title": "The Worn Jacket",
-   "rank": 26,
+   "rank": 27,
    "tags": [
     "Hidden millionaire",
     "Respect",
@@ -1852,7 +1928,7 @@
   {
    "id": "written-off",
    "title": "Written Off",
-   "rank": 27,
+   "rank": 28,
    "tags": [
     "Ageism",
     "Hidden investor",
@@ -1878,7 +1954,7 @@
   {
    "id": "sisters-at-the-stove",
    "title": "Sisters at the Stove",
-   "rank": 28,
+   "rank": 29,
    "tags": [
     "Family secrets",
     "Sisters",
@@ -1904,7 +1980,7 @@
   {
    "id": "the-wedding-bill",
    "title": "The Wedding Bill",
-   "rank": 29,
+   "rank": 30,
    "tags": [
     "Family",
     "Wedding",
@@ -1930,7 +2006,7 @@
   {
    "id": "the-night-nurse",
    "title": "The Night Nurse",
-   "rank": 30,
+   "rank": 31,
    "tags": [
     "Hidden identity",
     "Hospital",
@@ -1956,7 +2032,7 @@
   {
    "id": "the-reunion",
    "title": "The Reunion",
-   "rank": 31,
+   "rank": 32,
    "tags": [
     "Hidden identity",
     "Revenge",
