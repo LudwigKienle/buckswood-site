@@ -4,9 +4,85 @@
  "updated": "2026-12-28",
  "series": [
   {
+   "id": "she-heard-everything",
+   "title": "She Heard Everything",
+   "rank": 1,
+   "tags": [
+    "Revenge",
+    "Betrayal",
+    "Cheating"
+   ],
+   "hook": "He kissed his mistress over his wife's hospital bed. She was awake.",
+   "logline": "Loretta Quill built a pie company with her own two hands. For seven weeks she has been in a coma, and her husband is planning to sell it all with his mistress, right next to her bed. What he doesn't know: she woke up eleven minutes ago. So she keeps her eyes shut and listens. The only ones who know are the daughter-in-law she never liked and an old man everyone thinks is deaf.",
+   "cover": "/assets/microdramas/heard1.jpg",
+   "loop": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/e9da7c2a-e30c-45f7-b170-c6bd85e26fa0.mp4",
+   "episodes": [
+    {
+     "id": "she-heard-everything-1",
+     "n": 1,
+     "title": "He Kissed Her Over His Wife's Bed. She Was Awake.",
+     "length": "2:00",
+     "date": "2026-12-28",
+     "isNew": false,
+     "poster": "/assets/microdramas/heard1.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/ac7e0afe-0950-4a47-9cb5-15071e3b4648.mp4"
+    },
+    {
+     "id": "she-heard-everything-2",
+     "n": 2,
+     "title": "He Confessed to His Wife. He Thought She Couldn't Hear.",
+     "length": "2:00",
+     "date": "2026-12-28",
+     "isNew": false,
+     "poster": "/assets/microdramas/heard2.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/8630414f-1d24-476d-ad9e-037f15ff9b8b.mp4"
+    },
+    {
+     "id": "she-heard-everything-3",
+     "n": 3,
+     "title": "He Held Her Hand for the Judge. She Squeezed Back.",
+     "length": "2:00",
+     "date": "2026-12-28",
+     "isNew": false,
+     "poster": "/assets/microdramas/heard3.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/afa7ee8a-abcd-436b-8e5f-b50bebf927ce.mp4"
+    },
+    {
+     "id": "she-heard-everything-4",
+     "n": 4,
+     "title": "He Came for Her at Midnight. Someone Else Was in the Bed.",
+     "length": "2:00",
+     "date": "2026-12-28",
+     "isNew": false,
+     "poster": "/assets/microdramas/heard4.jpg",
+     "locked": true
+    },
+    {
+     "id": "she-heard-everything-5",
+     "n": 5,
+     "title": "He Said It to a Woman in a Coma. Now She's Saying It Back.",
+     "length": "2:00",
+     "date": "2026-12-28",
+     "isNew": false,
+     "poster": "/assets/microdramas/heard5.jpg",
+     "locked": true
+    },
+    {
+     "id": "she-heard-everything-6",
+     "n": 6,
+     "title": "He Couldn't Wait Three Hours. It Cost Him Everything.",
+     "length": "2:00",
+     "date": "2026-12-28",
+     "isNew": true,
+     "poster": "/assets/microdramas/heard6.jpg",
+     "locked": true
+    }
+   ]
+  },
+  {
    "id": "private-beach",
    "title": "Private Beach",
-   "rank": 1,
+   "rank": 2,
    "tags": [
     "Hidden billionaire",
     "Romance",
@@ -82,7 +158,7 @@
   {
    "id": "he-sees-everything",
    "title": "He Sees Everything",
-   "rank": 2,
+   "rank": 3,
    "tags": [
     "Revenge",
     "Betrayal",
@@ -158,7 +234,7 @@
   {
    "id": "the-favor",
    "title": "The Favor",
-   "rank": 3,
+   "rank": 4,
    "tags": [
     "Revenge",
     "Family betrayal",
@@ -234,7 +310,7 @@
   {
    "id": "the-night-nanny",
    "title": "The Night Nanny",
-   "rank": 4,
+   "rank": 5,
    "tags": [
     "Revenge",
     "Hidden identity",
@@ -310,7 +386,7 @@
   {
    "id": "any-objections",
    "title": "Any Objections?",
-   "rank": 5,
+   "rank": 6,
    "tags": [
     "Revenge",
     "Family betrayal",
@@ -386,7 +462,7 @@
   {
    "id": "the-late-mrs-thorpe",
    "title": "The Late Mrs. Thorpe",
-   "rank": 6,
+   "rank": 7,
    "tags": [
     "Revenge",
     "Hidden identity",
@@ -462,7 +538,7 @@
   {
    "id": "married-to-the-valet",
    "title": "Married to the Valet",
-   "rank": 7,
+   "rank": 8,
    "tags": [
     "Hidden billionaire",
     "Forced marriage",
@@ -538,7 +614,7 @@
   {
    "id": "seat-2a",
    "title": "Seat 2A",
-   "rank": 8,
+   "rank": 9,
    "tags": [
     "Christmas",
     "Hidden billionaire",
@@ -614,7 +690,7 @@
   {
    "id": "the-prenup",
    "title": "The Prenup",
-   "rank": 9,
+   "rank": 10,
    "tags": [
     "Revenge",
     "Betrayal",
@@ -690,7 +766,7 @@
   {
    "id": "married-by-midnight",
    "title": "Married by Midnight",
-   "rank": 10,
+   "rank": 11,
    "tags": [
     "Hidden billionaire",
     "Contract marriage",
@@ -766,7 +842,7 @@
   {
    "id": "just-a-cook",
    "title": "Just a Cook",
-   "rank": 11,
+   "rank": 12,
    "tags": [
     "Hidden billionaire",
     "Soldier",
@@ -842,7 +918,7 @@
   {
    "id": "the-engraving",
    "title": "The Engraving",
-   "rank": 12,
+   "rank": 13,
    "tags": [
     "Christmas",
     "Hidden billionaire",
@@ -918,7 +994,7 @@
   {
    "id": "the-santa-suit",
    "title": "The Santa Suit",
-   "rank": 13,
+   "rank": 14,
    "tags": [
     "Christmas",
     "Hidden billionaire",
@@ -994,7 +1070,7 @@
   {
    "id": "last-chair",
    "title": "Last Chair",
-   "rank": 14,
+   "rank": 15,
    "tags": [
     "Hidden billionaire",
     "Winter",
@@ -1070,7 +1146,7 @@
   {
    "id": "the-ladder",
    "title": "The Ladder",
-   "rank": 15,
+   "rank": 16,
    "tags": [
     "Christmas",
     "Hidden billionaire",
@@ -1146,7 +1222,7 @@
   {
    "id": "the-coat-check",
    "title": "The Coat Check",
-   "rank": 17,
+   "rank": 18,
    "tags": [
     "New Year",
     "Hidden billionaire",
@@ -1222,7 +1298,7 @@
   {
    "id": "the-emergency-date",
    "title": "The Emergency Date",
-   "rank": 18,
+   "rank": 19,
    "tags": [
     "Hidden billionaire",
     "Romance",
@@ -1298,7 +1374,7 @@
   {
    "id": "the-tree-guy",
    "title": "The Tree Guy",
-   "rank": 16,
+   "rank": 17,
    "tags": [
     "Christmas",
     "Hidden billionaire",
@@ -1374,7 +1450,7 @@
   {
    "id": "the-shoe-shine",
    "title": "The Shoe Shine",
-   "rank": 19,
+   "rank": 20,
    "tags": [
     "Hidden billionaire",
     "Cinderella",
@@ -1450,7 +1526,7 @@
   {
    "id": "the-homecoming",
    "title": "The Homecoming",
-   "rank": 20,
+   "rank": 21,
    "tags": [
     "Hidden billionaire",
     "Soldier",
@@ -1526,7 +1602,7 @@
   {
    "id": "the-name-tag",
    "title": "The Name Tag",
-   "rank": 21,
+   "rank": 22,
    "tags": [
     "Undercover boss",
     "Workplace",
@@ -1602,7 +1678,7 @@
   {
    "id": "the-red-dress",
    "title": "The Red Dress",
-   "rank": 22,
+   "rank": 23,
    "tags": [
     "Mafia",
     "Revenge",
@@ -1678,7 +1754,7 @@
   {
    "id": "the-last-signature",
    "title": "The Last Signature",
-   "rank": 23,
+   "rank": 24,
    "tags": [
     "Divorce",
     "Revenge",
@@ -1754,7 +1830,7 @@
   {
    "id": "ask-me-in",
    "title": "Ask Me In",
-   "rank": 24,
+   "rank": 25,
    "tags": [
     "Romance",
     "Supernatural",
@@ -1830,7 +1906,7 @@
   {
    "id": "the-new-cleaner",
    "title": "The New Cleaner",
-   "rank": 25,
+   "rank": 26,
    "tags": [
     "Hidden identity",
     "Revenge",
@@ -1876,7 +1952,7 @@
   {
    "id": "the-anniversary",
    "title": "The Anniversary",
-   "rank": 26,
+   "rank": 27,
    "tags": [
     "Betrayal",
     "Divorce",
@@ -1902,7 +1978,7 @@
   {
    "id": "the-worn-jacket",
    "title": "The Worn Jacket",
-   "rank": 27,
+   "rank": 28,
    "tags": [
     "Hidden millionaire",
     "Respect",
@@ -1928,7 +2004,7 @@
   {
    "id": "written-off",
    "title": "Written Off",
-   "rank": 28,
+   "rank": 29,
    "tags": [
     "Ageism",
     "Hidden investor",
@@ -1954,7 +2030,7 @@
   {
    "id": "sisters-at-the-stove",
    "title": "Sisters at the Stove",
-   "rank": 29,
+   "rank": 30,
    "tags": [
     "Family secrets",
     "Sisters",
@@ -1980,7 +2056,7 @@
   {
    "id": "the-wedding-bill",
    "title": "The Wedding Bill",
-   "rank": 30,
+   "rank": 31,
    "tags": [
     "Family",
     "Wedding",
@@ -2006,7 +2082,7 @@
   {
    "id": "the-night-nurse",
    "title": "The Night Nurse",
-   "rank": 31,
+   "rank": 32,
    "tags": [
     "Hidden identity",
     "Hospital",
@@ -2032,7 +2108,7 @@
   {
    "id": "the-reunion",
    "title": "The Reunion",
-   "rank": 32,
+   "rank": 33,
    "tags": [
     "Hidden identity",
     "Revenge",
