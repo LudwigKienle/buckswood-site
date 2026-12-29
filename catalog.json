@@ -1,12 +1,88 @@
 {
  "freeEpisodes": 3,
  "episodeCoins": 30,
- "updated": "2026-12-28",
+ "updated": "2026-12-29",
  "series": [
+  {
+   "id": "five-steps",
+   "title": "Five Steps",
+   "rank": 1,
+   "tags": [
+    "Hidden billionaire",
+    "Soldier",
+    "Family betrayal"
+   ],
+   "hook": "He came home in a wheelchair. She didn't come down the steps.",
+   "logline": "Sergeant Beau Brannon comes home after eight months in the hospital. Five steps lead up to his front door, and there is no ramp. At the top stands his fiancée, wearing his brother's ring. All he has left is a jar of dirt from the desert his grandfather left him. What nobody knows: that desert is worth twelve billion dollars. And at night, he is learning to stand.",
+   "cover": "/assets/microdramas/steps1.jpg",
+   "loop": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/e2daadd1-e19f-49ac-b0ac-4a00c74501ae.mp4",
+   "episodes": [
+    {
+     "id": "five-steps-1",
+     "n": 1,
+     "title": "He Came Home in a Wheelchair. She Didn't Come Down the Steps.",
+     "length": "2:00",
+     "date": "2026-12-29",
+     "isNew": false,
+     "poster": "/assets/microdramas/steps1.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/e0b4b7c0-620d-430d-88c0-c5e64655a2d0.mp4"
+    },
+    {
+     "id": "five-steps-2",
+     "n": 2,
+     "title": "They Invited Him to the Wedding. For the Photos.",
+     "length": "2:00",
+     "date": "2026-12-29",
+     "isNew": false,
+     "poster": "/assets/microdramas/steps2.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/52cd3d82-a4ee-4a03-8022-4c0d3824480e.mp4"
+    },
+    {
+     "id": "five-steps-3",
+     "n": 3,
+     "title": "\"Please Rise.\" Everyone Did. Except the Groom's Brother.",
+     "length": "2:00",
+     "date": "2026-12-29",
+     "isNew": false,
+     "poster": "/assets/microdramas/steps3.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/dff2b887-323d-4566-a56d-49a9f4ed8122.mp4"
+    },
+    {
+     "id": "five-steps-4",
+     "n": 4,
+     "title": "He Stood Up at His Brother's Wedding.",
+     "length": "2:00",
+     "date": "2026-12-29",
+     "isNew": false,
+     "poster": "/assets/microdramas/steps4.jpg",
+     "locked": true
+    },
+    {
+     "id": "five-steps-5",
+     "n": 5,
+     "title": "The Whole Country Called Him a Liar.",
+     "length": "2:00",
+     "date": "2026-12-29",
+     "isNew": false,
+     "poster": "/assets/microdramas/steps5.jpg",
+     "locked": true
+    },
+    {
+     "id": "five-steps-6",
+     "n": 6,
+     "title": "They Never Opened His Letters. So He Read One Out Loud.",
+     "length": "2:00",
+     "date": "2026-12-29",
+     "isNew": true,
+     "poster": "/assets/microdramas/steps6.jpg",
+     "locked": true
+    }
+   ]
+  },
   {
    "id": "she-heard-everything",
    "title": "She Heard Everything",
-   "rank": 1,
+   "rank": 2,
    "tags": [
     "Revenge",
     "Betrayal",
@@ -82,7 +158,7 @@
   {
    "id": "private-beach",
    "title": "Private Beach",
-   "rank": 2,
+   "rank": 3,
    "tags": [
     "Hidden billionaire",
     "Romance",
@@ -158,7 +234,7 @@
   {
    "id": "he-sees-everything",
    "title": "He Sees Everything",
-   "rank": 3,
+   "rank": 4,
    "tags": [
     "Revenge",
     "Betrayal",
@@ -234,7 +310,7 @@
   {
    "id": "the-favor",
    "title": "The Favor",
-   "rank": 4,
+   "rank": 5,
    "tags": [
     "Revenge",
     "Family betrayal",
@@ -310,7 +386,7 @@
   {
    "id": "the-night-nanny",
    "title": "The Night Nanny",
-   "rank": 5,
+   "rank": 6,
    "tags": [
     "Revenge",
     "Hidden identity",
@@ -386,7 +462,7 @@
   {
    "id": "any-objections",
    "title": "Any Objections?",
-   "rank": 6,
+   "rank": 7,
    "tags": [
     "Revenge",
     "Family betrayal",
@@ -462,7 +538,7 @@
   {
    "id": "the-late-mrs-thorpe",
    "title": "The Late Mrs. Thorpe",
-   "rank": 7,
+   "rank": 8,
    "tags": [
     "Revenge",
     "Hidden identity",
@@ -538,7 +614,7 @@
   {
    "id": "married-to-the-valet",
    "title": "Married to the Valet",
-   "rank": 8,
+   "rank": 9,
    "tags": [
     "Hidden billionaire",
     "Forced marriage",
@@ -614,7 +690,7 @@
   {
    "id": "seat-2a",
    "title": "Seat 2A",
-   "rank": 9,
+   "rank": 10,
    "tags": [
     "Christmas",
     "Hidden billionaire",
@@ -690,7 +766,7 @@
   {
    "id": "the-prenup",
    "title": "The Prenup",
-   "rank": 10,
+   "rank": 11,
    "tags": [
     "Revenge",
     "Betrayal",
@@ -766,7 +842,7 @@
   {
    "id": "married-by-midnight",
    "title": "Married by Midnight",
-   "rank": 11,
+   "rank": 12,
    "tags": [
     "Hidden billionaire",
     "Contract marriage",
@@ -842,7 +918,7 @@
   {
    "id": "just-a-cook",
    "title": "Just a Cook",
-   "rank": 12,
+   "rank": 13,
    "tags": [
     "Hidden billionaire",
     "Soldier",
@@ -918,7 +994,7 @@
   {
    "id": "the-engraving",
    "title": "The Engraving",
-   "rank": 13,
+   "rank": 14,
    "tags": [
     "Christmas",
     "Hidden billionaire",
@@ -994,7 +1070,7 @@
   {
    "id": "the-santa-suit",
    "title": "The Santa Suit",
-   "rank": 14,
+   "rank": 15,
    "tags": [
     "Christmas",
     "Hidden billionaire",
@@ -1070,7 +1146,7 @@
   {
    "id": "last-chair",
    "title": "Last Chair",
-   "rank": 15,
+   "rank": 16,
    "tags": [
     "Hidden billionaire",
     "Winter",
@@ -1146,7 +1222,7 @@
   {
    "id": "the-ladder",
    "title": "The Ladder",
-   "rank": 16,
+   "rank": 17,
    "tags": [
     "Christmas",
     "Hidden billionaire",
@@ -1222,7 +1298,7 @@
   {
    "id": "the-coat-check",
    "title": "The Coat Check",
-   "rank": 18,
+   "rank": 19,
    "tags": [
     "New Year",
     "Hidden billionaire",
@@ -1298,7 +1374,7 @@
   {
    "id": "the-emergency-date",
    "title": "The Emergency Date",
-   "rank": 19,
+   "rank": 20,
    "tags": [
     "Hidden billionaire",
     "Romance",
@@ -1374,7 +1450,7 @@
   {
    "id": "the-tree-guy",
    "title": "The Tree Guy",
-   "rank": 17,
+   "rank": 18,
    "tags": [
     "Christmas",
     "Hidden billionaire",
@@ -1450,7 +1526,7 @@
   {
    "id": "the-shoe-shine",
    "title": "The Shoe Shine",
-   "rank": 20,
+   "rank": 21,
    "tags": [
     "Hidden billionaire",
     "Cinderella",
@@ -1526,7 +1602,7 @@
   {
    "id": "the-homecoming",
    "title": "The Homecoming",
-   "rank": 21,
+   "rank": 22,
    "tags": [
     "Hidden billionaire",
     "Soldier",
@@ -1602,7 +1678,7 @@
   {
    "id": "the-name-tag",
    "title": "The Name Tag",
-   "rank": 22,
+   "rank": 23,
    "tags": [
     "Undercover boss",
     "Workplace",
@@ -1678,7 +1754,7 @@
   {
    "id": "the-red-dress",
    "title": "The Red Dress",
-   "rank": 23,
+   "rank": 24,
    "tags": [
     "Mafia",
     "Revenge",
@@ -1754,7 +1830,7 @@
   {
    "id": "the-last-signature",
    "title": "The Last Signature",
-   "rank": 24,
+   "rank": 25,
    "tags": [
     "Divorce",
     "Revenge",
@@ -1830,7 +1906,7 @@
   {
    "id": "ask-me-in",
    "title": "Ask Me In",
-   "rank": 25,
+   "rank": 26,
    "tags": [
     "Romance",
     "Supernatural",
@@ -1906,7 +1982,7 @@
   {
    "id": "the-new-cleaner",
    "title": "The New Cleaner",
-   "rank": 26,
+   "rank": 27,
    "tags": [
     "Hidden identity",
     "Revenge",
@@ -1952,7 +2028,7 @@
   {
    "id": "the-anniversary",
    "title": "The Anniversary",
-   "rank": 27,
+   "rank": 28,
    "tags": [
     "Betrayal",
     "Divorce",
@@ -1978,7 +2054,7 @@
   {
    "id": "the-worn-jacket",
    "title": "The Worn Jacket",
-   "rank": 28,
+   "rank": 29,
    "tags": [
     "Hidden millionaire",
     "Respect",
@@ -2004,7 +2080,7 @@
   {
    "id": "written-off",
    "title": "Written Off",
-   "rank": 29,
+   "rank": 30,
    "tags": [
     "Ageism",
     "Hidden investor",
@@ -2030,7 +2106,7 @@
   {
    "id": "sisters-at-the-stove",
    "title": "Sisters at the Stove",
-   "rank": 30,
+   "rank": 31,
    "tags": [
     "Family secrets",
     "Sisters",
@@ -2056,7 +2132,7 @@
   {
    "id": "the-wedding-bill",
    "title": "The Wedding Bill",
-   "rank": 31,
+   "rank": 32,
    "tags": [
     "Family",
     "Wedding",
@@ -2082,7 +2158,7 @@
   {
    "id": "the-night-nurse",
    "title": "The Night Nurse",
-   "rank": 32,
+   "rank": 33,
    "tags": [
     "Hidden identity",
     "Hospital",
@@ -2108,7 +2184,7 @@
   {
    "id": "the-reunion",
    "title": "The Reunion",
-   "rank": 33,
+   "rank": 34,
    "tags": [
     "Hidden identity",
     "Revenge",
