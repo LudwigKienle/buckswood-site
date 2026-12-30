@@ -26,15 +26,19 @@ async function claim(ref, info) {
     }), first: true};
   } catch (err) {
     if (err.status !== 400) throw err;
-    // Taken: this purchase was sent before. Anything else fails again here and is reported.
-    return {entry: await stripe('GET', '/products/' + ref), first: false};
+    // Taken: this purchase was sent before. No such entry: Stripe refused for another reason,
+    // and that reason is the one worth reporting.
+    const entry = await stripe('GET', '/products/' + ref).catch(e => { throw e.status === 404 ? err : e; });
+    return {entry, first: false};
   }
 }
 
 // ref: 'ap_<Apple transaction>' or 'gp_<Google order>'. customer: the asking wallet or null.
 // → {wallet, added, guest} or {busy: true}. guest: the wallet has no email yet.
 export async function creditAppPurchase({ref, coins, product, test, customer}) {
-  let {entry, first} = await claim(ref, {coins, product, test: test ? '1' : '0', wallet: customer || ''});
+  // Google's order numbers have a dot (GPA.1234-…), Stripe ids take only letters, digits, - and _.
+  ref = ref.replace(/[^\w-]/g, '-');
+  let {entry, first} = await claim(ref, {coins, product, test: test ? '1' : '0', wallet: customer || undefined});
   const md = entry.metadata || {};
   if (!first && md.done) {
     const w = await readWallet(md.wallet);
