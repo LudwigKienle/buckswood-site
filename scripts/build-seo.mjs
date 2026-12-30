@@ -39,7 +39,8 @@ const FOOTER = `<footer class="site">
 ${GENRES.map(g => `      <a href="/genre/${g.slug}">${esc(g.name.replace(/ & Undercover Boss/, ''))}</a>`).join('\n')}
     </nav>
     <nav aria-label="Footer">
-      <a href="/about">About &amp; partners</a>
+      <a href="/about">About</a>
+      <a href="/brands">For brands</a>
       <a href="https://www.youtube.com/@Buckswood-Studios">YouTube</a>
       <a href="https://www.instagram.com/buckswoodstudios/">Instagram</a>
       <a href="/agb">AGB</a>
@@ -363,6 +364,7 @@ const urls = [
   ...series.map(s => ({loc: `/series/${s.id}`, lastmod: s.eps.map(e => e.date).sort().pop(), priority: '0.9'})),
   ...GENRES.map(g => ({loc: `/genre/${g.slug}`, lastmod: series.filter(s => seriesInGenre(g, s)).flatMap(s => s.eps.map(e => e.date)).sort().pop(), priority: '0.8'})),
   {loc: '/watch', lastmod: latest, priority: '0.7'},
+  {loc: '/brands', priority: '0.7'},
   {loc: '/about', lastmod: latest, priority: '0.5'},
   {loc: '/editor', priority: '0.3'}
 ];

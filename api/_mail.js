@@ -8,11 +8,11 @@ export function mailConfigured() {
   return Boolean(process.env.RESEND_API_KEY);
 }
 
-export async function sendMail({to, subject, text, html, bcc}) {
+export async function sendMail({to, subject, text, html, bcc, replyTo}) {
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: {Authorization: 'Bearer ' + process.env.RESEND_API_KEY, 'Content-Type': 'application/json'},
-    body: JSON.stringify({from: FROM, to: [to], bcc: bcc ? [bcc] : undefined, reply_to: OWNER, subject, text, html})
+    body: JSON.stringify({from: FROM, to: [to], bcc: bcc ? [bcc] : undefined, reply_to: replyTo || OWNER, subject, text, html})
   });
   if (!res.ok) throw new Error('Resend ' + res.status + ': ' + (await res.text()).slice(0, 300));
   return res.json();
