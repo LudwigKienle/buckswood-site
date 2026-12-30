@@ -421,7 +421,7 @@ window.BW = (function(){
   var SESSION='bw-session';
   if(typeof location!=='undefined'&&/^#s=/.test(location.hash)){write(SESSION,decodeURIComponent(location.hash.slice(3)));try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
   function auth(h){var t=read(SESSION);h=h||{};if(t)h.Authorization='Bearer '+t;return h}
-  function keep(d){if(d&&typeof d.token==='string')write(SESSION,d.token);return d}
+  function keep(d){if(d&&typeof d.token==='string')write(SESSION,d.token);else if(d&&d.gone)write(SESSION,null);return d}
 
   // Premium and coins come from the server (/api/me checks Stripe).
   var pickers=[];function redraw(){pickers.forEach(function(f){f()})}

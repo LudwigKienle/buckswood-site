@@ -5,6 +5,7 @@
 // The app finishes (iOS) or consumes (Android) the purchase only after this answered ok, and
 // sends unfinished ones again on every start, so a lost connection never costs coins.
 import {configured, readSession, sessionToken, json, fail} from './_lib.js';
+import {readWallet} from './_wallet.js';
 import {COIN_PRODUCTS, creditAppPurchase} from './_appcoins.js';
 import {verifyAppleJws, BUNDLE_ID} from './apple.js';
 import {verifyPlayProduct} from './_play.js';
@@ -39,11 +40,13 @@ export async function POST(request) {
     // final: sending it again will not help, the app may finish the purchase.
     if (p.error) return json({error: p.error, final: p.status === 410}, p.status);
     const session = readSession(request);
-    const r = await creditAppPurchase({...p, customer: session && session.c ? session.c : null});
+    let customer = session && session.c ? session.c : null;
+    if (customer && (await readWallet(customer)).deleted) customer = null; // deleted account: a new wallet
+    const r = await creditAppPurchase({...p, customer});
     if (r.busy) return json({error: 'This purchase is being processed. Your coins show up in a moment.'}, 409);
     // The token of a wallet without an email goes to whoever holds the purchase. A wallet
     // with an email is opened only by its own session or the emailed code.
-    const token = r.guest && !(session && session.c) ? {token: sessionToken({c: r.wallet.id, ok: false, at: 0})} : {};
+    const token = r.guest && !customer ? {token: sessionToken({c: r.wallet.id, ok: false, at: 0})} : {};
     return json({ok: true, added: r.added, ...token});
   } catch (err) {
     return fail(err);

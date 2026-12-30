@@ -124,6 +124,10 @@ export function verifyLink(token) { return verifyWith(linkKey(), token); }
 function ticketKey() { return process.env.SESSION_SECRET + ':ad-ticket'; }
 export function signTicket(data) { return signWith(ticketKey(), data); }
 export function verifyTicket(token) { return verifyWith(ticketKey(), token); }
+// Confirmation links for deleting an account (api/delete-account.js), again with their own key.
+function deleteKey() { return process.env.SESSION_SECRET + ':delete-account'; }
+export function signDelete(data) { return signWith(deleteKey(), data); }
+export function verifyDelete(token) { return verifyWith(deleteKey(), token); }
 function signWith(key, data) {
   const body = Buffer.from(JSON.stringify(data)).toString('base64url');
   return body + '.' + crypto.createHmac('sha256', key).update(body).digest('base64url');
