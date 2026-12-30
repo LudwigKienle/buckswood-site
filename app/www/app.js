@@ -155,10 +155,10 @@ async function refreshApple() {
   try {
     const {purchases} = await P.NativePurchases.getPurchases(ANDROID ? {productType: 'subs'} : {onlyCurrentEntitlements: true});
     const t = (purchases || []).filter(p => p.productIdentifier === PRODUCT && proofOf(p) && (!ANDROID || p.purchaseState === 'PURCHASED' || p.purchaseState === '1')).pop();
-    if (t) await sendApple(proofOf(t));
+    if (!t) { state.apple.premium = false; await store.set('applePremium', null); return; }
+    await sendApple(proofOf(t));
     // Google refunds a purchase nobody acknowledged within three days.
-    if (t && ANDROID && t.isAcknowledged === false) await P.NativePurchases.acknowledgePurchase({purchaseToken: t.purchaseToken}).catch(() => {});
-    else { state.apple.premium = false; await store.set('applePremium', null); }
+    if (ANDROID && t.isAcknowledged === false) await P.NativePurchases.acknowledgePurchase({purchaseToken: t.purchaseToken}).catch(() => {});
   } catch { /* offline: keep what we had */ }
 }
 async function buyPremium(btn) {
