@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="google-adsense-account" content="ca-pub-2272299323344536">
+<title>Delete your Buckswood account – Buckswood Studios</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0C0C0D">
+<link rel="canonical" href="https://www.buckswood.art/delete-account">
+<link rel="icon" type="image/png" href="/assets/mark.png">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/consent.css">
+<link rel="stylesheet" href="/assets/platform.css">
+<style>
+.legal{max-width:720px;padding-block:56px 24px}
+.legal h1{font-size:clamp(36px,5vw,52px);font-weight:700;letter-spacing:-.035em}
+.legal .stand{color:var(--ash);margin:10px 0 0}
+.legal h2{font-size:21px;font-weight:600;margin:40px 0 10px}
+.legal p,.legal li{color:var(--paper)}
+.legal p{margin:0}
+.legal p+p{margin-top:10px}
+.legal ul,.legal ol{margin:10px 0 0;padding-left:20px;display:grid;gap:6px}
+.legal a{color:var(--paper);text-underline-offset:3px}
+.legal a:hover{color:var(--bucket)}
+.legal .box{margin-top:14px;border:1px solid var(--grain);border-radius:14px;padding:18px 20px;background:var(--film)}
+
+.form{display:grid;gap:14px;max-width:460px;margin-top:22px}
+.form label{display:grid;gap:6px;font-size:14px;color:var(--ash)}
+.form input{font:inherit;font-size:16px;color:var(--paper);background:var(--film);border:1px solid var(--grain);border-radius:10px;padding:12px 14px}
+.form input:focus{outline:2px solid var(--bucket);outline-offset:1px}
+.done{margin-top:22px;border:1px solid var(--bucket);border-radius:14px;padding:18px 20px;background:var(--film)}
+.err{color:var(--bucket);margin-top:12px}
+
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="shell">
+    <a class="brand" href="/"><img src="/assets/mark.png" alt=""><span>BUCKSWOOD</span></a>
+    <nav class="tabs" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/#all">Series</a>
+      <a href="/#plans">Plans</a>
+      <a href="/about">About</a>
+    </nav>
+    <div class="end"><a class="btn btn-spot btn-sm" href="/watch">Watch now</a></div>
+  </div>
+</header>
+
+<main class="shell">
+  <article class="legal">
+    <h1>Delete your account</h1>
+    <p class="stand">For the Buckswood app and buckswood.art, by Buckswood Studios.</p>
+
+    <div id="ask">
+      <h2>Request deletion</h2>
+      <p>Enter the email address of your account. We send you a link to confirm. No app and no sign-in needed.</p>
+      <form class="form" id="form" novalidate>
+        <label for="email">Email address
+          <input id="email" name="email" type="email" autocomplete="email" required>
+        </label>
+        <div><button class="btn btn-spot" type="submit" id="submit">Send confirmation link</button></div>
+      </form>
+    </div>
+    <div id="confirm" hidden>
+      <h2>Delete permanently?</h2>
+      <p>This deletes everything stored under your email address right away. It cannot be undone, and coins are not refunded.</p>
+      <p><button class="btn btn-spot" type="button" id="yes">Delete my account permanently</button></p>
+    </div>
+    <p class="err" id="err" role="alert"></p>
+    <div class="done" id="done" role="status" hidden></div>
+
+    <h2>What is deleted</h2>
+    <ul>
+      <li>your email address and your account</li>
+      <li>your coins and unlocked episodes</li>
+      <li>your Premium subscription from buckswood.art, which ends right away</li>
+    </ul>
+    <h2>What we keep</h2>
+    <p>Records of payments, as long as German tax law requires (up to ten years).</p>
+    <h2>Premium from Google Play or the App Store</h2>
+    <p>We cannot end these subscriptions. Cancel them in Google Play under Payments &amp; subscriptions, or in your Apple ID settings.</p>
+    <h2>In the app</h2>
+    <p>Open your account with the person icon at the top right and choose “Delete account”. If you bought coins without an email address, choose “Delete coins and data” there.</p>
+    <p>Questions? Write to <a href="mailto:support@buckswood.art">support@buckswood.art</a>.</p>
+  </article>
+</main>
+
+<footer class="site">
+  <div class="shell">
+    <div>
+      <a class="brand" href="/"><img src="/assets/mark.png" alt=""><span>BUCKSWOOD</span></a>
+      <p>Original microdramas made with AI by Buckswood Studios. All characters and stories are fictional.</p>
+    </div>
+    <nav aria-label="Legal">
+      <a href="/premium">Premium</a>
+      <a href="/agb">AGB</a>
+      <a href="/widerruf">Widerruf</a>
+      <a href="/kuendigen">Verträge hier kündigen</a>
+      <a href="/impressum">Impressum</a>
+      <a href="/datenschutz">Datenschutz</a>
+      <button type="button" class="linkish" data-consent>Cookie settings</button>
+    </nav>
+  </div>
+</footer>
+<script src="/assets/consent.js"></script>
+<script src="/assets/catalog.js"></script>
+<script src="/assets/account.js" defer></script>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var token=new URLSearchParams(location.search).get('t');
+  if(token){history.replaceState(null,'','/delete-account');$('ask').hidden=true;$('confirm').hidden=false}
+  function send(body,btn,label,then){
+    $('err').textContent='';btn.disabled=true;btn.textContent='One moment…';
+    fetch('/api/delete-account',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+      .then(function(r){return r.json().then(function(d){return {ok:r.ok,status:r.status,d:d}})})
+      .then(function(x){
+        btn.disabled=false;btn.textContent=label;
+        if(x.ok){then(x.d);return}
+        $('err').textContent=x.d.error||'This did not work. Please write to support@buckswood.art.';
+        if(x.status===401){$('confirm').hidden=true;$('ask').hidden=false}
+      })
+      .catch(function(){btn.disabled=false;btn.textContent=label;$('err').textContent='No connection. Please try again.'});
+  }
+  function done(text){$('done').hidden=false;$('done').textContent=text}
+  $('form').addEventListener('submit',function(e){
+    e.preventDefault();
+    var email=$('email').value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){$('err').textContent='Please enter a valid email address.';return}
+    send({email:email},$('submit'),'Send confirmation link',function(d){$('ask').hidden=true;done(d.message)});
+  });
+  $('yes').addEventListener('click',function(){
+    send({token:token},$('yes'),'Delete my account permanently',function(d){
+      if(window.BW&&BW.forget)BW.forget();
+      $('confirm').hidden=true;
+      done('Your account was deleted.'+(d.play?' Your Premium subscription from Google Play is still running. Cancel it in Google Play under Payments & subscriptions.':''));
+    });
+  });
+})();
+</script>
+</body>
+</html>

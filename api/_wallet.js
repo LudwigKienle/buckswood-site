@@ -49,7 +49,7 @@ export async function readWallet(customer) {
   const m = c.metadata || {};
   const unlocked = [];
   for (let i = 0; i < 10; i++) if (m['u' + i]) unlocked.push(...m['u' + i].split(','));
-  return {id: c.id, email: c.email || '', coins: parseInt(m.coins || '0', 10) || 0, unlocked, credited: m.cs ? m.cs.split(',') : [], ad: m.ad || ''};
+  return {id: c.id, deleted: Boolean(c.deleted), email: c.email || '', coins: parseInt(m.coins || '0', 10) || 0, unlocked, credited: m.cs ? m.cs.split(',') : [], ad: m.ad || ''};
 }
 
 export async function writeWallet(customer, w) {

@@ -84,3 +84,8 @@ the purchase to `POST /api/app-coins`, which checks it (Apple signature / Androi
 does the app finish or consume it. Buying needs no account (guest wallet); signing in with an
 email moves the coins into that profile, so they also work on buckswood.art. Refunds by Apple
 or Google do not take coins back automatically, same as Stripe refunds.
+
+**Deleting an account (from Android 1.4 / iOS 1.1):** Google Play and Apple (5.1.1(v)) require
+it because the app can create accounts. Account → "Delete account" calls
+`POST /api/delete-account`, which deletes the Stripe customer at once. The web page for the
+Play Console field is `https://www.buckswood.art/delete-account` (works without the app).
