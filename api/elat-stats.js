@@ -11,6 +11,11 @@
 //   subs     {active, cancelling}                        (only when "to" is today)
 //   series   [{day, slug, started, completed, payments, gross, fees, refunds, subs, subs_gross, eps}]
 //            slug "" = the checkout does not say where it was started; eps = paid coin checkouts per episode
+//   countries [{day, country, started, completed, subs_new, payments, gross, refunds,
+//             local: {usd: {payments, gross, refunds}}}]   gross and refunds in euros, local = what the
+//            buyer saw in their own currency. country = billing country, "" = unknown. Checkouts that were
+//            never paid have no billing country: they count for the country they were started from
+//            (metadata.land, set since 31 Dec 2026).
 //   unlocks  {"<slug>": {"4": 120, "5": 95}}             (with unlocks=1) viewers who own the episode, ever
 import {stripe, json} from './_lib.js';
 import {verifyVercelToken} from './_oidc.js';
@@ -58,10 +63,25 @@ export function origin(s) {
   return story ? {slug: story[1], ep: ''} : {slug: '', ep: ''};
 }
 
+const land = c => (/^[A-Z]{2}$/.test(String(c || '').toUpperCase()) ? String(c).toUpperCase() : '');
+export const sessionCountry = s => land(s?.customer_details?.address?.country) || land(s?.metadata?.land);
+const chargeCountry = c => land(c?.billing_details?.address?.country);
+const cardCountry = c => land(c?.payment_method_details?.card?.country);
+// Stripe amounts come in the smallest unit; these currencies have none, or three decimals.
+const NO_DECIMALS = new Set('bif clp djf gnf jpy kmf krw mga pyg rwf vnd vuv xaf xof xpf'.split(' '));
+const THREE_DECIMALS = new Set('bhd jod kwd omr tnd'.split(' '));
+const units = (amount, cur) => amount / (NO_DECIMALS.has(cur) ? 1 : THREE_DECIMALS.has(cur) ? 1000 : 100);
+// What the buyer paid or got back in their own currency (Adaptive Pricing), else the amount of the object itself.
+function localAmount(o) {
+  const p = o.presentment_details, cur = String(p?.presentment_currency || o.currency || '').toLowerCase();
+  return cur ? {cur, amount: units(p?.presentment_currency ? p.presentment_amount : o.amount || 0, cur)} : null;
+}
+
 // Pure calculation, so it can be tested without Stripe. sessions may start a day before `from`:
 // a checkout opened before midnight can be paid after it.
-export function aggregate({from, to, transactions, sessions}) {
-  const days = new Map(), rows = new Map(), byPi = new Map();
+// charges: payment by charge ID, for refunds and disputes, which do not carry the country themselves.
+export function aggregate({from, to, transactions, sessions, charges = new Map()}) {
+  const days = new Map(), rows = new Map(), byPi = new Map(), markets = new Map(), piCountry = new Map();
   for (let d = from; d <= to; d = addDays(d, 1)) {
     days.set(d, {day: d, gross: 0, fees: 0, refunds: 0, payments: 0, started: 0, completed: 0, subs_new: 0, oneoff: 0});
   }
@@ -70,12 +90,28 @@ export function aggregate({from, to, transactions, sessions}) {
     if (!rows.has(k)) rows.set(k, {day, slug, started: 0, completed: 0, payments: 0, gross: 0, fees: 0, refunds: 0, subs: 0, subs_gross: 0, eps: {}});
     return rows.get(k);
   };
+  const market = (day, country) => {
+    const k = day + '|' + country;
+    if (!markets.has(k)) markets.set(k, {day, country, started: 0, completed: 0, subs_new: 0, payments: 0, gross: 0, refunds: 0, local: {}});
+    return markets.get(k);
+  };
+  const addLocal = (m, o, key, sign = 1) => {
+    const l = localAmount(o);
+    if (!l) return;
+    const x = m.local[l.cur] = m.local[l.cur] || {payments: 0, gross: 0, refunds: 0};
+    x[key] = Math.round((x[key] + sign * l.amount) * 1000) / 1000;
+    if (key === 'gross') x.payments++;
+  };
   for (const s of sessions) {
     const o = origin(s), pi = s.payment_intent?.id || s.payment_intent;
     if (s.mode === 'payment' && pi) byPi.set(pi, o);
+    if (pi) piCountry.set(pi, sessionCountry(s));
     const day = berlinDay(s.created), t = days.get(day);
     if (!t) continue;
-    const done = s.status === 'complete';
+    const done = s.status === 'complete', mk = market(day, sessionCountry(s));
+    mk.started++;
+    if (done) mk.completed++;
+    if (done && s.mode === 'subscription') mk.subs_new++;
     t.started++;
     if (done) t.completed++;
     if (s.mode === 'payment') {
@@ -103,19 +139,28 @@ export function aggregate({from, to, transactions, sessions}) {
     const rate = t.currency === 'usd' ? rates.get(day) || anyRate : 1;
     const amount = t.amount * rate, fee = (t.fee || 0) * rate;
     const src = t.source && typeof t.source === 'object' ? t.source : {};
-    const o = byPi.get(src.payment_intent?.id || src.payment_intent);
+    const pi = src.payment_intent?.id || src.payment_intent, o = byPi.get(pi);
+    const charge = PAY.has(t.type) ? src : charges.get(src.charge?.id || src.charge);
+    const mk = () => market(day, chargeCountry(charge) || piCountry.get(pi) || cardCountry(charge) || '');
     if (PAY.has(t.type)) {
       sum.gross += amount; sum.fees += fee; sum.payments++;
+      const m = mk();
+      m.gross += amount; m.payments++;
+      addLocal(m, src, 'gross');
       if (o) { const r = row(day, o.slug); r.gross += amount; r.fees += fee; r.payments++; }
     } else if (BACK.has(t.type)) {
       sum.refunds -= amount; sum.fees += fee;
+      const m = mk();
+      m.refunds -= amount;
+      addLocal(m, src, 'refunds', amount > 0 ? -1 : 1); // a failed refund or won dispute gives the money back
       if (o) { const r = row(day, o.slug); r.refunds -= amount; r.fees += fee; }
     } else if (t.type === 'stripe_fee') sum.fees -= amount;
   }
   const eur = o => { for (const k of ['gross', 'fees', 'refunds', 'subs_gross']) if (k in o) o[k] = Math.round(o[k]) / 100; return o; };
   return {
     days: [...days.values()].map(eur),
-    series: [...rows.values()].map(eur).sort((a, b) => a.day.localeCompare(b.day) || a.slug.localeCompare(b.slug))
+    series: [...rows.values()].map(eur).sort((a, b) => a.day.localeCompare(b.day) || a.slug.localeCompare(b.slug)),
+    countries: [...markets.values()].map(eur).sort((a, b) => a.day.localeCompare(b.day) || a.country.localeCompare(b.country))
   };
 }
 
@@ -150,13 +195,16 @@ async function load(from, to, withUnlocks) {
   const known = new Set(sessions.map(s => s.payment_intent?.id || s.payment_intent).filter(Boolean));
   const older = [...new Set(transactions.filter(t => BACK.has(t.type)).map(t => t.source?.payment_intent?.id || t.source?.payment_intent))].filter(pi => pi && !known.has(pi));
   const extra = (await pool(older, 5, pi => stripe('GET', '/checkout/sessions', {payment_intent: pi, limit: 1}))).flatMap(p => p.data);
+  // Refunds and disputes only name the charge; its billing country is what we need.
+  const backIds = [...new Set(transactions.filter(t => BACK.has(t.type)).map(t => t.source?.charge?.id || t.source?.charge))].filter(Boolean);
+  const charges = new Map((await pool(backIds, 5, id => stripe('GET', '/charges/' + id).catch(() => null))).filter(Boolean).map(c => [c.id, c]));
   const [subs, customers] = await Promise.all([
     to === today ? all('/subscriptions', {status: 'active'}) : null,
     withUnlocks ? all('/customers', {}) : null
   ]);
   return {
     at: new Date().toISOString(), from, to, currency: 'EUR',
-    ...aggregate({from, to, transactions, sessions: sessions.concat(extra)}),
+    ...aggregate({from, to, transactions, sessions: sessions.concat(extra), charges}),
     ...(subs ? {subs: {active: subs.length, cancelling: subs.filter(s => s.cancel_at_period_end || s.cancel_at).length}} : {}),
     ...(customers ? {unlocks: countUnlocks(customers)} : {})
   };
