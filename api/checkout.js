@@ -1,6 +1,6 @@
 // POST /api/checkout – starts a Stripe Checkout for Premium: monthly, or yearly with {plan: 'year'}.
 import {configured, priceId, yearPriceId, stripe, json, fail, SITE} from './_lib.js';
-import {checkoutMeta} from './_meta.js';
+import {checkoutMeta, startCountry} from './_meta.js';
 
 const CONSENT = 'I agree to the [terms](https://www.buckswood.art/agb) and want Premium to start right away. I know that this ends my [right of withdrawal](https://www.buckswood.art/widerruf).';
 
@@ -21,7 +21,7 @@ export async function POST(request) {
       allow_promotion_codes: true,
       locale: 'auto',
       // Meta Pixel consent and cookies, for the Conversions API after payment (api/_meta.js).
-      metadata: {...checkoutMeta(request, body), plan: yearly ? 'year' : 'month', ep},
+      metadata: {...checkoutMeta(request, body), plan: yearly ? 'year' : 'month', ep, land: startCountry(request)},
       subscription_data: {metadata: {plan: yearly ? 'year' : 'month'}},
       // Digital content: the buyer agrees to the terms and to Premium starting now,
       // which ends the right of withdrawal (§ 356 Abs. 5 BGB).

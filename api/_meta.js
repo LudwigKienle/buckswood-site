@@ -20,6 +20,12 @@ const CONSENT_REGION = new Set(('AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV
 export function country(request) {
   return (request.headers.get('x-vercel-ip-country') || '').toUpperCase();
 }
+// Country a checkout was started from, for sales per market (api/elat-stats.js): Stripe only knows
+// the billing country once somebody pays. Undefined when Vercel does not know it.
+export function startCountry(request) {
+  const c = country(request);
+  return /^[A-Z]{2}$/.test(c) ? c : undefined;
+}
 // Unknown country counts as consent region, to be safe.
 export function needsConsent(request) {
   const c = country(request);
