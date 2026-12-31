@@ -53,3 +53,11 @@ with Stripe. The answer never says whether an address is a customer.
 Test access: the owner address (`OWNER` in `api/_mail.js`) and any address in env
 `PREMIUM_EMAILS` (comma list) count as Premium without a subscription. Sign in with
 the email link on `/premium`.
+
+## Sales per series for the ELAT intranet
+
+`GET /api/elat-stats` gives the team intranet (elat-intranet.vercel.app) daily Stripe totals, sales
+per series and how many viewers unlocked each episode. Sums only, no customer data. There is no key:
+the intranet proves itself with the OIDC token Vercel issues to its production deployment
+(`api/_oidc.js` names the one project that may call). Coin checkouts are matched to a series through
+`cancel_url`, Premium through `metadata.ep` (set since 26 Dec 2026 when Premium is bought on /watch).

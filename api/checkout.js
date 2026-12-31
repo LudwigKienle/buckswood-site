@@ -1,6 +1,6 @@
 // POST /api/checkout – starts a Stripe Checkout for Premium: monthly, or yearly with {plan: 'year'}.
 import {configured, priceId, yearPriceId, stripe, json, fail, SITE} from './_lib.js';
-import {checkoutMeta} from './_meta.js';
+import {checkoutMeta, startCountry} from './_meta.js';
 
 const CONSENT = 'I agree to the [terms](https://www.buckswood.art/agb) and want Premium to start right away. I know that this ends my [right of withdrawal](https://www.buckswood.art/widerruf).';
 
@@ -9,6 +9,9 @@ export async function POST(request) {
   const body = await request.json().catch(() => ({}));
   const yearly = body.plan === 'year';
   if (yearly && !yearPriceId()) return json({error: 'The yearly plan is not available yet. Please choose monthly.'}, 400);
+  // The episode on screen when the buyer chose Premium, so the ELAT intranet can count new
+  // subscriptions per series (api/elat-stats.js). Coin checkouts carry it in cancel_url.
+  const ep = typeof body.ep === 'string' && /^[a-z0-9-]{1,80}$/.test(body.ep) ? body.ep : undefined;
   try {
     const session = await stripe('POST', '/checkout/sessions', {
       mode: 'subscription',
@@ -18,7 +21,7 @@ export async function POST(request) {
       allow_promotion_codes: true,
       locale: 'auto',
       // Meta Pixel consent and cookies, for the Conversions API after payment (api/_meta.js).
-      metadata: {...checkoutMeta(request, body), plan: yearly ? 'year' : 'month'},
+      metadata: {...checkoutMeta(request, body), plan: yearly ? 'year' : 'month', ep, land: startCountry(request)},
       subscription_data: {metadata: {plan: yearly ? 'year' : 'month'}},
       // Digital content: the buyer agrees to the terms and to Premium starting now,
       // which ends the right of withdrawal (§ 356 Abs. 5 BGB).

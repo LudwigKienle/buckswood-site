@@ -155,10 +155,10 @@ async function refreshApple() {
   try {
     const {purchases} = await P.NativePurchases.getPurchases(ANDROID ? {productType: 'subs'} : {onlyCurrentEntitlements: true});
     const t = (purchases || []).filter(p => p.productIdentifier === PRODUCT && proofOf(p) && (!ANDROID || p.purchaseState === 'PURCHASED' || p.purchaseState === '1')).pop();
-    if (t) await sendApple(proofOf(t));
+    if (!t) { state.apple.premium = false; await store.set('applePremium', null); return; }
+    await sendApple(proofOf(t));
     // Google refunds a purchase nobody acknowledged within three days.
-    if (t && ANDROID && t.isAcknowledged === false) await P.NativePurchases.acknowledgePurchase({purchaseToken: t.purchaseToken}).catch(() => {});
-    else { state.apple.premium = false; await store.set('applePremium', null); }
+    if (ANDROID && t.isAcknowledged === false) await P.NativePurchases.acknowledgePurchase({purchaseToken: t.purchaseToken}).catch(() => {});
   } catch { /* offline: keep what we had */ }
 }
 async function buyPremium(btn) {
@@ -519,7 +519,7 @@ function renderAccount(err = '') {
       ${coinsBlock()}
       ${appleBlock()}
       ${links()}
-      <div class="list"><button id="signout">Sign out</button></div></div>`;
+      <div class="list"><button id="signout">Sign out</button>${deleteButton()}</div></div>`;
     $('#recheck').onclick = async () => { await refreshMember(); renderAccount(); toast(state.premium ? 'Premium is active' : 'No Premium membership found'); };
     $('#signout').onclick = async () => { state.token = null; state.guest = false; state.coins = 0; state.email = null; state.premium = state.apple.premium; state.unlocked = []; await store.set('token', null); await store.set('email', null); renderAccount(); paintMe(); toast('Signed out'); };
   } else if (!challenge) {
@@ -529,7 +529,7 @@ function renderAccount(err = '') {
       <p class="err">${esc(err)}</p>
       <button class="btn btn-spot btn-wide" id="send">Send code</button>
       <p style="font-size:13px;margin-top:18px">Episodes 1–${FREE()} of every series are free without an account.</p>
-      ${links()}</div>`;
+      ${links()}${state.guest ? `<div class="list">${deleteButton()}</div>` : ''}</div>`;
     $('#send').onclick = sendCode;
     $('#email').addEventListener('keydown', ev => { if (ev.key === 'Enter') sendCode(); });
   } else {
@@ -544,7 +544,33 @@ function renderAccount(err = '') {
     $('#again').onclick = () => { challenge = null; renderAccount(); };
     setTimeout(() => $('#code')?.focus(), 250);
   }
+  const del = $('#delete', b);
+  if (del) del.onclick = renderDelete;
   b.querySelectorAll('[data-link]').forEach(el => el.onclick = () => openLink(el.dataset.link));
+}
+// Google Play and Apple require a way to delete the account inside the app.
+const deleteButton = () => `<button id="delete">${state.guest ? 'Delete coins and data' : 'Delete account'} ${icon.chev}</button>`;
+function renderDelete() {
+  const storeNote = state.apple.premium ? `<p>Your Premium subscription from ${STORE} is not part of this. Cancel it in your ${ANDROID ? 'Google Play' : 'Apple ID'} subscriptions if you no longer want it.</p>` : '';
+  $('#account-body').innerHTML = `<div class="acc"><h1>${state.guest ? 'Delete coins and data' : 'Delete account'}</h1>
+    <p>This deletes ${state.guest ? '' : `your account${state.email ? ` (${esc(state.email)})` : ''}, `}your <b>${state.coins.toLocaleString('en-US')} coins</b> and your unlocked episodes.${state.guest ? '' : ' Premium bought on buckswood.art ends right away.'} It cannot be undone, and coins are not refunded.</p>
+    ${storeNote}
+    <p>We keep records of payments as long as tax law requires.</p>
+    <p class="err" id="delete-err"></p>
+    <button class="btn btn-wide" id="delete-yes">Delete permanently</button>
+    <button class="btn btn-spot btn-wide" id="delete-no" style="margin-top:10px">Keep my ${state.guest ? 'coins' : 'account'}</button></div>`;
+  $('#account').scrollTop = 0;
+  $('#delete-no').onclick = () => renderAccount();
+  $('#delete-yes').onclick = async () => {
+    const btn = $('#delete-yes'); btn.disabled = true; btn.textContent = 'Deleting…';
+    let r = {ok: false, data: {}};
+    try { r = await api('/api/delete-account', {method: 'POST', body: {confirm: true}, token: state.token}); } catch { r.data.error = 'No connection. Please try again.'; }
+    if (!r.ok || !r.data.deleted) { btn.disabled = false; btn.textContent = 'Delete permanently'; $('#delete-err').textContent = r.data.error || 'This did not work. Please try again.'; return; }
+    Object.assign(state, {token: null, guest: false, coins: 0, email: null, premium: state.apple.premium, unlocked: [], progress: {}});
+    clearTimeout(saveProgress.t);
+    for (const k of ['token', 'guest', 'email', 'progress']) await store.set(k, null);
+    renderAccount(); paintMe(); toast('Deleted');
+  };
 }
 const coinsBlock = () => { const c = coinsHtml(null); return c && `<h2 style="font-size:22px;margin-top:30px">Coins</h2>${c}`; };
 const playWeb = () => ANDROID && state.apple.premium && Boolean(state.apple.proof);

@@ -46,6 +46,8 @@ export async function POST(request) {
       }
     }
 
+    // Premium from Google Play cannot be ended here; the mail and the page say so.
+    const play = customers.some(c => c.metadata?.gp_order);
     let mailed = false;
     if (customers.length && mailConfigured()) {
       try {
@@ -55,7 +57,6 @@ export async function POST(request) {
         console.error('cancellation mail failed', err);
       }
     }
-    const play = customers.some(c => c.metadata?.gp_order);
     console.log('cancellation', {email: typed, received: received.toISOString(), found: customers.length, active: Boolean(ends), mailed});
     return json({received: received.toISOString(), ends: ends ? new Date(ends * 1000).toISOString() : null, mailed, play});
   } catch (err) {

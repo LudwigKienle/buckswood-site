@@ -7,6 +7,20 @@
 // "Cookie settings" links (data-consent) reopen Google's message so the viewer can
 // change or withdraw consent. On pages that do not load ads (legal pages, Premium)
 // the link goes to the home page, which loads the ad script and opens the message.
+// Brake against endless reloading: on 26.12.2026 one device reloaded /account about three times
+// a second all night (74,000 page views, each with server calls and a Meta event). After 10 page
+// loads within 10 seconds, BWCalm(fn) waits 4 seconds before it runs fn; the next reload cancels
+// the wait, so nothing is sent. A viewer who stays on the page only gets everything a bit later.
+window.BWCalm = (function(){
+  var KEY='bw-loads',LOADS=10,WITHIN=10000,WAIT=4000,busy=false;
+  try{
+    var now=Date.now(),t=JSON.parse(localStorage.getItem(KEY));
+    t=(Array.isArray(t)?t:[]).filter(function(x){return x<=now&&now-x<WITHIN}).slice(1-LOADS);
+    t.push(now);localStorage.setItem(KEY,JSON.stringify(t));
+    if(t.length>=LOADS){busy=true;setTimeout(function(){busy=false},WAIT)}
+  }catch(e){}
+  return function(fn){if(busy)setTimeout(fn,WAIT);else fn()};
+})();
 window.BWConsent = (function(){
   window.googlefc = window.googlefc || {};
   googlefc.callbackQueue = googlefc.callbackQueue || [];
@@ -34,24 +48,24 @@ window.BWConsent = (function(){
   };
 })();
 // Meta Pixel: loads itself only with consent (see assets/meta-pixel.js).
-(function(){
+BWCalm(function(){
   if(window.BWMeta)return;
   var s=document.createElement('script');s.src='/assets/meta-pixel.js';s.async=true;
   document.head.appendChild(s);
-})();
+});
 // Google Analytics: loads itself only with consent (see assets/ga.js).
-(function(){
+BWCalm(function(){
   if(window.BWGa)return;
   var s=document.createElement('script');s.src='/assets/ga.js';s.async=true;
   document.head.appendChild(s);
-})();
+});
 
 // Vercel Web Analytics: cookieless page-view counting (no cookies, no
 // cross-site tracking, IP is not stored), loaded on every page without consent.
 // See Datenschutz section 3a.
-(function(){
+BWCalm(function(){
   if(window.va||location.hostname==='localhost')return;
   window.va=function(){(window.vaq=window.vaq||[]).push(arguments)};
   var s=document.createElement('script');s.src='/_vercel/insights/script.js';s.defer=true;
   document.head.appendChild(s);
-})();
+});

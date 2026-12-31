@@ -39,7 +39,7 @@
   function load(){
     if(window.BW&&BW.membership){BW.membership().then(show);return}
     var h={};try{var t=JSON.parse(localStorage.getItem('bw-session'));if(t)h.Authorization='Bearer '+t}catch(e){}
-    fetch('/api/me',{credentials:'same-origin',headers:h}).then(function(r){return r.ok?r.json():{}}).then(function(d){
+    new Promise(function(go){if(window.BWCalm)BWCalm(go);else go()}).then(function(){return fetch('/api/me',{credentials:'same-origin',headers:h})}).then(function(r){return r.ok?r.json():{}}).then(function(d){
       try{if(d&&typeof d.token==='string')localStorage.setItem('bw-session',JSON.stringify(d.token))}catch(e){}
       show(d);
     }).catch(function(){});
