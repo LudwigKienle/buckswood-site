@@ -1,12 +1,88 @@
 {
  "freeEpisodes": 3,
  "episodeCoins": 30,
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "series": [
+  {
+   "id": "blink-three-times",
+   "title": "Blink Three Times",
+   "rank": 1,
+   "tags": [
+    "Soldier",
+    "Betrayal",
+    "Family betrayal"
+   ],
+   "hook": "Her daughter was told she was dead.",
+   "logline": "After eleven months overseas, Army medic Erin Keane surprises her daughter at school. “My mommy’s dead,” says Junie. Another woman is sitting in her chair, wearing her grandmother’s ring. Her husband told the town she died a soldier and told a judge she never was one, and on Saturday night they hand him three million dollars for it. But every night, a little girl still points a flashlight at the dark street and blinks three times.",
+   "cover": "/assets/microdramas/blink1.jpg",
+   "loop": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/da94f7ca-b3e4-4bb4-8a28-3d6c5cd64d24.mp4",
+   "episodes": [
+    {
+     "id": "blink-three-times-1",
+     "n": 1,
+     "title": "\"My Mommy's Dead.\" She Was Standing Right There.",
+     "length": "2:02",
+     "date": "2027-01-01",
+     "isNew": false,
+     "poster": "/assets/microdramas/blink1.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/f11bad4c-b934-43d2-b682-4a7f4a3b133e.mp4"
+    },
+    {
+     "id": "blink-three-times-2",
+     "n": 2,
+     "title": "\"I Didn't Say You. I Blinked You.\"",
+     "length": "2:01",
+     "date": "2027-01-01",
+     "isNew": false,
+     "poster": "/assets/microdramas/blink2.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/2bb7fae1-fd5e-45a6-af65-bf487d4d1224.mp4"
+    },
+    {
+     "id": "blink-three-times-3",
+     "n": 3,
+     "title": "\"Nobody Turn On Those Lights!\"",
+     "length": "2:01",
+     "date": "2027-01-01",
+     "isNew": false,
+     "poster": "/assets/microdramas/blink3.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/c1c0c94f-e2ae-48ac-a3c8-8e2e759930a1.mp4"
+    },
+    {
+     "id": "blink-three-times-4",
+     "n": 4,
+     "title": "\"Blink Three Times If You Can Hear Me.\"",
+     "length": "2:01",
+     "date": "2027-01-01",
+     "isNew": false,
+     "poster": "/assets/microdramas/blink4.jpg",
+     "locked": true
+    },
+    {
+     "id": "blink-three-times-5",
+     "n": 5,
+     "title": "The Teddy Bear Was Recording.",
+     "length": "2:01",
+     "date": "2027-01-01",
+     "isNew": false,
+     "poster": "/assets/microdramas/blink5.jpg",
+     "locked": true
+    },
+    {
+     "id": "blink-three-times-6",
+     "n": 6,
+     "title": "\"Junie's Mom Is Already Here.\"",
+     "length": "1:58",
+     "date": "2027-01-01",
+     "isNew": true,
+     "poster": "/assets/microdramas/blink6.jpg",
+     "locked": true
+    }
+   ]
+  },
   {
    "id": "last-roll-call",
    "title": "Last Roll Call",
-   "rank": 1,
+   "rank": 2,
    "tags": [
     "Soldier",
     "Betrayal",
@@ -82,7 +158,7 @@
   {
    "id": "the-lineman",
    "title": "The Lineman",
-   "rank": 2,
+   "rank": 3,
    "tags": [
     "Secret identity",
     "Family betrayal",
@@ -158,7 +234,7 @@
   {
    "id": "only-blood",
    "title": "Only Blood",
-   "rank": 3,
+   "rank": 4,
    "tags": [
     "Family betrayal",
     "Revenge",
@@ -234,7 +310,7 @@
   {
    "id": "five-steps",
    "title": "Five Steps",
-   "rank": 4,
+   "rank": 5,
    "tags": [
     "Hidden billionaire",
     "Soldier",
@@ -310,7 +386,7 @@
   {
    "id": "she-heard-everything",
    "title": "She Heard Everything",
-   "rank": 5,
+   "rank": 6,
    "tags": [
     "Revenge",
     "Betrayal",
@@ -386,7 +462,7 @@
   {
    "id": "private-beach",
    "title": "Private Beach",
-   "rank": 6,
+   "rank": 7,
    "tags": [
     "Hidden billionaire",
     "Romance",
@@ -462,7 +538,7 @@
   {
    "id": "he-sees-everything",
    "title": "He Sees Everything",
-   "rank": 7,
+   "rank": 8,
    "tags": [
     "Revenge",
     "Betrayal",
@@ -538,7 +614,7 @@
   {
    "id": "the-favor",
    "title": "The Favor",
-   "rank": 8,
+   "rank": 9,
    "tags": [
     "Revenge",
     "Family betrayal",
@@ -614,7 +690,7 @@
   {
    "id": "the-night-nanny",
    "title": "The Night Nanny",
-   "rank": 9,
+   "rank": 10,
    "tags": [
     "Revenge",
     "Hidden identity",
@@ -690,7 +766,7 @@
   {
    "id": "any-objections",
    "title": "Any Objections?",
-   "rank": 10,
+   "rank": 11,
    "tags": [
     "Revenge",
     "Family betrayal",
@@ -766,7 +842,7 @@
   {
    "id": "the-late-mrs-thorpe",
    "title": "The Late Mrs. Thorpe",
-   "rank": 11,
+   "rank": 12,
    "tags": [
     "Revenge",
     "Hidden identity",
@@ -842,7 +918,7 @@
   {
    "id": "married-to-the-valet",
    "title": "Married to the Valet",
-   "rank": 12,
+   "rank": 13,
    "tags": [
     "Hidden billionaire",
     "Forced marriage",
@@ -918,7 +994,7 @@
   {
    "id": "seat-2a",
    "title": "Seat 2A",
-   "rank": 13,
+   "rank": 14,
    "tags": [
     "Christmas",
     "Hidden billionaire",
@@ -994,7 +1070,7 @@
   {
    "id": "the-prenup",
    "title": "The Prenup",
-   "rank": 14,
+   "rank": 15,
    "tags": [
     "Revenge",
     "Betrayal",
@@ -1070,7 +1146,7 @@
   {
    "id": "married-by-midnight",
    "title": "Married by Midnight",
-   "rank": 15,
+   "rank": 16,
    "tags": [
     "Hidden billionaire",
     "Contract marriage",
@@ -1146,7 +1222,7 @@
   {
    "id": "just-a-cook",
    "title": "Just a Cook",
-   "rank": 16,
+   "rank": 17,
    "tags": [
     "Hidden billionaire",
     "Soldier",
@@ -1222,7 +1298,7 @@
   {
    "id": "the-engraving",
    "title": "The Engraving",
-   "rank": 17,
+   "rank": 18,
    "tags": [
     "Christmas",
     "Hidden billionaire",
@@ -1298,7 +1374,7 @@
   {
    "id": "the-santa-suit",
    "title": "The Santa Suit",
-   "rank": 18,
+   "rank": 19,
    "tags": [
     "Christmas",
     "Hidden billionaire",
@@ -1374,7 +1450,7 @@
   {
    "id": "last-chair",
    "title": "Last Chair",
-   "rank": 19,
+   "rank": 20,
    "tags": [
     "Hidden billionaire",
     "Winter",
@@ -1450,7 +1526,7 @@
   {
    "id": "the-ladder",
    "title": "The Ladder",
-   "rank": 20,
+   "rank": 21,
    "tags": [
     "Christmas",
     "Hidden billionaire",
@@ -1526,7 +1602,7 @@
   {
    "id": "the-coat-check",
    "title": "The Coat Check",
-   "rank": 22,
+   "rank": 23,
    "tags": [
     "New Year",
     "Hidden billionaire",
@@ -1602,7 +1678,7 @@
   {
    "id": "the-emergency-date",
    "title": "The Emergency Date",
-   "rank": 23,
+   "rank": 24,
    "tags": [
     "Hidden billionaire",
     "Romance",
@@ -1678,7 +1754,7 @@
   {
    "id": "the-tree-guy",
    "title": "The Tree Guy",
-   "rank": 21,
+   "rank": 22,
    "tags": [
     "Christmas",
     "Hidden billionaire",
@@ -1754,7 +1830,7 @@
   {
    "id": "the-shoe-shine",
    "title": "The Shoe Shine",
-   "rank": 24,
+   "rank": 25,
    "tags": [
     "Hidden billionaire",
     "Cinderella",
@@ -1830,7 +1906,7 @@
   {
    "id": "the-homecoming",
    "title": "The Homecoming",
-   "rank": 25,
+   "rank": 26,
    "tags": [
     "Hidden billionaire",
     "Soldier",
@@ -1906,7 +1982,7 @@
   {
    "id": "the-name-tag",
    "title": "The Name Tag",
-   "rank": 26,
+   "rank": 27,
    "tags": [
     "Undercover boss",
     "Workplace",
@@ -1982,7 +2058,7 @@
   {
    "id": "the-red-dress",
    "title": "The Red Dress",
-   "rank": 27,
+   "rank": 28,
    "tags": [
     "Mafia",
     "Revenge",
@@ -2058,7 +2134,7 @@
   {
    "id": "the-last-signature",
    "title": "The Last Signature",
-   "rank": 28,
+   "rank": 29,
    "tags": [
     "Divorce",
     "Revenge",
@@ -2134,7 +2210,7 @@
   {
    "id": "ask-me-in",
    "title": "Ask Me In",
-   "rank": 29,
+   "rank": 30,
    "tags": [
     "Romance",
     "Supernatural",
@@ -2210,7 +2286,7 @@
   {
    "id": "the-new-cleaner",
    "title": "The New Cleaner",
-   "rank": 30,
+   "rank": 31,
    "tags": [
     "Hidden identity",
     "Revenge",
@@ -2256,7 +2332,7 @@
   {
    "id": "the-anniversary",
    "title": "The Anniversary",
-   "rank": 31,
+   "rank": 32,
    "tags": [
     "Betrayal",
     "Divorce",
@@ -2282,7 +2358,7 @@
   {
    "id": "the-worn-jacket",
    "title": "The Worn Jacket",
-   "rank": 32,
+   "rank": 33,
    "tags": [
     "Hidden millionaire",
     "Respect",
@@ -2308,7 +2384,7 @@
   {
    "id": "written-off",
    "title": "Written Off",
-   "rank": 33,
+   "rank": 34,
    "tags": [
     "Ageism",
     "Hidden investor",
@@ -2334,7 +2410,7 @@
   {
    "id": "sisters-at-the-stove",
    "title": "Sisters at the Stove",
-   "rank": 34,
+   "rank": 35,
    "tags": [
     "Family secrets",
     "Sisters",
@@ -2360,7 +2436,7 @@
   {
    "id": "the-wedding-bill",
    "title": "The Wedding Bill",
-   "rank": 35,
+   "rank": 36,
    "tags": [
     "Family",
     "Wedding",
@@ -2386,7 +2462,7 @@
   {
    "id": "the-night-nurse",
    "title": "The Night Nurse",
-   "rank": 36,
+   "rank": 37,
    "tags": [
     "Hidden identity",
     "Hospital",
@@ -2412,7 +2488,7 @@
   {
    "id": "the-reunion",
    "title": "The Reunion",
-   "rank": 37,
+   "rank": 38,
    "tags": [
     "Hidden identity",
     "Revenge",
