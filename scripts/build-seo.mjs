@@ -81,7 +81,7 @@ function seriesFaq(s) {
     [`What is ${s.title} about?`, s.log],
     [`How many episodes does ${s.title} have?`, `${s.title} has ${plural(n)} so far${n > 1 ? `, about ${mins(s)} minutes in total` : ''}. Each episode is a couple of minutes long.`],
     [`Is ${s.title} free to watch?`, n <= BWX.FREE_EPS ? `Yes, every episode of ${s.title} is free to watch online with a short ad.` : `Episodes 1 to ${free} are free to watch online with a short ad. Episodes ${free + 1} to ${n} cost ${BWX.EP_COINS} coins each, or you can watch every episode without ads with Buckswood Premium.`],
-    [`Where can I watch ${s.title}?`, `Right here on buckswood.art, in your browser on any phone or computer. No app or sign-up needed for the free episodes.`]
+    [`Where can I watch ${s.title}?`, `Right here on buckswood.art, in your browser on any phone or computer. No app or sign-up needed for the free episodes. There is also a free Android app on Google Play.`]
   ];
 }
 
@@ -217,6 +217,7 @@ ${others.map(o => `      <a class="card reveal" href="/series/${o.id}"><div clas
 ${FOOTER}
 <script src="/assets/consent.js"></script>
 <script src="/assets/account.js" defer></script>
+<script src="/assets/app-hint.js" defer></script>
 <script src="/assets/adsense.js" defer></script>
 <script>if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('video').forEach(function(v){v.removeAttribute('autoplay');v.pause()})</script>
 </body>
@@ -332,6 +333,7 @@ ${list.map(s => `      <li><a href="/series/${s.id}"><span class="th"><img src="
 ${FOOTER}
 <script src="/assets/consent.js"></script>
 <script src="/assets/account.js" defer></script>
+<script src="/assets/app-hint.js" defer></script>
 <script src="/assets/adsense.js" defer></script>
 </body>
 </html>
