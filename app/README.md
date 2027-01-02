@@ -57,6 +57,14 @@ and a form. `POST /api/support` mails the message to `SUPPORT_TO` (default: the 
 Resend, with the viewer's address as reply-to. Nothing is stored. Deploy the API before an app
 version that uses it goes out.
 
+## Ratings (from Android 1.6)
+
+The app shows Google's rating card (`@capacitor-community/in-app-review`) after a finished series,
+or when someone leaves the player with 6 finished episodes, at most every 90 days and never when
+leaving a locked episode. Google limits how often the card appears and does not report the result.
+To test it, install from Play (internal test): outside Play the card does not show. On iOS the app
+does not ask yet (`ANDROID` check in `askForReview`).
+
 ## Store rules and in-app purchase
 
 Apple (guideline 3.1.1) requires its own in-app purchase for digital content sold in an
