@@ -300,7 +300,11 @@ function back() {
   const id = stack.pop();
   if (!id) return false;
   document.getElementById(id).hidden = true;
-  if (id === 'player') closePlayer();
+  if (id === 'player') {
+    const atPaywall = Boolean($('#feed .lockpanel')); // leaving a locked episode is no moment to ask
+    closePlayer();
+    if (!atPaywall && finishedEpisodes() >= REVIEW_AFTER) askForReview();
+  }
   if (id === 'account' || id === 'series') renderHome();
   return true;
 }
@@ -448,6 +452,9 @@ async function activate(i) {
   v.addEventListener('ended', () => {
     saveProgress(e, v);
     feed.scrollTo({top: (i + 1) * feed.clientHeight, behavior: 'smooth'});
+    // End of a whole series: ask once the closing slide is on screen and the viewer is still there.
+    const s = feedSeries;
+    if (s.episodes.length >= 3 && i === s.episodes.length - 1) setTimeout(() => { if (feedSeries === s && !$('#player').hidden) askForReview(); }, 1500);
   });
   v.addEventListener('loadedmetadata', () => { if (saved && saved.t < saved.d - 5 && Math.abs(v.currentTime - saved.t) > 2) v.currentTime = saved.t; }, {once: true});
   v.play().catch(() => slide.classList.add('is-paused'));
@@ -494,6 +501,22 @@ $('#feed').addEventListener('click', async ev => {
   if (!v) return;
   if (v.paused) { v.play(); slide.classList.remove('is-paused'); } else { v.pause(); slide.classList.add('is-paused'); }
 });
+
+// ---------- rating ----------
+// Google's own rating card (Play In-App Review), Android only for now. We ask after a finished
+// series, or when someone leaves the player with REVIEW_AFTER finished episodes, at most every
+// REVIEW_PAUSE days. Google decides whether the card shows and never tells us the result, so
+// nothing may depend on it: no reward, no "do you like the app?" question before it.
+const REVIEW_AFTER = 6, REVIEW_PAUSE = 90;
+const finishedEpisodes = () => Object.values(state.progress).filter(p => p.d && p.t >= p.d - 3).length;
+async function askForReview() {
+  if (!ANDROID || !P.InAppReview) return;
+  try {
+    if (Date.now() - (Number(await store.get('review-asked')) || 0) < REVIEW_PAUSE * 864e5) return;
+    await store.set('review-asked', String(Date.now()));
+    await P.InAppReview.requestReview();
+  } catch { /* no Play Store, no network or Google's limit: carry on */ }
+}
 
 async function shareEpisode(s, e) {
   const url = `${SITE}/watch#${e.id}`;
