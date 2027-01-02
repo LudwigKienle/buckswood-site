@@ -66,6 +66,8 @@
 .eps{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
 .eps a{color:var(--paper);text-underline-offset:3px}
 h2.sec{font-size:20px;font-weight:700;letter-spacing:-.02em;margin:36px 0 0}
+.invite{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.invite input{flex:1 1 240px;min-width:0;padding:12px 14px;border-radius:12px;border:1px solid var(--grain);background:var(--film);color:var(--paper);font:inherit}
 </style>
 </head>
 <body>
@@ -103,6 +105,12 @@ h2.sec{font-size:20px;font-weight:700;letter-spacing:-.02em;margin:36px 0 0}
         <a class="btn" href="/premium" id="go-premium">Go Premium</a>
       </div>
       <p class="msg" id="msg" role="status"></p>
+      <section id="refer" hidden>
+        <h2 class="sec">Invite friends, get free coins</h2>
+        <p class="small" style="margin-top:8px" id="refer-text"></p>
+        <div class="invite"><input type="text" id="refer-link" readonly aria-label="Your invite link"><button class="btn" type="button" id="refer-copy">Copy link</button><button class="btn" type="button" id="refer-share" hidden>Share</button></div>
+        <p class="small" style="margin-top:10px" id="refer-count"></p>
+      </section>
       <h2 class="sec">Your episodes</h2>
       <p class="small" id="eps-none" style="margin-top:8px">No paid episodes unlocked yet. Episodes 1–3 of every series are free.</p>
       <ul class="eps" id="eps"></ul>
@@ -206,6 +214,19 @@ h2.sec{font-size:20px;font-weight:700;letter-spacing:-.02em;margin:36px 0 0}
     var r=BW.resume(m.unlocked);if(r)$('watch').href='/watch?ep='+encodeURIComponent(r.id);
     if(m.premium)$('eps-none').textContent='With Premium every episode is unlocked.';
   });
+  // Refer a friend (api/referral.js): invite link, copy/share, friends so far.
+  fetch('/api/referral',{credentials:'same-origin',headers:(function(){var h={};try{var s=JSON.parse(localStorage.getItem('bw-session'));if(s)h.Authorization='Bearer '+s}catch(e){}return h})()})
+    .then(function(r){return r.json()}).then(function(d){
+      if(!d.member||!d.link)return;
+      $('refer').hidden=false;$('refer-link').value=d.link;
+      $('refer-text').textContent='Share your link. When a friend signs up with it and buys their first coins, you get '+d.coins+' free coins and your friend gets '+d.friendCoins+' extra coins.';
+      if(d.friends)$('refer-count').textContent=d.friends===1?'1 friend joined so far.':d.friends+' friends joined so far.';
+      $('refer-copy').addEventListener('click',function(){
+        var b=this;function done(){b.textContent='Copied'}
+        if(navigator.clipboard)navigator.clipboard.writeText(d.link).then(done,function(){$('refer-link').select()});else{$('refer-link').select();try{document.execCommand('copy');done()}catch(e){}}
+      });
+      if(navigator.share){var sb=$('refer-share');sb.hidden=false;sb.addEventListener('click',function(){navigator.share({title:'Buckswood',text:'Watch these short dramas with me on Buckswood:',url:d.link}).catch(function(){})})}
+    }).catch(function(){});
   $('signout-btn').addEventListener('click',function(){
     BW.forget();fetch('/api/me',{method:'DELETE',credentials:'same-origin'}).then(function(){location.href='/account'});
   });
