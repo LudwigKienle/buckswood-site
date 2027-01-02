@@ -1,12 +1,88 @@
 {
  "freeEpisodes": 3,
  "episodeCoins": 30,
- "updated": "2027-01-01",
+ "updated": "2027-01-02",
  "series": [
+  {
+   "id": "the-lottery-wife",
+   "title": "The Lottery Wife",
+   "rank": 1,
+   "tags": [
+    "Revenge",
+    "Divorce",
+    "Second chance romance"
+   ],
+   "hook": "He wants nothing of hers. She just won $92 million.",
+   "logline": "At the divorce table, Bonnie tries three times to tell her husband some good news. He is too busy laughing at her with his new girlfriend. “Whatever it is, keep it,” he says, and signs. It is ninety-two million dollars. Then she hires a dinner date, and the one man who stands up for her puts her back on a horse for the first time in eleven years. But somebody is paying him to make her fall in love.",
+   "cover": "/assets/microdramas/lottery1.jpg",
+   "loop": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/3d78242b-adeb-4145-94da-a5cf1300fd84.mp4",
+   "episodes": [
+    {
+     "id": "the-lottery-wife-1",
+     "n": 1,
+     "title": "He Told Her to Keep It. It Was $92 Million.",
+     "length": "2:00",
+     "date": "2027-01-02",
+     "isNew": false,
+     "poster": "/assets/microdramas/lottery1.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/b78dda9b-00ff-4222-8e60-1b0c10b5f10a.mp4"
+    },
+    {
+     "id": "the-lottery-wife-2",
+     "n": 2,
+     "title": "They Laughed at Her Table for Two. Then He Sat Down.",
+     "length": "2:00",
+     "date": "2027-01-02",
+     "isNew": false,
+     "poster": "/assets/microdramas/lottery2.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/51bff99b-dc98-400d-a4db-0603d3d19bae.mp4"
+    },
+    {
+     "id": "the-lottery-wife-3",
+     "n": 3,
+     "title": "They Invited Her as a Joke. Then the Lottery Man Walked In.",
+     "length": "2:00",
+     "date": "2027-01-02",
+     "isNew": false,
+     "poster": "/assets/microdramas/lottery3.jpg",
+     "video": "https://d2ol7oe51mr4n9.cloudfront.net/user_31GVMoDX2uodDwpnWOW1KIieMJr/929a2401-6868-4b6f-9d9c-58dcf97687aa.mp4"
+    },
+    {
+     "id": "the-lottery-wife-4",
+     "n": 4,
+     "title": "Everyone Gasped. He Already Knew.",
+     "length": "2:00",
+     "date": "2027-01-02",
+     "isNew": false,
+     "poster": "/assets/microdramas/lottery4.jpg",
+     "locked": true
+    },
+    {
+     "id": "the-lottery-wife-5",
+     "n": 5,
+     "title": "\"That's Not What We Paid Him For!\" \"We?\"",
+     "length": "2:00",
+     "date": "2027-01-02",
+     "isNew": false,
+     "poster": "/assets/microdramas/lottery5.jpg",
+     "locked": true
+    },
+    {
+     "id": "the-lottery-wife-6",
+     "n": 6,
+     "title": "\"He's Two Tons. You Move Him!\"",
+     "length": "2:00",
+     "date": "2027-01-02",
+     "isNew": true,
+     "poster": "/assets/microdramas/lottery6.jpg",
+     "locked": true
+    }
+   ]
+  },
   {
    "id": "table-nine",
    "title": "Table Nine",
-   "rank": 1,
+   "rank": 2,
    "tags": [
     "Soldier",
     "Betrayal",
@@ -82,7 +158,7 @@
   {
    "id": "blink-three-times",
    "title": "Blink Three Times",
-   "rank": 2,
+   "rank": 3,
    "tags": [
     "Soldier",
     "Betrayal",
@@ -158,7 +234,7 @@
   {
    "id": "last-roll-call",
    "title": "Last Roll Call",
-   "rank": 3,
+   "rank": 4,
    "tags": [
     "Soldier",
     "Betrayal",
@@ -234,7 +310,7 @@
   {
    "id": "the-lineman",
    "title": "The Lineman",
-   "rank": 4,
+   "rank": 5,
    "tags": [
     "Secret identity",
     "Family betrayal",
@@ -310,7 +386,7 @@
   {
    "id": "only-blood",
    "title": "Only Blood",
-   "rank": 5,
+   "rank": 6,
    "tags": [
     "Family betrayal",
     "Revenge",
@@ -386,7 +462,7 @@
   {
    "id": "five-steps",
    "title": "Five Steps",
-   "rank": 6,
+   "rank": 7,
    "tags": [
     "Hidden billionaire",
     "Soldier",
@@ -462,7 +538,7 @@
   {
    "id": "she-heard-everything",
    "title": "She Heard Everything",
-   "rank": 7,
+   "rank": 8,
    "tags": [
     "Revenge",
     "Betrayal",
@@ -538,7 +614,7 @@
   {
    "id": "private-beach",
    "title": "Private Beach",
-   "rank": 8,
+   "rank": 9,
    "tags": [
     "Hidden billionaire",
     "Romance",
@@ -614,7 +690,7 @@
   {
    "id": "he-sees-everything",
    "title": "He Sees Everything",
-   "rank": 9,
+   "rank": 10,
    "tags": [
     "Revenge",
     "Betrayal",
@@ -690,7 +766,7 @@
   {
    "id": "the-favor",
    "title": "The Favor",
-   "rank": 10,
+   "rank": 11,
    "tags": [
     "Revenge",
     "Family betrayal",
@@ -766,7 +842,7 @@
   {
    "id": "the-night-nanny",
    "title": "The Night Nanny",
-   "rank": 11,
+   "rank": 12,
    "tags": [
     "Revenge",
     "Hidden identity",
@@ -842,7 +918,7 @@
   {
    "id": "any-objections",
    "title": "Any Objections?",
-   "rank": 12,
+   "rank": 13,
    "tags": [
     "Revenge",
     "Family betrayal",
@@ -918,7 +994,7 @@
   {
    "id": "the-late-mrs-thorpe",
    "title": "The Late Mrs. Thorpe",
-   "rank": 13,
+   "rank": 14,
    "tags": [
     "Revenge",
     "Hidden identity",
@@ -994,7 +1070,7 @@
   {
    "id": "married-to-the-valet",
    "title": "Married to the Valet",
-   "rank": 14,
+   "rank": 15,
    "tags": [
     "Hidden billionaire",
     "Forced marriage",
@@ -1070,7 +1146,7 @@
   {
    "id": "seat-2a",
    "title": "Seat 2A",
-   "rank": 15,
+   "rank": 16,
    "tags": [
     "Christmas",
     "Hidden billionaire",
@@ -1146,7 +1222,7 @@
   {
    "id": "the-prenup",
    "title": "The Prenup",
-   "rank": 16,
+   "rank": 17,
    "tags": [
     "Revenge",
     "Betrayal",
@@ -1222,7 +1298,7 @@
   {
    "id": "married-by-midnight",
    "title": "Married by Midnight",
-   "rank": 17,
+   "rank": 18,
    "tags": [
     "Hidden billionaire",
     "Contract marriage",
@@ -1298,7 +1374,7 @@
   {
    "id": "just-a-cook",
    "title": "Just a Cook",
-   "rank": 18,
+   "rank": 19,
    "tags": [
     "Hidden billionaire",
     "Soldier",
@@ -1374,7 +1450,7 @@
   {
    "id": "the-engraving",
    "title": "The Engraving",
-   "rank": 19,
+   "rank": 20,
    "tags": [
     "Christmas",
     "Hidden billionaire",
@@ -1450,7 +1526,7 @@
   {
    "id": "the-santa-suit",
    "title": "The Santa Suit",
-   "rank": 20,
+   "rank": 21,
    "tags": [
     "Christmas",
     "Hidden billionaire",
@@ -1526,7 +1602,7 @@
   {
    "id": "last-chair",
    "title": "Last Chair",
-   "rank": 21,
+   "rank": 22,
    "tags": [
     "Hidden billionaire",
     "Winter",
@@ -1602,7 +1678,7 @@
   {
    "id": "the-ladder",
    "title": "The Ladder",
-   "rank": 22,
+   "rank": 23,
    "tags": [
     "Christmas",
     "Hidden billionaire",
@@ -1678,7 +1754,7 @@
   {
    "id": "the-coat-check",
    "title": "The Coat Check",
-   "rank": 24,
+   "rank": 25,
    "tags": [
     "New Year",
     "Hidden billionaire",
@@ -1754,7 +1830,7 @@
   {
    "id": "the-emergency-date",
    "title": "The Emergency Date",
-   "rank": 25,
+   "rank": 26,
    "tags": [
     "Hidden billionaire",
     "Romance",
@@ -1830,7 +1906,7 @@
   {
    "id": "the-tree-guy",
    "title": "The Tree Guy",
-   "rank": 23,
+   "rank": 24,
    "tags": [
     "Christmas",
     "Hidden billionaire",
@@ -1906,7 +1982,7 @@
   {
    "id": "the-shoe-shine",
    "title": "The Shoe Shine",
-   "rank": 26,
+   "rank": 27,
    "tags": [
     "Hidden billionaire",
     "Cinderella",
@@ -1982,7 +2058,7 @@
   {
    "id": "the-homecoming",
    "title": "The Homecoming",
-   "rank": 27,
+   "rank": 28,
    "tags": [
     "Hidden billionaire",
     "Soldier",
@@ -2058,7 +2134,7 @@
   {
    "id": "the-name-tag",
    "title": "The Name Tag",
-   "rank": 28,
+   "rank": 29,
    "tags": [
     "Undercover boss",
     "Workplace",
@@ -2134,7 +2210,7 @@
   {
    "id": "the-red-dress",
    "title": "The Red Dress",
-   "rank": 29,
+   "rank": 30,
    "tags": [
     "Mafia",
     "Revenge",
@@ -2210,7 +2286,7 @@
   {
    "id": "the-last-signature",
    "title": "The Last Signature",
-   "rank": 30,
+   "rank": 31,
    "tags": [
     "Divorce",
     "Revenge",
@@ -2286,7 +2362,7 @@
   {
    "id": "ask-me-in",
    "title": "Ask Me In",
-   "rank": 31,
+   "rank": 32,
    "tags": [
     "Romance",
     "Supernatural",
@@ -2362,7 +2438,7 @@
   {
    "id": "the-new-cleaner",
    "title": "The New Cleaner",
-   "rank": 32,
+   "rank": 33,
    "tags": [
     "Hidden identity",
     "Revenge",
@@ -2408,7 +2484,7 @@
   {
    "id": "the-anniversary",
    "title": "The Anniversary",
-   "rank": 33,
+   "rank": 34,
    "tags": [
     "Betrayal",
     "Divorce",
@@ -2434,7 +2510,7 @@
   {
    "id": "the-worn-jacket",
    "title": "The Worn Jacket",
-   "rank": 34,
+   "rank": 35,
    "tags": [
     "Hidden millionaire",
     "Respect",
@@ -2460,7 +2536,7 @@
   {
    "id": "written-off",
    "title": "Written Off",
-   "rank": 35,
+   "rank": 36,
    "tags": [
     "Ageism",
     "Hidden investor",
@@ -2486,7 +2562,7 @@
   {
    "id": "sisters-at-the-stove",
    "title": "Sisters at the Stove",
-   "rank": 36,
+   "rank": 37,
    "tags": [
     "Family secrets",
     "Sisters",
@@ -2512,7 +2588,7 @@
   {
    "id": "the-wedding-bill",
    "title": "The Wedding Bill",
-   "rank": 37,
+   "rank": 38,
    "tags": [
     "Family",
     "Wedding",
@@ -2538,7 +2614,7 @@
   {
    "id": "the-night-nurse",
    "title": "The Night Nurse",
-   "rank": 38,
+   "rank": 39,
    "tags": [
     "Hidden identity",
     "Hospital",
@@ -2564,7 +2640,7 @@
   {
    "id": "the-reunion",
    "title": "The Reunion",
-   "rank": 39,
+   "rank": 40,
    "tags": [
     "Hidden identity",
     "Revenge",
