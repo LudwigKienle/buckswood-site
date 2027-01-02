@@ -54,6 +54,12 @@ Test access: the owner address (`OWNER` in `api/_mail.js`) and any address in en
 `PREMIUM_EMAILS` (comma list) count as Premium without a subscription. Sign in with
 the email link on `/premium`.
 
+## Support form and tickets
+
+`POST /api/support` mails the message from the app's "Help & contact" page to us and then opens a ticket in
+the ELAT intranet (`POST /api/site/tickets` there). It proves itself with the OIDC token Vercel issues to
+this project's production deployment, so there is no key. If ELAT is down, the mail still goes out.
+
 ## Sales per series for the ELAT intranet
 
 `GET /api/elat-stats` gives the team intranet (elat-intranet.vercel.app) daily Stripe totals, sales
