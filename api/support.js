@@ -1,6 +1,6 @@
 // POST /api/support – the "Help & contact" form in the phone apps.
 // Sends one email to us (SUPPORT_TO, default: the owner); "Reply" goes to the viewer.
-// Nothing is stored here, and no mail goes to the address typed into the form, so the
+// The same message becomes a ticket in the ELAT intranet (see openTicket). Nothing is stored here, and no mail goes to the address typed into the form, so the
 // form cannot be used to send mail to strangers.
 // The facts about the account and the purchase come from our own session and from Google,
 // never from the form. The address in the form is unverified: the mail says so, because it
@@ -13,6 +13,7 @@ import {mailConfigured, sendMail, escapeHtml, OWNER} from './_mail.js';
 const EMAIL = /^[^\s@<>",;]{1,64}@[^\s@<>",;]{1,190}\.[^\s@<>",;]{2,}$/;
 // Same ids as TOPICS in app/www/app.js.
 const TOPICS = {purchase: 'Premium oder Coins', video: 'Video läuft nicht', account: 'Anmeldung oder Konto', other: 'Etwas anderes'};
+const TICKET_TYPES = {purchase: 'zahlung', video: 'wiedergabe', account: 'zugang', other: 'sonstiges'};
 const PLATFORMS = {android: 'Android', ios: 'iPhone/iPad', web: 'Browser'};
 const ADDRESS = 'support@buckswood.art';
 
@@ -43,6 +44,25 @@ async function facts(request, body) {
   return rows;
 }
 
+// Opens a ticket in the ELAT intranet (elat-intranet, POST /api/site/tickets). The intranet recognises us by
+// the OIDC token Vercel issues to the production deployment, so there is no shared key. The mail is what
+// counts: if this fails, it is only logged and the viewer still gets a normal answer.
+const TICKETS = 'https://elat-intranet.vercel.app/api/site/tickets';
+async function openTicket(request, ticket) {
+  const token = request.headers.get('x-vercel-oidc-token');
+  if (!token || process.env.VERCEL_ENV !== 'production') return;
+  try {
+    const res = await fetch(TICKETS, {
+      method: 'POST', redirect: 'error', signal: AbortSignal.timeout(6000),
+      headers: {'Content-Type': 'application/json', Authorization: 'Bearer ' + token},
+      body: JSON.stringify(ticket)
+    });
+    if (!res.ok) console.error('support ticket failed', res.status);
+  } catch (err) {
+    console.error('support ticket failed', err.message);
+  }
+}
+
 export async function POST(request) {
   const body = await request.json().catch(() => null);
   if (!body || typeof body !== 'object') return json({error: `Something was missing. Please try again, or email ${ADDRESS}.`}, 400);
@@ -65,6 +85,13 @@ export async function POST(request) {
       subject: `App-Support: ${topic}`,
       text: [...rows.map(([k, v]) => `${k}: ${v}`), '', note].join('\n'),
       html: `<div style="font-family:-apple-system,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.5;color:#111;max-width:600px">${rows.map(([k, v]) => `<p style="margin:0 0 10px"><b>${k}</b><br><span style="white-space:pre-wrap">${escapeHtml(v)}</span></p>`).join('')}<p style="color:#666;font-size:13px">${escapeHtml(note)}</p></div>`
+    });
+    const customer = readSession(request)?.c;
+    await openTicket(request, {
+      title: `App: ${topic}`, type: TICKET_TYPES[body.topic], source: body.platform === 'web' ? 'website' : 'app',
+      customerEmail: email, ref: 'app-support:' + crypto.randomUUID(),
+      ...(/^cus_\w+$/.test(customer || '') ? {stripeUrl: 'https://dashboard.stripe.com/customers/' + customer} : {}),
+      text: [message, '', ...rows.filter(([k]) => k !== 'Nachricht' && k !== 'Thema').map(([k, v]) => `${k}: ${v}`), 'Die Adresse ist ungeprüft.'].join('\n')
     });
     return json({ok: true});
   } catch (err) {
