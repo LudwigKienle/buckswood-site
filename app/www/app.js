@@ -29,6 +29,7 @@ const COIN_PACKS = [{id: 'art.buckswood.coins.300', coins: 300}, {id: 'art.bucks
 const EP_COINS = 30;
 const STORE = ANDROID ? 'Google Play' : 'the App Store';
 const ACCOUNT = ANDROID ? 'Google account' : 'Apple ID';
+const SUPPORT_MAIL = 'support@buckswood.art';
 const EULA = 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/';
 
 // ---------- small helpers ----------
@@ -42,6 +43,7 @@ const icon = {
   list: '<svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>',
   next: '<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>',
   chev: '<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',
+  help: '<svg viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>',
   check: '<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>'
 };
 function toast(msg) {
@@ -462,7 +464,8 @@ function lockSlide(slide, e) {
     ${signedIn()
       ? `<p>Your account (${esc(state.email || 'signed in')}) has no Premium membership right now.</p><button class="btn btn-wide" data-act="recheck">Check again</button>`
       : `<button class="btn ${IAP ? '' : 'btn-spot '}btn-wide" data-act="signin" style="margin-top:10px">Already a member? Sign in</button>`}
-    <small>Swipe down to rewatch the free episodes.</small></div>`;
+    <small>Swipe down to rewatch the free episodes.</small>
+    <button class="help-link" data-help="purchase">Problem with a purchase? Contact us</button></div>`;
   slide.append(panel);
 }
 
@@ -580,12 +583,74 @@ function appleBlock() {
   return offerHtml();
 }
 function links() {
-  return `<div class="list">
+  return `<button class="help-row" data-help><span class="ico">${icon.help}</span><span><b>Help &amp; contact</b><small>Quick answers, or write to us</small></span>${icon.chev}</button><div class="list">
     <button data-link="/datenschutz">Privacy policy ${icon.chev}</button>
     <button data-link="/agb">Terms ${icon.chev}</button>
     <button data-link="/impressum">Imprint ${icon.chev}</button>
-    <button data-link="mailto:support@buckswood.art?subject=Buckswood%20app">Contact &amp; support ${icon.chev}</button></div>`;
+    </div>`;
 }
+
+// ---------- help & contact ----------
+// Quick answers first, then a form. /api/support mails the message to us, so it also works
+// on phones without a mail app; replies go to the email the viewer typed.
+const TOPICS = [['purchase', 'Premium or coins'], ['video', 'A video does not play'], ['account', 'Sign-in or account'], ['other', 'Something else']];
+const draft = {topic: '', message: '', email: ''}; // kept while the app is open, so a closed form loses nothing
+function faq() {
+  const store_ = ANDROID ? 'Google Play' : 'Apple ID';
+  return [
+    IAP && ['I paid, but episodes are still locked', `<p>Tap “Restore purchases”. Use the same ${ACCOUNT} you paid with. Bought on buckswood.art? Then sign in with the email you used there.</p><button class="btn btn-wide" data-act="restore">Restore purchases</button>`],
+    IAP && ['How do I cancel Premium?', `<p>Bought in this app: cancel in your ${store_} subscriptions. You keep Premium until the end of the paid period. Bought on buckswood.art: use the cancel page there.</p>${state.apple.premium ? '<button class="btn btn-wide" data-act="manage">Manage subscription</button>' : ''}<button class="btn btn-wide" data-open="/kuendigen">Cancel a buckswood.art membership</button>`],
+    IAP && Object.keys(coinProducts).length && ['How do coins work?', `<p>One episode costs ${EP_COINS} coins and stays unlocked. Sign in with your email to keep your coins if you change your phone.</p>`],
+    ['A video does not load', '<p>Check your connection, then close the app completely and open it again. If it still does not play, write to us and tell us the series and episode.</p>'],
+    ['I did not get my sign-in code', '<p>Look in your spam folder and check the spelling of your email. The code works for 15 minutes, you can request a new one at any time.</p>']
+  ].filter(Boolean);
+}
+function openHelp(topic) { if (topic) draft.topic = topic; renderHelp(); show('help'); }
+function renderHelp() {
+  const b = $('#help-body');
+  b.innerHTML = `<div class="acc"><h1>Help &amp; contact</h1>
+    <div class="faq">${faq().map(([q, a]) => `<details><summary>${q}${icon.chev}</summary><div>${a}</div></details>`).join('')}</div>
+    <form id="help-form" novalidate><h2>Write to us</h2>
+      <p>We answer by email.</p>
+      <div class="topics" role="radiogroup" aria-label="Topic">${TOPICS.map(([id, t]) => `<label><input type="radio" name="topic" value="${id}"${draft.topic === id ? ' checked' : ''}><span>${t}</span></label>`).join('')}</div>
+      <label class="lbl" for="help-message">Your message</label>
+      <textarea class="field" id="help-message" rows="5" maxlength="4000" placeholder="What happened?">${esc(draft.message)}</textarea>
+      <label class="lbl" for="help-email">Your email</label>
+      <input class="field" id="help-email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" placeholder="you@example.com" value="${esc(draft.email || state.email || '')}">
+      <p class="err" id="help-err" role="alert"></p>
+      <button class="btn btn-spot btn-wide" id="help-send" type="submit">Send message</button>
+      <p class="legal">We also receive your app version${state.apple.proof ? ', your Google Play order number' : ''}${signedIn() || state.guest ? ' and your coin balance' : ''}, so we can help faster. <a data-link="/datenschutz">Privacy Policy</a></p>
+      <p class="legal">Or email <a data-link="mailto:${SUPPORT_MAIL}?subject=Buckswood%20app">${SUPPORT_MAIL}</a></p>
+    </form></div>`;
+  b.querySelectorAll('[data-open]').forEach(el => el.onclick = () => openLink(el.dataset.open));
+  const form = $('#help-form');
+  form.oninput = () => { draft.topic = form.topic.value; draft.message = $('#help-message').value; draft.email = $('#help-email').value; };
+  form.onsubmit = sendHelp;
+}
+async function sendHelp(ev) {
+  ev.preventDefault();
+  const email = $('#help-email').value.trim(), message = $('#help-message').value.trim(), err = $('#help-err'), btn = $('#help-send');
+  err.textContent = '';
+  if (!draft.topic) { err.textContent = 'Please choose a topic.'; return; }
+  if (!message) { err.textContent = 'Please write a short message.'; $('#help-message').focus(); return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = 'Please enter a valid email address.'; $('#help-email').focus(); return; }
+  btn.disabled = true; btn.textContent = 'Sending…';
+  let r = {ok: false, data: {}};
+  try {
+    const info = P.App ? await P.App.getInfo().catch(() => ({})) : {};
+    r = await api('/api/support', {method: 'POST', token: state.token, body: {topic: draft.topic, message, email, platform: PLATFORM, version: info.version || '', ...(ANDROID && state.apple.proof ? {purchaseToken: state.apple.proof} : {})}});
+  } catch { r.data.error = 'No connection. Please try again.'; }
+  if (!r.ok || !r.data.ok) { btn.disabled = false; btn.textContent = 'Send message'; err.textContent = r.data.error || `This did not work. Please email ${SUPPORT_MAIL}.`; return; }
+  Object.assign(draft, {topic: '', message: '', email: ''});
+  $('#help-body').innerHTML = `<div class="acc sent"><div class="ico">${icon.check}</div><h1>Message sent</h1><p>Thank you. We answer to <b>${esc(email)}</b>. Please also check your spam folder.</p><button class="btn btn-wide" data-back>Done</button></div>`;
+  $('#help').scrollTop = 0;
+}
+document.addEventListener('click', ev => {
+  const h = ev.target.closest('[data-help]');
+  if (!h) return;
+  ev.stopPropagation(); openHelp(h.dataset.help);
+}, true);
+
 async function openLink(path) {
   if (path.startsWith('mailto:')) { window.location.href = path; return; }
   const url = /^https?:/.test(path) ? path : SITE + path;
