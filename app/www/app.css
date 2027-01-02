@@ -19,6 +19,7 @@ h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.025em;line-height:1.1}
 .sheet{z-index:10;animation:in .22s ease-out}
 #player{z-index:20;background:#000;overflow:hidden}
 #account{z-index:30}
+#help{z-index:35}
 @keyframes in{from{transform:translateX(30px);opacity:0}to{transform:none;opacity:1}}
 
 /* top bar */
@@ -140,3 +141,35 @@ h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.025em;line-height:1.1}
 .pack b{font-size:14px}
 .pack span{font-size:13px;color:var(--ash)}
 .pack:disabled{opacity:.6}
+
+/* help & contact */
+.help-row{display:flex;align-items:center;gap:14px;width:100%;margin:26px 0 0;padding:14px 16px;border-radius:14px;background:var(--film);text-align:left}
+.help-row .ico,.sent .ico{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;background:var(--bucket);color:var(--bucket-ink)}
+.help-row b,.help-row small{display:block}
+.help-row small{color:var(--ash);font-size:13px}
+.help-row>svg{width:16px;height:16px;margin-left:auto;color:var(--ash)}
+.help-row+.list{margin-top:14px}
+.help-link{display:inline-block;padding:12px 8px;color:var(--paper);font-size:13.5px;text-decoration:underline;text-underline-offset:3px}
+.faq{margin:20px 0 34px;border-top:1px solid var(--grain)}
+.faq details{border-bottom:1px solid var(--grain)}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 2px;font-size:15.5px;list-style:none;cursor:pointer}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary svg{flex:none;width:16px;height:16px;color:var(--ash);transition:transform .15s}
+.faq details[open] summary svg{transform:rotate(90deg)}
+.faq details div{padding:0 2px 16px}
+.faq details p{margin:0 0 12px}
+.faq .btn+.btn{margin-top:10px}
+#help h2{font-size:22px}
+#help form>p:first-of-type{margin:6px 0 14px}
+.topics{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 18px}
+.topics label{position:relative}
+.topics input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0}
+.topics span{display:grid;place-items:center;height:100%;min-height:48px;padding:8px 10px;border-radius:12px;border:1px solid var(--grain);background:var(--film);font-size:14px;text-align:center}
+.topics input:checked+span{border-color:var(--bucket);color:var(--bucket);font-weight:600}
+.topics input:focus-visible+span{outline:2px solid var(--bucket)}
+.lbl{display:block;font-size:14px;font-weight:600}
+.lbl+.field{margin-top:8px}
+textarea.field{resize:none;line-height:1.4}
+.sent{text-align:center;padding-top:calc(var(--top) + 120px)}
+.sent .ico{width:58px;height:58px;margin:0 auto 18px}
+.sent b{color:var(--paper)}

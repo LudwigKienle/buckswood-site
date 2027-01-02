@@ -50,6 +50,13 @@ release; changes to the catalog or the API do not.
 
 `RESEND_API_KEY` and `SESSION_SECRET` are already set for the website.
 
+## Help & contact
+
+"Help & contact" (account screen, end of the home screen, locked episodes) shows quick answers
+and a form. `POST /api/support` mails the message to `SUPPORT_TO` (default: the owner) through
+Resend, with the viewer's address as reply-to. Nothing is stored. Deploy the API before an app
+version that uses it goes out.
+
 ## Store rules and in-app purchase
 
 Apple (guideline 3.1.1) requires its own in-app purchase for digital content sold in an
